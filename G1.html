@@ -171,6 +171,7 @@
       .topbar-actions {
         display: flex;
         align-items: center;
+        gap: 8px;
         flex-shrink: 0;
       }
 
@@ -278,6 +279,530 @@
 
       .btn-wa-sm:hover {
         background: #d1fae5;
+      }
+
+      .btn-call-sm {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border-strong);
+        min-height: 36px;
+        padding: 8px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+      }
+
+      .btn-call-sm:hover {
+        background: var(--surface-hover);
+      }
+
+      .repeat-inline-btn {
+        min-height: 34px;
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+
+      .repeat-search-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .repeat-search-row .search-wrap {
+        flex: 1 1 auto;
+        min-width: 0;
+        position: relative;
+      }
+
+      .repeat-search-row .search-input {
+        display: block;
+        width: 100%;
+        min-height: 40px;
+        padding-left: 38px;
+      }
+
+      .repeat-search-row .search-icon {
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+
+      .repeat-list {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      .repeat-row {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 140ms ease;
+      }
+
+      .repeat-row:last-child {
+        border-bottom: none;
+      }
+
+      .repeat-row:hover {
+        background: var(--surface-hover);
+      }
+
+      .repeat-row:active {
+        background: #e2e8f0;
+      }
+
+      .repeat-row-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .repeat-row-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-top: 2px;
+      }
+
+      .repeat-row-home {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .repeat-row-time {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .repeat-empty {
+        padding: 28px 16px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+      }
+
+      #repeatModal {
+        z-index: 70;
+      }
+
+      /* Full-Screen New Entry Chooser */
+      .entry-chooser-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 58;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .chooser-body {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px 40px;
+      }
+
+      .chooser-grid {
+        width: 100%;
+        max-width: 680px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .chooser-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 28px 24px;
+        min-height: 200px;
+        border: 1px solid var(--border-strong);
+        border-radius: 16px;
+        background: var(--surface);
+        color: var(--text);
+        text-align: left;
+        cursor: pointer;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+        transition: border-color 0.14s ease, transform 0.12s ease, background 0.14s ease;
+      }
+
+      .chooser-card:hover {
+        border-color: var(--primary);
+        background: var(--surface-muted);
+      }
+
+      .chooser-card:active {
+        transform: scale(0.99);
+      }
+
+      .chooser-card-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary);
+        color: #ffffff;
+        flex-shrink: 0;
+      }
+
+      .chooser-card-icon.is-resident {
+        background: var(--out-green);
+      }
+
+      .chooser-card-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+      }
+
+      .chooser-card-desc {
+        font-size: 13.5px;
+        color: var(--text-secondary);
+        line-height: 1.45;
+      }
+
+      /* Multi-Resident Directory & Resident Entry */
+      .res-form-box {
+        margin-top: 14px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+      }
+
+      .res-form-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .res-form-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text);
+        margin: 0;
+      }
+
+      .res-form-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .res-form-row {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) 36px;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .res-row-index {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-align: center;
+      }
+
+      .res-form-row .input {
+        min-height: 38px;
+        padding: 7px 10px;
+      }
+
+      .res-remove-btn {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-muted);
+        cursor: pointer;
+      }
+
+      .res-remove-btn:hover:not(:disabled) {
+        color: var(--danger);
+        border-color: var(--danger-border);
+        background: var(--danger-bg);
+      }
+
+      .res-remove-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .home-res-cell-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .home-res-cell-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        font-size: 12.5px;
+      }
+
+      .res-state-text {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .res-state-text.is-inside {
+        color: var(--out-green);
+      }
+
+      .res-state-text.is-outside {
+        color: var(--inside-amber);
+      }
+
+      .res-select-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .res-person-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .res-person-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        flex-wrap: wrap;
+      }
+
+      .res-person-card.is-inside {
+        border-color: var(--out-green-border);
+        background: var(--out-green-bg);
+      }
+
+      .res-person-card.is-outside {
+        border-color: var(--inside-amber-border);
+        background: var(--inside-amber-bg);
+      }
+
+      .res-person-info {
+        min-width: 0;
+        flex: 1 1 170px;
+      }
+
+      .res-person-name {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+      }
+
+      .res-person-meta {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-top: 2px;
+      }
+
+      .res-toggle-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(84px, 1fr));
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .res-toggle-btn {
+        min-height: 40px;
+        padding: 8px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .res-toggle-btn.is-active-inside {
+        background: var(--out-green);
+        border-color: var(--out-green);
+        color: #ffffff;
+      }
+
+      .res-toggle-btn.is-active-outside {
+        background: var(--inside-amber);
+        border-color: var(--inside-amber);
+        color: #ffffff;
+      }
+
+      .res-log-section {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+
+      .res-log-list {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        overflow: hidden;
+        max-height: 220px;
+        overflow-y: auto;
+      }
+
+      .res-log-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) auto;
+        gap: 10px;
+        align-items: center;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        font-size: 12.5px;
+      }
+
+      .res-log-row:last-child {
+        border-bottom: none;
+      }
+
+      .owner-resident-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .owner-res-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        min-height: 34px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .owner-res-chip:hover {
+        background: var(--surface-hover);
+      }
+
+      .owner-res-chip.is-selected {
+        border-color: var(--wa-green);
+        background: var(--out-green-bg);
+        color: var(--wa-green-hover);
+      }
+
+      .wa-picker-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .wa-picker-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        flex-wrap: wrap;
+      }
+
+      .wa-picker-row.is-inside {
+        border-color: var(--out-green-border);
+        background: var(--out-green-bg);
+      }
+
+      .wa-picker-info {
+        min-width: 0;
+        flex: 1 1 160px;
+      }
+
+      .wa-picker-name {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .wa-picker-meta {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-top: 2px;
+      }
+
+      .wa-picker-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      #residentEntryModal {
+        z-index: 65;
+      }
+
+      #waPickerModal {
+        z-index: 75;
       }
 
       .mobile-homes-btn {
@@ -1742,7 +2267,7 @@
 
       .home-form-grid {
         display: grid;
-        grid-template-columns: 110px 120px minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
         align-items: end;
       }
@@ -2127,6 +2652,36 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
+        .chooser-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .chooser-card {
+          min-height: 150px;
+          padding: 22px 20px;
+        }
+
+        .res-form-row {
+          grid-template-columns: 24px minmax(0, 1fr) 36px;
+        }
+
+        .res-form-row .res-phone-input {
+          grid-column: 2 / 3;
+        }
+
+        .res-form-row .res-remove-btn {
+          grid-row: 1 / 3;
+          grid-column: 3 / 4;
+        }
+
+        .res-select-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .res-toggle-group {
+          width: 100%;
+        }
+
         .mobile-homes-btn {
           display: inline-flex;
         }
@@ -2152,6 +2707,7 @@
         .toolbar,
         .mobile-segments,
         .bottom-app-bar,
+        .entry-chooser-overlay,
         .log-overlay,
         .toast-wrap,
         .modal-backdrop,
@@ -2239,6 +2795,15 @@
       </nav>
 
       <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary" id="navRepeatBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 1l4 4-4 4"></path>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <path d="M7 23l-4-4 4-4"></path>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+          <span>Repeat</span>
+        </button>
         <button type="button" class="btn btn-primary" id="newEntryBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
             <path d="M12 5v14M5 12h14"></path>
@@ -2330,6 +2895,7 @@
           aria-label="Filter by entry date"
         />
 
+        <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileRepeatBtn">Repeat</button>
         <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileHomesBtn">Homes</button>
         <button type="button" class="btn-text" id="clearFiltersBtn" hidden>Reset</button>
       </div>
@@ -2496,16 +3062,166 @@
       </div>
     </div>
 
+    <!-- Full-Screen New Entry Chooser (Visitor Register vs Resident Entry) -->
+    <section class="entry-chooser-overlay" id="entryChooserOverlay" role="dialog" aria-modal="true" aria-labelledby="entryChooserTitle" hidden>
+      <div class="log-header">
+        <div class="log-title-wrap">
+          <h2 class="log-title" id="entryChooserTitle">New Entry</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" id="closeEntryChooserBtn" aria-label="Close new entry options">
+          <span>Close</span>
+        </button>
+      </div>
+      <div class="chooser-body">
+        <div class="chooser-grid">
+          <button type="button" class="chooser-card" id="chooseVisitorBtn">
+            <div class="chooser-card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M19 8v6M22 11h-6"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="chooser-card-title">Visitor Register</div>
+              <div class="chooser-card-desc">Log guest, delivery, or staff with photo, vehicle number, and WhatsApp approval.</div>
+            </div>
+          </button>
+
+          <button type="button" class="chooser-card" id="chooseResidentBtn">
+            <div class="chooser-card-icon is-resident" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5 12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                <path d="M9 21v-6h6v6"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="chooser-card-title">Resident Entry</div>
+              <div class="chooser-card-desc">Select Block &amp; Home and mark each resident Inside or Outside (no photo).</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resident Entry Modal (Inside / Outside tracking, NO photo) -->
+    <div class="modal-backdrop" id="residentEntryModal" role="dialog" aria-modal="true" aria-labelledby="residentEntryTitle">
+      <div class="modal-dialog wide">
+        <div class="modal-header">
+          <h2 class="modal-title" id="residentEntryTitle">Resident Entry</h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn-text" id="resManageHomesBtn">Manage Homes</button>
+            <button type="button" class="btn-icon" id="closeResidentEntryBtn" aria-label="Close resident entry">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="res-select-grid">
+            <div class="field">
+              <label for="resBlockSelect">Block</label>
+              <select id="resBlockSelect" class="select">
+                <option value="">Select block</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="resHomeSelect">Home / Flat No</label>
+              <select id="resHomeSelect" class="select" disabled>
+                <option value="">Select block first</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="resPersonList" class="res-person-list" hidden></div>
+          <div id="resPersonEmpty" class="repeat-empty">Select a Block and Home to view residents and mark Inside or Outside.</div>
+
+          <div class="res-log-section">
+            <div class="section-heading-row">
+              <p class="section-heading">Recent Resident Movements</p>
+              <span id="resLogCount" style="font-size:12px; color:var(--text-muted);">0</span>
+            </div>
+            <div id="resLogList" class="res-log-list" hidden></div>
+            <p id="resLogEmpty" style="margin:6px 0 0; font-size:12.5px; color:var(--text-muted);">No resident movements logged yet.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="doneResidentEntryBtn">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp Resident Picker Modal (Smart Inside + Manual Person 1, 2, 3) -->
+    <div class="modal-backdrop" id="waPickerModal" role="dialog" aria-modal="true" aria-labelledby="waPickerTitle">
+      <div class="modal-dialog small">
+        <div class="modal-header">
+          <h2 class="modal-title" id="waPickerTitle">Send WhatsApp</h2>
+          <button type="button" class="btn-icon" id="closeWaPickerBtn" aria-label="Close WhatsApp picker">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p id="waPickerSubtitle" style="margin:0 0 12px; font-size:13px; color:var(--text-secondary);"></p>
+          <div id="waPickerList" class="wa-picker-list"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelWaPickerBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repeat Visitor Picker Modal -->
+    <div class="modal-backdrop" id="repeatModal" role="dialog" aria-modal="true" aria-labelledby="repeatModalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="repeatModalTitle">Repeat Visitor</h2>
+          <button type="button" class="btn-icon" id="closeRepeatModal" aria-label="Close repeat visitor picker">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form class="repeat-search-row" id="repeatSearchForm" novalidate>
+            <div class="search-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="repeatSearchInput"
+                class="input search-input"
+                placeholder="Search name, phone, bike no, or home no..."
+                aria-label="Search past visitors"
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary" id="repeatSearchBtn" style="min-height:40px;">Search</button>
+          </form>
+          <div class="repeat-list" id="repeatList" hidden></div>
+          <div class="repeat-empty" id="repeatEmpty">No past visitors found yet.</div>
+        </div>
+      </div>
+    </div>
+
     <!-- New / Edit Visitor Modal -->
     <div class="modal-backdrop" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
       <div class="modal-dialog">
         <div class="modal-header">
           <h2 class="modal-title" id="entryModalTitle">New Visitor Entry</h2>
-          <button type="button" class="btn-icon" id="closeEntryModal" aria-label="Close form">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M18 6 6 18M6 6l12 12"></path>
-            </svg>
-          </button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn btn-secondary repeat-inline-btn" id="modalRepeatBtn">Repeat</button>
+            <button type="button" class="btn-icon" id="closeEntryModal" aria-label="Close form">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <form id="entryForm" novalidate style="display:flex; flex-direction:column; flex:1; min-height:0;">
@@ -2621,9 +3337,14 @@
                   <div>
                     <strong id="ownerPreviewName">—</strong>
                     <span style="color:var(--text-muted);" id="ownerPreviewPhone"></span>
+                    <div id="ownerPreviewHint" style="font-size:11.5px; color:var(--out-green); font-weight:600; margin-top:2px;"></div>
                   </div>
-                  <span style="font-size:12px; color:var(--wa-green-hover); font-weight:600;">Ready for WhatsApp</span>
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <a class="btn btn-call-sm" id="ownerPreviewCallLink" href="#" hidden style="min-height:32px; padding:5px 10px; font-size:12px;">Call</a>
+                    <span style="font-size:12px; color:var(--wa-green-hover); font-weight:600;">Ready for WhatsApp</span>
+                  </div>
                 </div>
+                <div id="ownerResidentChips" class="owner-resident-chips" hidden></div>
               </div>
 
               <div class="field">
@@ -2747,14 +3468,13 @@
                 <label for="homeNoInput">Home No <span class="req-mark">*</span></label>
                 <input type="text" id="homeNoInput" class="input mono" placeholder="e.g. 101" maxlength="20" required autocomplete="off" />
               </div>
-              <div class="field">
-                <label for="homeOwnerInput">Owner Name</label>
-                <input type="text" id="homeOwnerInput" class="input" placeholder="e.g. Mr. Patel" maxlength="80" autocomplete="off" />
+            </div>
+            <div class="res-form-box">
+              <div class="res-form-head">
+                <p class="res-form-title">Residents &amp; WhatsApp Numbers</p>
+                <button type="button" class="btn-mini" id="addHomeResidentBtn">+ Add Person</button>
               </div>
-              <div class="field">
-                <label for="homePhoneInput">Owner WhatsApp No <span class="req-mark">*</span></label>
-                <input type="tel" id="homePhoneInput" class="input mono" placeholder="e.g. 9876543210" maxlength="20" inputmode="tel" required autocomplete="off" />
-              </div>
+              <div id="homeResidentsRows" class="res-form-rows"></div>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap;">
               <div class="field-inline">
@@ -2769,7 +3489,7 @@
           </form>
 
           <div class="homes-bar">
-            <input type="search" id="homesSearchInput" class="input" style="max-width:280px; min-height:36px;" placeholder="Filter block, home no, or owner..." aria-label="Search homes directory" />
+            <input type="search" id="homesSearchInput" class="input" style="max-width:280px; min-height:36px;" placeholder="Filter block, home no, or resident..." aria-label="Search homes directory" />
             <span id="homesCountLabel" style="font-size:12px; color:var(--text-muted);">0 homes saved</span>
           </div>
 
@@ -2779,8 +3499,7 @@
                 <tr>
                   <th>Block</th>
                   <th>Home No</th>
-                  <th>Owner Name</th>
-                  <th>WhatsApp No</th>
+                  <th>Residents &amp; Live Status</th>
                   <th style="text-align:right;">Action</th>
                 </tr>
               </thead>
@@ -2886,10 +3605,14 @@
 
         var STORAGE_KEY = 'gatepass_visitor_register_v1';
         var HOMES_STORAGE_KEY = 'gatepass_homes_v1';
+        var RESIDENT_LOGS_STORAGE_KEY = 'gatepass_resident_logs_v1';
         var SETTINGS_STORAGE_KEY = 'gatepass_settings_v1';
         var DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzsHOpGI07e4DbA1M84OmjcGxE0QI1fZpveoxNgWRjJwMPdqw1mz1_PV0lgNTHctPkD/exec';
         var entries = [];
         var homes = [];
+        var residentLogs = [];
+        var selectedOwnerResidentId = '';
+        var activeWaPickerEntryId = null;
         var settings = { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL };
         var activeStatusFilter = 'all';
         var editingId = null;
@@ -2907,6 +3630,9 @@
         var lastUndoAction = null;
         var isSyncing = false;
         var autoSyncTimer = null;
+        var lastHomeMutationAt = 0;
+        var deletedHomeKeys = {};
+        var deletedHomeIds = {};
 
         // DOM References
         var liveClockEl = document.getElementById('liveClock');
@@ -2951,6 +3677,27 @@
         var ownerPreviewBox = document.getElementById('ownerPreviewBox');
         var ownerPreviewName = document.getElementById('ownerPreviewName');
         var ownerPreviewPhone = document.getElementById('ownerPreviewPhone');
+        var ownerPreviewHint = document.getElementById('ownerPreviewHint');
+        var ownerPreviewCallLink = document.getElementById('ownerPreviewCallLink');
+        var ownerResidentChips = document.getElementById('ownerResidentChips');
+        var entryChooserOverlay = document.getElementById('entryChooserOverlay');
+        var residentEntryModal = document.getElementById('residentEntryModal');
+        var resBlockSelect = document.getElementById('resBlockSelect');
+        var resHomeSelect = document.getElementById('resHomeSelect');
+        var resPersonList = document.getElementById('resPersonList');
+        var resPersonEmpty = document.getElementById('resPersonEmpty');
+        var resLogCount = document.getElementById('resLogCount');
+        var resLogList = document.getElementById('resLogList');
+        var resLogEmpty = document.getElementById('resLogEmpty');
+        var waPickerModal = document.getElementById('waPickerModal');
+        var waPickerSubtitle = document.getElementById('waPickerSubtitle');
+        var waPickerList = document.getElementById('waPickerList');
+        var modalRepeatBtn = document.getElementById('modalRepeatBtn');
+        var repeatModal = document.getElementById('repeatModal');
+        var repeatSearchForm = document.getElementById('repeatSearchForm');
+        var repeatSearchInput = document.getElementById('repeatSearchInput');
+        var repeatList = document.getElementById('repeatList');
+        var repeatEmpty = document.getElementById('repeatEmpty');
         var approvalStatusInput = document.getElementById('approvalStatusInput');
         var timeInInput = document.getElementById('timeInInput');
         var timeOutInput = document.getElementById('timeOutInput');
@@ -3001,8 +3748,8 @@
         var homeFormError = document.getElementById('homeFormError');
         var homeBlockInput = document.getElementById('homeBlockInput');
         var homeNoInput = document.getElementById('homeNoInput');
-        var homeOwnerInput = document.getElementById('homeOwnerInput');
-        var homePhoneInput = document.getElementById('homePhoneInput');
+        var homeResidentsRows = document.getElementById('homeResidentsRows');
+        var addHomeResidentBtn = document.getElementById('addHomeResidentBtn');
         var countryCodeInput = document.getElementById('countryCodeInput');
         var saveHomeBtn = document.getElementById('saveHomeBtn');
         var cancelHomeEditBtn = document.getElementById('cancelHomeEditBtn');
@@ -3170,9 +3917,169 @@
             var raw = localStorage.getItem(HOMES_STORAGE_KEY);
             if (!raw) return [];
             var parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? consolidateHomesList(parsed) : [];
+          } catch (err) {
+            return [];
+          }
+        }
+
+        function normalizeResidentStatus(st) {
+          return st === 'outside' ? 'outside' : 'inside';
+        }
+
+        function getHomeResidents(home) {
+          if (!home) return [];
+          if (Array.isArray(home.residents) && home.residents.length > 0) {
+            return home.residents
+              .filter(function (r) { return r && (r.phone || r.name); })
+              .map(function (r, idx) {
+                return {
+                  id: r.id || ('r_' + home.id + '_' + idx),
+                  name: String(r.name || ('Person ' + (idx + 1))).trim(),
+                  phone: String(r.phone || '').trim(),
+                  status: normalizeResidentStatus(r.status),
+                  lastMovedAt: r.lastMovedAt || '',
+                };
+              });
+          }
+          if (home.phone || home.ownerName) {
+            return [
+              {
+                id: 'r_' + (home.id || '0') + '_0',
+                name: String(home.ownerName || 'Owner').trim(),
+                phone: String(home.phone || '').trim(),
+                status: 'inside',
+                lastMovedAt: '',
+              },
+            ];
+          }
+          return [];
+        }
+
+        function makeHomeGroupKey(blockVal, homeNoVal) {
+          return String(blockVal || '').trim().toLowerCase() + '||' + String(homeNoVal || '').trim().toLowerCase();
+        }
+
+        function getResidentDedupeKey(r) {
+          var digits = String((r && r.phone) || '').replace(/\D/g, '');
+          if (digits.length >= 6) return 'p:' + digits.slice(-10);
+          return 'n:' + String((r && r.name) || '').trim().toLowerCase();
+        }
+
+        function consolidateHomesList(rawHomes) {
+          if (!Array.isArray(rawHomes)) return [];
+          var groupMap = {};
+          var orderedKeys = [];
+          rawHomes.forEach(function (h) {
+            if (!h) return;
+            var block = String(h.block || '').trim();
+            var homeNo = String(h.homeNo || '').trim();
+            if (!block || !homeNo) return;
+            var key = makeHomeGroupKey(block, homeNo);
+            var incomingRes = getHomeResidents(h);
+            var incomingUpdated = h.updatedAt || '';
+            var incomingMs = incomingUpdated ? new Date(incomingUpdated).getTime() : 0;
+            if (!groupMap[key]) {
+              var deduped = [];
+              var seenRes = {};
+              var seenResId = {};
+              incomingRes.forEach(function (r) {
+                var rk = getResidentDedupeKey(r);
+                if (seenRes[rk] !== undefined || (r.id && seenResId[r.id] !== undefined)) return;
+                seenRes[rk] = deduped.length;
+                if (r.id) seenResId[r.id] = deduped.length;
+                deduped.push(r);
+              });
+              groupMap[key] = {
+                id: h.id || generateId(),
+                block: block,
+                homeNo: homeNo,
+                ownerName: deduped.length > 0 ? deduped[0].name : String(h.ownerName || '').trim(),
+                phone: deduped.length > 0 ? deduped[0].phone : String(h.phone || '').trim(),
+                updatedAt: incomingUpdated,
+                residents: deduped,
+                _seenRes: seenRes,
+                _seenResId: seenResId,
+              };
+              orderedKeys.push(key);
+            } else {
+              var group = groupMap[key];
+              var groupMs = group.updatedAt ? new Date(group.updatedAt).getTime() : 0;
+              if (incomingMs > groupMs) {
+                group.updatedAt = incomingUpdated;
+              }
+              incomingRes.forEach(function (r) {
+                var rk = getResidentDedupeKey(r);
+                var existingIdx = (r.id && group._seenResId[r.id] !== undefined)
+                  ? group._seenResId[r.id]
+                  : group._seenRes[rk];
+                if (existingIdx === undefined) {
+                  var newPos = group.residents.length;
+                  group._seenRes[rk] = newPos;
+                  if (r.id) group._seenResId[r.id] = newPos;
+                  group.residents.push(r);
+                } else {
+                  var prev = group.residents[existingIdx];
+                  var prevTime = prev.lastMovedAt ? new Date(prev.lastMovedAt).getTime() : 0;
+                  var nextTime = r.lastMovedAt ? new Date(r.lastMovedAt).getTime() : 0;
+                  if (nextTime > prevTime) {
+                    prev.status = normalizeResidentStatus(r.status);
+                    prev.lastMovedAt = r.lastMovedAt;
+                  }
+                  if ((!prev.name || /^Person \d+$/.test(prev.name)) && r.name) {
+                    prev.name = r.name;
+                  }
+                  if (!prev.phone && r.phone) {
+                    prev.phone = r.phone;
+                  }
+                }
+              });
+              if (group.residents.length > 0) {
+                group.ownerName = group.residents[0].name;
+                group.phone = group.residents[0].phone;
+              }
+            }
+          });
+          return orderedKeys.map(function (k) {
+            var g = groupMap[k];
+            delete g._seenRes;
+            delete g._seenResId;
+            return g;
+          });
+        }
+
+        function getPreferredResident(home) {
+          var list = getHomeResidents(home);
+          if (list.length === 0) return null;
+          var insideOne = list.find(function (r) { return r.status === 'inside' && r.phone; }) ||
+            list.find(function (r) { return r.status === 'inside'; });
+          return insideOne || list[0];
+        }
+
+        function findHomeForEntry(entry) {
+          if (!entry) return null;
+          return findHomeByBlockAndNo(entry.block, entry.homeNo);
+        }
+
+        function loadResidentLogs() {
+          try {
+            var raw = localStorage.getItem(RESIDENT_LOGS_STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
             return Array.isArray(parsed) ? parsed : [];
           } catch (err) {
             return [];
+          }
+        }
+
+        function saveResidentLogs() {
+          try {
+            if (residentLogs.length > 300) {
+              residentLogs = residentLogs.slice(0, 300);
+            }
+            localStorage.setItem(RESIDENT_LOGS_STORAGE_KEY, JSON.stringify(residentLogs));
+          } catch (err) {
+            // ignore storage errors for tiny movement logs
           }
         }
 
@@ -3562,6 +4469,7 @@
               '<td class="print-sig-col"></td>' +
               '<td class="col-actions">' +
               '<div class="actions-cell">' +
+              renderCallBtnHtml(e, false) +
               '<a class="btn btn-wa-sm" href="' +
               escapeHtml(buildWhatsappUrl(e)) +
               '" target="_blank" rel="noopener noreferrer" data-action="whatsapp" data-id="' +
@@ -3735,6 +4643,7 @@
               '</div>' +
               '</div>' +
               '<div class="m-card-actions">' +
+              renderCallBtnHtml(m, true) +
               '<a class="btn btn-wa-sm" style="flex:1; min-height:44px;" href="' +
               escapeHtml(buildWhatsappUrl(m)) +
               '" target="_blank" rel="noopener noreferrer" data-action="whatsapp" data-id="' +
@@ -4030,6 +4939,7 @@
 
           logDetailFooter.innerHTML =
             '<div class="log-detail-actions">' +
+            renderCallBtnHtml(item, false, 40) +
             '<a class="btn btn-wa-sm" style="flex:1; min-height:40px;" href="' +
             escapeHtml(buildWhatsappUrl(item)) +
             '" target="_blank" rel="noopener noreferrer" data-detail-action="whatsapp" data-id="' +
@@ -4114,9 +5024,20 @@
           }
 
           cameraOverlay.hidden = true;
+          var drivePreviewId = '';
+          if (!currentPhotoData && photoLinkInput && isSafeHttpUrl(photoLinkInput.value)) {
+            drivePreviewId = extractDriveFileId(photoLinkInput.value);
+          }
           if (currentPhotoData && isSafeImageDataUrl(currentPhotoData)) {
             photoPlaceholder.hidden = true;
             photoPreview.src = currentPhotoData;
+            photoPreview.hidden = false;
+            openCameraBtn.hidden = true;
+            uploadPhotoBtn.hidden = true;
+            photoTakenRow.hidden = false;
+          } else if (drivePreviewId) {
+            photoPlaceholder.hidden = true;
+            photoPreview.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(drivePreviewId) + '&sz=w320';
             photoPreview.hidden = false;
             openCameraBtn.hidden = true;
             uploadPhotoBtn.hidden = true;
@@ -4306,6 +5227,7 @@
           var blockVal = blockSelect.value.trim();
           var homeNoVal = homeSelect.value.trim();
           var matchedHome = findHomeByBlockAndNo(blockVal, homeNoVal);
+          var prefRes = getPreferredResident(matchedHome);
           var draftEntry = {
             id: currentDraftId,
             timeIn: nowIso,
@@ -4317,8 +5239,8 @@
             vehicleNo: vehicleNoInput.value.trim().toUpperCase(),
             block: blockVal,
             homeNo: homeNoVal,
-            ownerName: matchedHome ? matchedHome.ownerName : '',
-            ownerPhone: matchedHome ? matchedHome.phone : '',
+            ownerName: prefRes ? prefRes.name : (matchedHome ? matchedHome.ownerName : ''),
+            ownerPhone: prefRes ? prefRes.phone : (matchedHome ? matchedHome.phone : ''),
             visiting: visitingInput.value.trim(),
             purpose: purposeInput.value.trim(),
             notes: notesInput.value.trim(),
@@ -4434,39 +5356,310 @@
             updateOwnerPreview();
             return;
           }
-          var matching = homes
-            .filter(function (h) {
+          var matching = consolidateHomesList(
+            homes.filter(function (h) {
               return h.block.trim().toLowerCase() === blockVal.trim().toLowerCase();
             })
-            .sort(function (a, b) {
-              return a.homeNo.localeCompare(b.homeNo, undefined, { numeric: true });
-            });
+          ).sort(function (a, b) {
+            return a.homeNo.localeCompare(b.homeNo, undefined, { numeric: true });
+          });
           homeSelect.disabled = false;
           var html = '<option value="">Select home no</option>';
           matching.forEach(function (h) {
-            var label = h.homeNo + (h.ownerName ? ' — ' + h.ownerName : '');
+            var resList = getHomeResidents(h);
+            var namesLabel = resList.length > 0
+              ? resList.map(function (r) { return r.name; }).join(', ')
+              : (h.ownerName || '');
+            var label = h.homeNo + (namesLabel ? ' — ' + namesLabel : '');
             html += '<option value="' + escapeHtml(h.homeNo) + '">' + escapeHtml(label) + '</option>';
           });
-          if (selectedHomeNo && !matching.some(function (h) { return h.homeNo === selectedHomeNo; })) {
+          if (selectedHomeNo && !matching.some(function (h) { return h.homeNo.trim().toLowerCase() === selectedHomeNo.trim().toLowerCase(); })) {
             html += '<option value="' + escapeHtml(selectedHomeNo) + '">' + escapeHtml(selectedHomeNo) + '</option>';
           }
           homeSelect.innerHTML = html;
           homeSelect.value = selectedHomeNo || '';
+          selectedOwnerResidentId = '';
           updateOwnerPreview();
+        }
+
+        function normalizeCallHref(rawPhone) {
+          var clean = String(rawPhone || '').replace(/[^\d+]/g, '');
+          if (!clean) return '';
+          var digitsOnly = clean.replace(/\D/g, '');
+          return digitsOnly.length >= 6 ? 'tel:' + clean : '';
+        }
+
+        function getSmartEntryTarget(entry) {
+          var matchedHome = findHomeForEntry(entry);
+          var preferred = getPreferredResident(matchedHome);
+          if (preferred && (preferred.phone || preferred.name)) {
+            return {
+              ownerName: preferred.name || (entry && entry.ownerName) || '',
+              ownerPhone: preferred.phone || (entry && entry.ownerPhone) || '',
+              status: preferred.status,
+              home: matchedHome,
+            };
+          }
+          return {
+            ownerName: (entry && entry.ownerName) || '',
+            ownerPhone: (entry && entry.ownerPhone) || '',
+            status: '',
+            home: matchedHome,
+          };
+        }
+
+        function renderCallBtnHtml(entry, isMobile, customHeight) {
+          var target = getSmartEntryTarget(entry);
+          var ownerHref = normalizeCallHref(target.ownerPhone);
+          var visitorHref = normalizeCallHref(entry && entry.phone);
+          var href = ownerHref || visitorHref;
+          if (!href) return '';
+          var ariaLabel = ownerHref
+            ? 'Call ' + (target.ownerName || 'owner') + ' for ' + ((entry && entry.name) || 'visitor')
+            : 'Call ' + ((entry && entry.name) || 'visitor');
+          var styleAttr = isMobile
+            ? ' style="min-height:44px; padding:8px 12px;"'
+            : customHeight
+            ? ' style="min-height:' + customHeight + 'px;"'
+            : '';
+          return (
+            '<a class="btn btn-call-sm"' +
+            styleAttr +
+            ' href="' +
+            escapeHtml(href) +
+            '" aria-label="' +
+            escapeHtml(ariaLabel) +
+            '" title="' +
+            escapeHtml(ariaLabel) +
+            '">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>' +
+            '</svg>' +
+            '<span>Call</span>' +
+            '</a>'
+          );
+        }
+
+        function getSelectedOwnerResident(home) {
+          var list = getHomeResidents(home);
+          if (list.length === 0) return null;
+          if (selectedOwnerResidentId) {
+            var manual = list.find(function (r) { return r.id === selectedOwnerResidentId; });
+            if (manual) return manual;
+          }
+          return getPreferredResident(home);
         }
 
         function updateOwnerPreview() {
           var home = findHomeByBlockAndNo(blockSelect.value, homeSelect.value);
           if (!home) {
+            selectedOwnerResidentId = '';
             ownerPreviewBox.hidden = true;
+            ownerPreviewCallLink.hidden = true;
+            ownerPreviewCallLink.href = '#';
+            ownerPreviewHint.textContent = '';
+            ownerResidentChips.innerHTML = '';
+            ownerResidentChips.hidden = true;
             return;
           }
-          ownerPreviewName.textContent = home.ownerName || 'Owner (Block ' + home.block + ' · ' + home.homeNo + ')';
-          ownerPreviewPhone.textContent = home.phone ? ' · ' + home.phone : '';
+          var resList = getHomeResidents(home);
+          var chosen = getSelectedOwnerResident(home);
+          if (chosen) {
+            selectedOwnerResidentId = chosen.id;
+          }
+          var displayName = chosen ? chosen.name : (home.ownerName || 'Owner (Block ' + home.block + ' · ' + home.homeNo + ')');
+          var displayPhone = chosen ? chosen.phone : (home.phone || '');
+          ownerPreviewName.textContent = displayName;
+          ownerPreviewPhone.textContent = displayPhone ? ' · ' + displayPhone : '';
+          if (chosen && resList.length > 1) {
+            ownerPreviewHint.textContent = chosen.status === 'inside'
+              ? 'Currently Inside · Auto-selected for WhatsApp'
+              : 'Currently Outside · Tap another person below to switch';
+            ownerPreviewHint.style.color = chosen.status === 'inside' ? 'var(--out-green)' : 'var(--inside-amber)';
+          } else if (chosen) {
+            ownerPreviewHint.textContent = chosen.status === 'inside' ? 'Currently Inside' : 'Currently Outside';
+            ownerPreviewHint.style.color = chosen.status === 'inside' ? 'var(--out-green)' : 'var(--inside-amber)';
+          } else {
+            ownerPreviewHint.textContent = '';
+          }
+
+          var callHref = normalizeCallHref(displayPhone);
+          if (callHref) {
+            ownerPreviewCallLink.href = callHref;
+            ownerPreviewCallLink.hidden = false;
+          } else {
+            ownerPreviewCallLink.href = '#';
+            ownerPreviewCallLink.hidden = true;
+          }
+
+          if (resList.length > 1) {
+            var chipsHtml = '';
+            resList.forEach(function (r, idx) {
+              var isSelected = chosen && r.id === chosen.id;
+              chipsHtml +=
+                '<button type="button" class="owner-res-chip' +
+                (isSelected ? ' is-selected' : '') +
+                '" data-pick-res-id="' +
+                escapeHtml(r.id) +
+                '" aria-pressed="' +
+                (isSelected ? 'true' : 'false') +
+                '">' +
+                '<span>' + escapeHtml((idx + 1) + '. ' + r.name) + '</span>' +
+                '<span class="res-state-text ' + (r.status === 'inside' ? 'is-inside' : 'is-outside') + '">' +
+                (r.status === 'inside' ? 'In' : 'Out') +
+                '</span>' +
+                '</button>';
+            });
+            ownerResidentChips.innerHTML = chipsHtml;
+            ownerResidentChips.hidden = false;
+          } else {
+            ownerResidentChips.innerHTML = '';
+            ownerResidentChips.hidden = true;
+          }
+
           ownerPreviewBox.hidden = false;
           if (!visitingInput.value.trim()) {
-            visitingInput.value = 'Block ' + home.block + ' - ' + home.homeNo + (home.ownerName ? ' (' + home.ownerName + ')' : '');
+            visitingInput.value = 'Block ' + home.block + ' - ' + home.homeNo + (displayName ? ' (' + displayName + ')' : '');
           }
+        }
+
+        // Repeat Visitor Picker Modal
+        function getUniqueRepeatVisitors(query) {
+          var q = String(query || '').trim().toLowerCase();
+          var sorted = entries.slice().sort(function (a, b) {
+            return new Date(b.timeIn).getTime() - new Date(a.timeIn).getTime();
+          });
+          var seen = {};
+          var unique = [];
+          for (var i = 0; i < sorted.length; i++) {
+            var item = sorted[i];
+            if (!item || !item.name) continue;
+            var phoneKey = String(item.phone || '').replace(/\D/g, '');
+            var key = phoneKey.length >= 6
+              ? 'p:' + phoneKey
+              : 'n:' + item.name.trim().toLowerCase() + '|' + String(item.vehicleNo || '').trim().toLowerCase() + '|' + String(item.homeNo || '').trim().toLowerCase();
+            if (seen[key]) continue;
+            seen[key] = true;
+            if (q) {
+              var hay = [
+                item.name,
+                item.type,
+                item.phone,
+                item.vehicleNo,
+                item.vehicleKind,
+                item.block,
+                item.homeNo,
+                item.ownerName,
+                item.visiting,
+                item.purpose,
+                item.notes,
+              ]
+                .join(' ')
+                .toLowerCase();
+              if (hay.indexOf(q) === -1) continue;
+            }
+            unique.push(item);
+          }
+          return unique;
+        }
+
+        function renderRepeatList() {
+          var q = repeatSearchInput ? repeatSearchInput.value : '';
+          var list = getUniqueRepeatVisitors(q);
+          if (list.length === 0) {
+            repeatList.hidden = true;
+            repeatEmpty.hidden = false;
+            repeatEmpty.textContent = entries.length === 0
+              ? 'No past visitors saved yet.'
+              : 'No matching visitor found.';
+            return;
+          }
+          repeatList.hidden = false;
+          repeatEmpty.hidden = true;
+          var html = '';
+          for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            var homeDisplay =
+              item.block && item.homeNo
+                ? item.block + ' - ' + item.homeNo
+                : item.homeNo || item.block || item.visiting || '—';
+            var subParts = [item.type || 'Guest'];
+            if (item.phone) subParts.push(item.phone);
+            if (item.vehicleNo) subParts.push(item.vehicleNo.toUpperCase());
+            html +=
+              '<button type="button" class="repeat-row" data-repeat-id="' +
+              escapeHtml(item.id) +
+              '">' +
+              '<div style="min-width:0;">' +
+              '<div class="repeat-row-name">' + escapeHtml(item.name) + '</div>' +
+              '<div class="repeat-row-sub">' + escapeHtml(subParts.join(' · ')) + '</div>' +
+              '</div>' +
+              '<div class="repeat-row-home">' + escapeHtml(homeDisplay) + '</div>' +
+              '<div class="repeat-row-time">' +
+              '<div>' + escapeHtml(formatTime(item.timeIn).toUpperCase()) + '</div>' +
+              '<div class="time-sub">' + escapeHtml(formatShortDate(item.timeIn)) + '</div>' +
+              '</div>' +
+              '</button>';
+          }
+          repeatList.innerHTML = html;
+        }
+
+        function openRepeatModal() {
+          repeatSearchInput.value = '';
+          renderRepeatList();
+          repeatModal.classList.add('open');
+          setTimeout(function () {
+            repeatSearchInput.focus();
+          }, 40);
+        }
+
+        function closeRepeatModal() {
+          repeatModal.classList.remove('open');
+        }
+
+        function applyRepeatVisitor(sourceEntryId) {
+          var src = entries.find(function (x) { return x.id === sourceEntryId; });
+          if (!src) return;
+          closeRepeatModal();
+          openEntryModal(null);
+
+          visitorNameInput.value = src.name || '';
+          var standardTypes = ['Guest', 'Delivery', 'Staff', 'Contractor', 'Maintenance', 'Vendor', 'Cab / Auto', 'Official', 'Other'];
+          if (standardTypes.indexOf(src.type) !== -1) {
+            visitorTypeSelect.value = src.type;
+            customTypeInput.value = '';
+          } else {
+            visitorTypeSelect.value = 'Other';
+            customTypeInput.value = src.type || '';
+          }
+          syncCustomTypeVisibility();
+          visitorPhoneInput.value = src.phone || '';
+          vehicleKindSelect.value = src.vehicleKind || '';
+          vehicleNoInput.value = src.vehicleNo || '';
+          populateBlockDropdown(src.block || '');
+          populateHomeDropdown(src.block || '', src.homeNo || '');
+          if (src.visiting) visitingInput.value = src.visiting;
+          purposeInput.value = src.purpose || '';
+          notesInput.value = src.notes || '';
+          approvalStatusInput.value = 'pending';
+          timeInInput.value = toLocalDateTimeValue(new Date());
+          timeOutInput.value = '';
+          var prevPhoto = src.photo && isSafeImageDataUrl(src.photo) ? src.photo : '';
+          var prevPhotoUrl = src.photoUrl && isSafeHttpUrl(src.photoUrl) ? src.photoUrl.trim() : '';
+          currentPhotoData = prevPhoto;
+          photoLinkInput.value = prevPhotoUrl;
+          if (prevPhotoUrl) {
+            setDriveStatus('ready', 'Previous Drive link ready');
+          } else {
+            setDriveStatus('', '');
+          }
+          updatePhotoUI();
+          showToast(
+            prevPhoto || prevPhotoUrl
+              ? 'Filled details & previous photo · Ready to send WhatsApp'
+              : 'Filled from past visit · Take photo or send WhatsApp',
+            null
+          );
         }
 
         // Modal Open / Close
@@ -4492,6 +5685,7 @@
             if (!found) return;
             editingId = found.id;
             currentDraftId = found.id;
+            modalRepeatBtn.hidden = true;
             entryModalTitle.textContent = 'Edit Visitor Entry';
             saveEntryBtn.textContent = 'Save Changes';
             visitorNameInput.value = found.name || '';
@@ -4509,6 +5703,22 @@
             vehicleNoInput.value = found.vehicleNo || '';
             populateBlockDropdown(found.block || '');
             populateHomeDropdown(found.block || '', found.homeNo || '');
+            // When editing an existing entry, keep its saved resident selected if still in this home
+            var editHome = findHomeByBlockAndNo(found.block || '', found.homeNo || '');
+            if (editHome && (found.ownerPhone || found.ownerName)) {
+              var editResList = getHomeResidents(editHome);
+              var foundPhoneDigits = String(found.ownerPhone || '').replace(/\D/g, '').slice(-10);
+              var foundOwnerLower = String(found.ownerName || '').trim().toLowerCase();
+              var matchedRes = editResList.find(function (r) {
+                var rDigits = String(r.phone || '').replace(/\D/g, '').slice(-10);
+                return (foundPhoneDigits && rDigits && rDigits === foundPhoneDigits) ||
+                  (foundOwnerLower && String(r.name || '').trim().toLowerCase() === foundOwnerLower);
+              });
+              if (matchedRes) {
+                selectedOwnerResidentId = matchedRes.id;
+                updateOwnerPreview();
+              }
+            }
             approvalStatusInput.value = normalizeApproval(found.approvalStatus);
             timeInInput.value = toLocalDateTimeValue(new Date(found.timeIn));
             timeOutInput.value = found.timeOut ? toLocalDateTimeValue(new Date(found.timeOut)) : '';
@@ -4523,6 +5733,7 @@
           } else {
             editingId = null;
             currentDraftId = generateId();
+            modalRepeatBtn.hidden = false;
             entryModalTitle.textContent = 'New Visitor Entry';
             saveEntryBtn.textContent = 'Save Entry';
             entryForm.reset();
@@ -4707,8 +5918,13 @@
           var blockVal = blockSelect.value.trim();
           var homeNoVal = homeSelect.value.trim();
           var matchedHome = findHomeByBlockAndNo(blockVal, homeNoVal);
-          var ownerNameVal = matchedHome ? matchedHome.ownerName : (existing && existing.block === blockVal && existing.homeNo === homeNoVal ? existing.ownerName || '' : '');
-          var ownerPhoneVal = matchedHome ? matchedHome.phone : (existing && existing.block === blockVal && existing.homeNo === homeNoVal ? existing.ownerPhone || '' : '');
+          var chosenRes = getSelectedOwnerResident(matchedHome);
+          var ownerNameVal = chosenRes
+            ? chosenRes.name
+            : (matchedHome ? matchedHome.ownerName : (existing && existing.block === blockVal && existing.homeNo === homeNoVal ? existing.ownerName || '' : ''));
+          var ownerPhoneVal = chosenRes
+            ? chosenRes.phone
+            : (matchedHome ? matchedHome.phone : (existing && existing.block === blockVal && existing.homeNo === homeNoVal ? existing.ownerPhone || '' : ''));
 
           if (openWaAfter && normalizeWaPhone(ownerPhoneVal).length < 8) {
             formError.textContent = 'Select a Block & Home with a valid owner WhatsApp number before sending.';
@@ -4851,13 +6067,285 @@
           saveEntryRecord(false);
         }
 
-        // Homes Directory Modal Logic
+        // Entry Chooser & Resident Entry (No photo)
+        function openEntryChooser() {
+          entryChooserOverlay.hidden = false;
+        }
+
+        function closeEntryChooser() {
+          entryChooserOverlay.hidden = true;
+        }
+
+        function populateResBlockDropdown(selectedBlock) {
+          var blocks = getUniqueBlocks();
+          var html = '<option value="">' + (blocks.length ? 'Select block' : 'No homes added yet') + '</option>';
+          blocks.forEach(function (b) {
+            html += '<option value="' + escapeHtml(b) + '">' + escapeHtml('Block ' + b) + '</option>';
+          });
+          resBlockSelect.innerHTML = html;
+          if (selectedBlock && blocks.indexOf(selectedBlock) !== -1) {
+            resBlockSelect.value = selectedBlock;
+          } else if (blocks.length === 1) {
+            resBlockSelect.value = blocks[0];
+          } else {
+            resBlockSelect.value = '';
+          }
+        }
+
+        function populateResHomeDropdown(blockVal, selectedHomeNo) {
+          if (!blockVal) {
+            resHomeSelect.innerHTML = '<option value="">Select block first</option>';
+            resHomeSelect.disabled = true;
+            renderResidentEntryPersons();
+            return;
+          }
+          var matching = consolidateHomesList(
+            homes.filter(function (h) {
+              return h.block.trim().toLowerCase() === blockVal.trim().toLowerCase();
+            })
+          ).sort(function (a, b) {
+            return a.homeNo.localeCompare(b.homeNo, undefined, { numeric: true });
+          });
+          resHomeSelect.disabled = false;
+          var html = '<option value="">Select home no</option>';
+          matching.forEach(function (h) {
+            var resList = getHomeResidents(h);
+            var label = h.homeNo + (resList.length ? ' (' + resList.length + ')' : '');
+            html += '<option value="' + escapeHtml(h.homeNo) + '">' + escapeHtml(label) + '</option>';
+          });
+          resHomeSelect.innerHTML = html;
+          var matchedSel = selectedHomeNo
+            ? matching.find(function (h) { return h.homeNo.trim().toLowerCase() === selectedHomeNo.trim().toLowerCase(); })
+            : null;
+          if (matchedSel) {
+            resHomeSelect.value = matchedSel.homeNo;
+          } else if (matching.length === 1) {
+            resHomeSelect.value = matching[0].homeNo;
+          } else {
+            resHomeSelect.value = '';
+          }
+          renderResidentEntryPersons();
+        }
+
+        function renderResidentEntryPersons() {
+          var home = findHomeByBlockAndNo(resBlockSelect.value, resHomeSelect.value);
+          if (!home) {
+            resPersonList.hidden = true;
+            resPersonEmpty.hidden = false;
+            resPersonEmpty.textContent = homes.length === 0
+              ? 'No homes added yet. Tap Manage Homes to add a Block, Home No, and residents.'
+              : 'Select a Block and Home to view residents and mark Inside or Outside.';
+            return;
+          }
+          var resList = getHomeResidents(home);
+          if (resList.length === 0) {
+            resPersonList.hidden = true;
+            resPersonEmpty.hidden = false;
+            resPersonEmpty.textContent = 'No residents saved for this home yet. Tap Manage Homes to add residents.';
+            return;
+          }
+          resPersonEmpty.hidden = true;
+          resPersonList.hidden = false;
+          var html = '';
+          resList.forEach(function (r, idx) {
+            var isIn = r.status === 'inside';
+            var movedText = r.lastMovedAt
+              ? 'Last ' + (isIn ? 'in ' : 'out ') + formatTime(r.lastMovedAt).toUpperCase() + ' · ' + formatShortDate(r.lastMovedAt)
+              : 'Status: ' + (isIn ? 'Inside' : 'Outside');
+            html +=
+              '<div class="res-person-card ' + (isIn ? 'is-inside' : 'is-outside') + '">' +
+              '<div class="res-person-info">' +
+              '<div class="res-person-name">' + escapeHtml((idx + 1) + '. ' + r.name) + '</div>' +
+              '<div class="res-person-meta">' +
+              (r.phone ? '<span class="mono">' + escapeHtml(r.phone) + '</span> · ' : '') +
+              escapeHtml(movedText) +
+              '</div>' +
+              '</div>' +
+              '<div class="res-toggle-group" role="group" aria-label="Status for ' + escapeHtml(r.name) + '">' +
+              '<button type="button" class="res-toggle-btn' + (isIn ? ' is-active-inside' : '') + '" data-res-home-id="' + escapeHtml(home.id) + '" data-res-id="' + escapeHtml(r.id) + '" data-res-status="inside" aria-pressed="' + (isIn ? 'true' : 'false') + '">Inside</button>' +
+              '<button type="button" class="res-toggle-btn' + (!isIn ? ' is-active-outside' : '') + '" data-res-home-id="' + escapeHtml(home.id) + '" data-res-id="' + escapeHtml(r.id) + '" data-res-status="outside" aria-pressed="' + (!isIn ? 'true' : 'false') + '">Outside</button>' +
+              '</div>' +
+              '</div>';
+          });
+          resPersonList.innerHTML = html;
+        }
+
+        function renderResidentLogs() {
+          resLogCount.textContent = String(residentLogs.length);
+          if (residentLogs.length === 0) {
+            resLogList.hidden = true;
+            resLogEmpty.hidden = false;
+            return;
+          }
+          resLogEmpty.hidden = true;
+          resLogList.hidden = false;
+          var slice = residentLogs.slice(0, 40);
+          var html = '';
+          for (var i = 0; i < slice.length; i++) {
+            var rl = slice[i];
+            var isIn = rl.status === 'inside';
+            html +=
+              '<div class="res-log-row">' +
+              '<span style="font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(rl.name) + '</span>' +
+              '<span class="mono" style="color:var(--text-secondary);">' + escapeHtml(rl.block + ' - ' + rl.homeNo) + '</span>' +
+              '<span style="text-align:right; white-space:nowrap;">' +
+              '<span class="res-state-text ' + (isIn ? 'is-inside' : 'is-outside') + '">' + (isIn ? 'Inside' : 'Outside') + '</span> ' +
+              '<span class="mono" style="color:var(--text-muted);">' + escapeHtml(formatTime(rl.time).toUpperCase()) + '</span>' +
+              '</span>' +
+              '</div>';
+          }
+          resLogList.innerHTML = html;
+        }
+
+        function openResidentEntryModal() {
+          closeEntryChooser();
+          var prevBlock = resBlockSelect.value;
+          var prevHome = resHomeSelect.value;
+          populateResBlockDropdown(prevBlock);
+          populateResHomeDropdown(resBlockSelect.value, prevHome);
+          renderResidentLogs();
+          residentEntryModal.classList.add('open');
+        }
+
+        function closeResidentEntryModal() {
+          residentEntryModal.classList.remove('open');
+        }
+
+        function markResidentStatus(homeId, residentId, nextStatus) {
+          var home = homes.find(function (h) { return h.id === homeId; });
+          if (!home) return;
+          var list = getHomeResidents(home);
+          var nowIso = new Date().toISOString();
+          var updatedRes = null;
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].id === residentId) {
+              list[i].status = normalizeResidentStatus(nextStatus);
+              list[i].lastMovedAt = nowIso;
+              updatedRes = list[i];
+            }
+          }
+          if (!updatedRes) return;
+          home.residents = list;
+          home.ownerName = list[0].name;
+          home.phone = list[0].phone;
+          home.updatedAt = nowIso;
+          lastHomeMutationAt = Date.now();
+          saveHomes();
+
+          var moveLog = {
+            id: 'rl_' + generateId(),
+            block: home.block,
+            homeNo: home.homeNo,
+            residentId: updatedRes.id,
+            name: updatedRes.name,
+            phone: updatedRes.phone,
+            status: updatedRes.status,
+            time: nowIso,
+          };
+          residentLogs.unshift(moveLog);
+          saveResidentLogs();
+
+          syncResidentLogToAppsScript(moveLog, home).then(function () {
+            scheduleAutoSync(1200);
+          });
+          renderResidentEntryPersons();
+          renderResidentLogs();
+          render();
+          showToast(updatedRes.name + ' marked ' + (updatedRes.status === 'inside' ? 'Inside' : 'Outside'), null);
+        }
+
+        // WhatsApp Multi-Resident Picker Modal
+        function openWaPickerModal(entryId) {
+          var entry = entries.find(function (x) { return x.id === entryId; });
+          if (!entry) return;
+          var home = findHomeForEntry(entry);
+          var resList = getHomeResidents(home);
+          if (resList.length < 2) {
+            markWhatsappSent(entryId);
+            directWaAnchor.href = buildWhatsappUrl(entry);
+            directWaAnchor.click();
+            return;
+          }
+          activeWaPickerEntryId = entryId;
+          var preferred = getPreferredResident(home);
+          waPickerSubtitle.textContent =
+            'Block ' + home.block + ' – Home ' + home.homeNo + ' · Select who should receive WhatsApp for ' + (entry.name || 'visitor') + '.';
+          var html = '';
+          resList.forEach(function (r, idx) {
+            var isIn = r.status === 'inside';
+            var isRec = preferred && r.id === preferred.id;
+            var waUrl = buildWhatsappUrl(entry, { ownerName: r.name, ownerPhone: r.phone });
+            var callHref = normalizeCallHref(r.phone);
+            html +=
+              '<div class="wa-picker-row' + (isIn ? ' is-inside' : '') + '">' +
+              '<div class="wa-picker-info">' +
+              '<div class="wa-picker-name">' + escapeHtml((idx + 1) + '. ' + r.name) + '</div>' +
+              '<div class="wa-picker-meta">' +
+              '<span class="res-state-text ' + (isIn ? 'is-inside' : 'is-outside') + '">' +
+              (isRec && isIn ? 'Inside · Recommended' : (isIn ? 'Inside' : 'Outside')) +
+              '</span>' +
+              (r.phone ? ' · <span class="mono">' + escapeHtml(r.phone) + '</span>' : '') +
+              '</div>' +
+              '</div>' +
+              '<div class="wa-picker-actions">' +
+              (callHref
+                ? '<a class="btn btn-call-sm" style="min-height:38px;" href="' + escapeHtml(callHref) + '" aria-label="Call ' + escapeHtml(r.name) + '">Call</a>'
+                : '') +
+              '<a class="btn btn-wa-sm" style="min-height:38px;" href="' +
+              escapeHtml(waUrl) +
+              '" target="_blank" rel="noopener noreferrer" data-wa-pick-id="' +
+              escapeHtml(r.id) +
+              '">WhatsApp</a>' +
+              '</div>' +
+              '</div>';
+          });
+          waPickerList.innerHTML = html;
+          waPickerModal.classList.add('open');
+        }
+
+        function closeWaPickerModal() {
+          activeWaPickerEntryId = null;
+          waPickerModal.classList.remove('open');
+        }
+
+        // Homes Directory Modal Logic (Multiple Residents per Home)
+        function appendHomeResidentRow(data) {
+          var rowData = data || {};
+          var row = document.createElement('div');
+          row.className = 'res-form-row';
+          row.setAttribute('data-res-id', rowData.id || '');
+          row.setAttribute('data-status', normalizeResidentStatus(rowData.status));
+          row.setAttribute('data-last-moved', rowData.lastMovedAt || '');
+
+          row.innerHTML =
+            '<span class="res-row-index"></span>' +
+            '<input type="text" class="input res-name-input" placeholder="Person name (e.g. Mr. Patel)" maxlength="80" autocomplete="off" value="' + escapeHtml(rowData.name || '') + '" />' +
+            '<input type="tel" class="input mono res-phone-input" placeholder="WhatsApp no" maxlength="20" inputmode="tel" autocomplete="off" value="' + escapeHtml(rowData.phone || '') + '" />' +
+            '<button type="button" class="res-remove-btn" title="Remove person" aria-label="Remove person">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>' +
+            '</button>';
+
+          homeResidentsRows.appendChild(row);
+          syncHomeResidentRowNumbers();
+        }
+
+        function syncHomeResidentRowNumbers() {
+          var rows = homeResidentsRows.querySelectorAll('.res-form-row');
+          for (var i = 0; i < rows.length; i++) {
+            var idxEl = rows[i].querySelector('.res-row-index');
+            var remBtn = rows[i].querySelector('.res-remove-btn');
+            if (idxEl) idxEl.textContent = String(i + 1) + '.';
+            if (remBtn) remBtn.disabled = rows.length <= 1;
+          }
+        }
+
         function renderHomesTable() {
           var q = homesSearchInput.value.trim().toLowerCase();
           var filtered = homes
             .filter(function (h) {
               if (!q) return true;
-              return [h.block, h.homeNo, h.ownerName, h.phone].join(' ').toLowerCase().indexOf(q) !== -1;
+              var resText = getHomeResidents(h).map(function (r) { return r.name + ' ' + r.phone; }).join(' ');
+              return [h.block, h.homeNo, h.ownerName, h.phone, resText].join(' ').toLowerCase().indexOf(q) !== -1;
             })
             .sort(function (a, b) {
               var bc = a.block.localeCompare(b.block, undefined, { numeric: true });
@@ -4874,12 +6362,29 @@
           homesEmptyNote.hidden = true;
           var html = '';
           filtered.forEach(function (h) {
+            var resList = getHomeResidents(h);
+            var resHtml = '<div class="home-res-cell-list">';
+            if (resList.length === 0) {
+              resHtml += '<span class="sub-note">—</span>';
+            } else {
+              resList.forEach(function (r, idx) {
+                resHtml +=
+                  '<div class="home-res-cell-item">' +
+                  '<strong>' + escapeHtml((idx + 1) + '. ' + r.name) + '</strong>' +
+                  '<span class="mono" style="color:var(--text-secondary);">' + escapeHtml(r.phone) + '</span>' +
+                  '<span class="res-state-text ' + (r.status === 'inside' ? 'is-inside' : 'is-outside') + '">' +
+                  (r.status === 'inside' ? 'Inside' : 'Outside') +
+                  '</span>' +
+                  '</div>';
+              });
+            }
+            resHtml += '</div>';
+
             html +=
               '<tr>' +
               '<td><strong>' + escapeHtml(h.block) + '</strong></td>' +
               '<td class="mono">' + escapeHtml(h.homeNo) + '</td>' +
-              '<td>' + (h.ownerName ? escapeHtml(h.ownerName) : '<span class="sub-note">—</span>') + '</td>' +
-              '<td class="mono">' + escapeHtml(h.phone) + '</td>' +
+              '<td>' + resHtml + '</td>' +
               '<td style="text-align:right; white-space:nowrap;">' +
               '<button type="button" class="btn-icon" data-home-action="edit" data-home-id="' + escapeHtml(h.id) + '" title="Edit home" aria-label="Edit Block ' + escapeHtml(h.block) + ' ' + escapeHtml(h.homeNo) + '">' +
               '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>' +
@@ -4896,6 +6401,8 @@
         function resetHomeForm() {
           editingHomeId = null;
           homeForm.reset();
+          homeResidentsRows.innerHTML = '';
+          appendHomeResidentRow({ name: '', phone: '', status: 'inside' });
           countryCodeInput.value = settings.countryCode || '91';
           saveHomeBtn.textContent = 'Add Home';
           cancelHomeEditBtn.hidden = true;
@@ -4926,6 +6433,12 @@
             populateBlockDropdown(prevBlock);
             populateHomeDropdown(prevBlock, prevHome);
           }
+          if (residentEntryModal.classList.contains('open')) {
+            var rPrevBlock = resBlockSelect.value;
+            var rPrevHome = resHomeSelect.value;
+            populateResBlockDropdown(rPrevBlock);
+            populateResHomeDropdown(resBlockSelect.value, rPrevHome);
+          }
         }
 
         function handleHomeFormSubmit(ev) {
@@ -4933,12 +6446,30 @@
           homeFormError.classList.remove('visible');
           var blockVal = homeBlockInput.value.trim();
           var noVal = homeNoInput.value.trim();
-          var ownerVal = homeOwnerInput.value.trim();
-          var phoneVal = homePhoneInput.value.trim();
           var ccVal = countryCodeInput.value.replace(/\D/g, '') || '91';
 
-          if (!blockVal || !noVal || !phoneVal) {
-            homeFormError.textContent = 'Please enter Block, Home No, and Owner WhatsApp Number.';
+          var rowEls = homeResidentsRows.querySelectorAll('.res-form-row');
+          var parsedResidents = [];
+          for (var i = 0; i < rowEls.length; i++) {
+            var rName = rowEls[i].querySelector('.res-name-input').value.trim();
+            var rPhone = rowEls[i].querySelector('.res-phone-input').value.trim();
+            if (!rName && !rPhone) continue;
+            if (!rPhone) {
+              homeFormError.textContent = 'Enter a WhatsApp number for ' + (rName || ('Person ' + (i + 1))) + '.';
+              homeFormError.classList.add('visible');
+              return;
+            }
+            parsedResidents.push({
+              id: rowEls[i].getAttribute('data-res-id') || ('r_' + generateId()),
+              name: rName || ('Person ' + (parsedResidents.length + 1)),
+              phone: rPhone,
+              status: normalizeResidentStatus(rowEls[i].getAttribute('data-status')),
+              lastMovedAt: rowEls[i].getAttribute('data-last-moved') || '',
+            });
+          }
+
+          if (!blockVal || !noVal || parsedResidents.length === 0) {
+            homeFormError.textContent = 'Please enter Block, Home No, and at least one resident with WhatsApp Number.';
             homeFormError.classList.add('visible');
             return;
           }
@@ -4959,37 +6490,70 @@
           settings.countryCode = ccVal;
           saveSettings();
 
+          var nowIso = new Date().toISOString();
           var item = {
             id: editingHomeId || generateId(),
             block: blockVal,
             homeNo: noVal,
-            ownerName: ownerVal,
-            phone: phoneVal,
+            ownerName: parsedResidents[0].name,
+            phone: parsedResidents[0].phone,
+            updatedAt: nowIso,
+            residents: parsedResidents,
           };
 
+          var homeKey = makeHomeGroupKey(blockVal, noVal);
+          delete deletedHomeKeys[homeKey];
+          delete deletedHomeIds[item.id];
+
+          var wasHomeEdit = Boolean(editingHomeId);
+          var prevHomesSnapshot = homes.slice();
           if (editingHomeId) {
             var idx = homes.findIndex(function (x) { return x.id === editingHomeId; });
             if (idx !== -1) homes[idx] = item;
-            showToast('Home updated', null);
+            else homes.push(item);
           } else {
             homes.push(item);
-            showToast('Added Block ' + blockVal + ' · ' + noVal, null);
+          }
+          homes = consolidateHomesList(homes);
+          lastHomeMutationAt = Date.now();
+
+          if (!saveHomes()) {
+            homes = prevHomesSnapshot;
+            return;
           }
 
-          saveHomes();
+          showToast(
+            (wasHomeEdit ? 'Home updated' : 'Added Block ' + blockVal + ' · ' + noVal) +
+              ' (' + parsedResidents.length + (parsedResidents.length === 1 ? ' resident)' : ' residents)'),
+            null
+          );
+
           syncHomeToAppsScript('save_home', item).then(function () {
-            scheduleAutoSync(500);
+            scheduleAutoSync(1200);
           });
           resetHomeForm();
           renderHomesTable();
+          if (entryModal.classList.contains('open')) {
+            populateBlockDropdown(blockSelect.value || blockVal);
+            populateHomeDropdown(blockSelect.value || blockVal, homeSelect.value || noVal);
+          }
+          if (residentEntryModal.classList.contains('open')) {
+            var rBlock = resBlockSelect.value || blockVal;
+            var rHome = resHomeSelect.value || (rBlock === blockVal ? noVal : '');
+            populateResBlockDropdown(rBlock);
+            populateResHomeDropdown(rBlock, rHome);
+          }
+          render();
         }
 
-        // Direct WhatsApp Message Builder (Single approval message)
-        function buildWhatsappMessage(entry) {
+        // Direct WhatsApp Message Builder (Single approval message, supports targetOverride)
+        function buildWhatsappMessage(entry, targetOverride) {
+          var smartTarget = targetOverride || getSmartEntryTarget(entry);
+          var greetName = smartTarget && smartTarget.ownerName ? smartTarget.ownerName : (entry.ownerName || '');
           var lines = [];
           lines.push('*VISITOR APPROVAL REQUEST*');
           lines.push('');
-          lines.push('Hello' + (entry.ownerName ? ' ' + entry.ownerName : '') + ',');
+          lines.push('Hello' + (greetName ? ' ' + greetName : '') + ',');
           lines.push('A visitor is waiting for your approval.');
           lines.push('');
           lines.push('*' + entry.name + '* | ' + (entry.type || 'Guest'));
@@ -5024,9 +6588,11 @@
           return lines.join('\n');
         }
 
-        function buildWhatsappUrl(entry) {
-          var digits = normalizeWaPhone(entry.ownerPhone || '');
-          var text = encodeURIComponent(buildWhatsappMessage(entry));
+        function buildWhatsappUrl(entry, targetOverride) {
+          var smartTarget = targetOverride || getSmartEntryTarget(entry);
+          var rawPhone = smartTarget && smartTarget.ownerPhone ? smartTarget.ownerPhone : (entry.ownerPhone || '');
+          var digits = normalizeWaPhone(rawPhone);
+          var text = encodeURIComponent(buildWhatsappMessage(entry, smartTarget));
           return digits ? 'https://wa.me/' + digits + '?text=' + text : 'https://wa.me/?text=' + text;
         }
 
@@ -5142,8 +6708,26 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               action: action,
-              id: home.id,
+              id: home.id || '',
+              block: home.block || '',
+              homeNo: home.homeNo || '',
               home: home,
+            }),
+          })
+            .then(function (res) { return res.json().catch(function () { return null; }); })
+            .catch(function () { return null; });
+        }
+
+        function syncResidentLogToAppsScript(logItem, home) {
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url) || !logItem) return Promise.resolve(null);
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'log_resident',
+              log: logItem,
+              home: home || null,
             }),
           })
             .then(function (res) { return res.json().catch(function () { return null; }); })
@@ -5182,6 +6766,7 @@
           }
           if (isSyncing) return Promise.resolve(null);
           isSyncing = true;
+          var syncStartedAt = Date.now();
 
           return fetch(url, {
             method: 'POST',
@@ -5263,39 +6848,107 @@
                 saveEntries();
               }
 
-              // Merge Homes & Owners directory from Google Sheet (and push any local-only homes up)
-              if (Array.isArray(data.homes)) {
-                var homeMap = {};
-                var remoteHomeIds = {};
-                for (var rIdx = 0; rIdx < data.homes.length; rIdx++) {
-                  var rh = data.homes[rIdx];
-                  if (!rh || !rh.id || !rh.block || !rh.homeNo) continue;
-                  homeMap[rh.id] = rh;
-                  remoteHomeIds[rh.id] = true;
-                }
-                var localOnlyHomes = [];
-                for (var lIdx = 0; lIdx < homes.length; lIdx++) {
-                  var lh = homes[lIdx];
-                  if (!lh || !lh.id) continue;
-                  if (!remoteHomeIds[lh.id]) {
-                    homeMap[lh.id] = lh;
-                    localOnlyHomes.push(lh);
+              // Merge Homes & Owners safely (respecting local edits, updatedAt timestamps, deleted homes, and old Apps Script without Residents JSON)
+              if (Array.isArray(data.homes) && lastHomeMutationAt <= syncStartedAt) {
+                var consolidatedRemote = consolidateHomesList(data.homes);
+                var localByKey = {};
+                homes.forEach(function (lh) {
+                  if (!lh || !lh.block || !lh.homeNo) return;
+                  localByKey[makeHomeGroupKey(lh.block, lh.homeNo)] = lh;
+                });
+
+                var nextHomesByKey = {};
+                var homesToPush = [];
+                var remoteKeys = {};
+
+                consolidatedRemote.forEach(function (rh) {
+                  if (!rh || !rh.block || !rh.homeNo) return;
+                  var rKey = makeHomeGroupKey(rh.block, rh.homeNo);
+                  if (deletedHomeKeys[rKey] || deletedHomeIds[rh.id]) return;
+                  remoteKeys[rKey] = true;
+
+                  var lh = localByKey[rKey];
+                  if (!lh) {
+                    nextHomesByKey[rKey] = rh;
+                    return;
                   }
-                }
-                homes = Object.keys(homeMap).map(function (k) { return homeMap[k]; });
+
+                  var remoteHasFullRes = Array.isArray(data.homes) && data.homes.some(function (rawR) {
+                    return rawR && makeHomeGroupKey(rawR.block, rawR.homeNo) === rKey && Array.isArray(rawR.residents) && rawR.residents.length > 0;
+                  });
+                  var remoteMs = rh.updatedAt ? new Date(rh.updatedAt).getTime() : 0;
+                  var localMs = lh.updatedAt ? new Date(lh.updatedAt).getTime() : 0;
+
+                  if (!remoteHasFullRes) {
+                    // Older Apps Script deployed (no Residents JSON): keep local multi-resident list & statuses intact
+                    nextHomesByKey[rKey] = lh;
+                    if (getHomeResidents(lh).length > 1) {
+                      homesToPush.push(lh);
+                    }
+                  } else if (remoteMs > localMs) {
+                    // Remote is strictly newer (edited on another phone/device)
+                    nextHomesByKey[rKey] = rh;
+                  } else {
+                    // Local is newer or equal: preserve local edits (including removed residents & phone edits)
+                    nextHomesByKey[rKey] = lh;
+                    if (localMs > remoteMs) {
+                      homesToPush.push(lh);
+                    }
+                  }
+                });
+
+                // Keep any local-only homes and push them up to Google Sheet
+                Object.keys(localByKey).forEach(function (lKey) {
+                  if (!remoteKeys[lKey] && !deletedHomeKeys[lKey]) {
+                    nextHomesByKey[lKey] = localByKey[lKey];
+                    homesToPush.push(localByKey[lKey]);
+                  }
+                });
+
+                homes = consolidateHomesList(Object.keys(nextHomesByKey).map(function (k) { return nextHomesByKey[k]; }));
                 saveHomes();
-                if (localOnlyHomes.length > 0) {
+
+                if (homesToPush.length > 0) {
                   fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'save_homes_bulk', homes: localOnlyHomes }),
+                    body: JSON.stringify({ action: 'save_homes_bulk', homes: homesToPush }),
                   }).catch(function () {});
                 }
+              }
+
+              // Merge Resident Logs from Google Sheet (NO photos)
+              if (Array.isArray(data.residentLogs)) {
+                var rlMap = {};
+                residentLogs.forEach(function (l) {
+                  if (l && l.id) rlMap[l.id] = l;
+                });
+                data.residentLogs.forEach(function (rl) {
+                  if (rl && rl.id && !rlMap[rl.id]) {
+                    rlMap[rl.id] = rl;
+                  }
+                });
+                residentLogs = Object.keys(rlMap)
+                  .map(function (k) { return rlMap[k]; })
+                  .sort(function (a, b) {
+                    return new Date(b.time).getTime() - new Date(a.time).getTime();
+                  })
+                  .slice(0, 300);
+                saveResidentLogs();
               }
 
               render();
               if (homesModal.classList.contains('open')) {
                 renderHomesTable();
+              }
+              if (entryModal.classList.contains('open')) {
+                populateBlockDropdown(blockSelect.value);
+                populateHomeDropdown(blockSelect.value, homeSelect.value);
+              }
+              if (residentEntryModal.classList.contains('open')) {
+                populateResBlockDropdown(resBlockSelect.value);
+                populateResHomeDropdown(resBlockSelect.value, resHomeSelect.value);
+                renderResidentLogs();
               }
               if (showFeedback) {
                 showToast('Synced ' + entries.length + ' entries & ' + homes.length + ' homes', null);
@@ -5424,11 +7077,52 @@
         }
 
         // Event Listeners
-        document.getElementById('newEntryBtn').addEventListener('click', function () {
+        document.getElementById('newEntryBtn').addEventListener('click', openEntryChooser);
+        emptyAddBtn.addEventListener('click', openEntryChooser);
+        document.getElementById('closeEntryChooserBtn').addEventListener('click', closeEntryChooser);
+        document.getElementById('chooseVisitorBtn').addEventListener('click', function () {
+          closeEntryChooser();
           openEntryModal(null);
         });
-        emptyAddBtn.addEventListener('click', function () {
-          openEntryModal(null);
+        document.getElementById('chooseResidentBtn').addEventListener('click', openResidentEntryModal);
+
+        document.getElementById('closeResidentEntryBtn').addEventListener('click', closeResidentEntryModal);
+        document.getElementById('doneResidentEntryBtn').addEventListener('click', closeResidentEntryModal);
+        document.getElementById('resManageHomesBtn').addEventListener('click', openHomesModal);
+        residentEntryModal.addEventListener('click', function (ev) {
+          if (ev.target === residentEntryModal) closeResidentEntryModal();
+        });
+        resBlockSelect.addEventListener('change', function () {
+          populateResHomeDropdown(resBlockSelect.value, '');
+        });
+        resHomeSelect.addEventListener('change', renderResidentEntryPersons);
+        resPersonList.addEventListener('click', function (ev) {
+          var btn = ev.target.closest('[data-res-status]');
+          if (!btn) return;
+          markResidentStatus(
+            btn.getAttribute('data-res-home-id'),
+            btn.getAttribute('data-res-id'),
+            btn.getAttribute('data-res-status')
+          );
+        });
+
+        document.getElementById('closeWaPickerBtn').addEventListener('click', closeWaPickerModal);
+        document.getElementById('cancelWaPickerBtn').addEventListener('click', closeWaPickerModal);
+        waPickerModal.addEventListener('click', function (ev) {
+          if (ev.target === waPickerModal) closeWaPickerModal();
+        });
+        waPickerList.addEventListener('click', function (ev) {
+          var waBtn = ev.target.closest('[data-wa-pick-id]');
+          if (!waBtn || !activeWaPickerEntryId) return;
+          markWhatsappSent(activeWaPickerEntryId);
+          setTimeout(closeWaPickerModal, 120);
+        });
+
+        ownerResidentChips.addEventListener('click', function (ev) {
+          var chip = ev.target.closest('[data-pick-res-id]');
+          if (!chip) return;
+          selectedOwnerResidentId = chip.getAttribute('data-pick-res-id') || '';
+          updateOwnerPreview();
         });
 
         document.getElementById('brandHome').addEventListener('click', function (ev) {
@@ -5456,9 +7150,7 @@
           });
         });
 
-        document.getElementById('bottomAddBtn').addEventListener('click', function () {
-          openEntryModal(null);
-        });
+        document.getElementById('bottomAddBtn').addEventListener('click', openEntryChooser);
         document.getElementById('bottomLogBtn').addEventListener('click', openLogOverlay);
         document.getElementById('navLogBtn').addEventListener('click', openLogOverlay);
         document.getElementById('closeLogBtn').addEventListener('click', closeLogOverlay);
@@ -5487,7 +7179,16 @@
           if (!id) return;
           if (action === 'photo') openPhotoModal(id);
           else if (action === 'set-approval') setApprovalStatus(id, trigger.getAttribute('data-approval-val'));
-          else if (action === 'whatsapp') markWhatsappSent(id);
+          else if (action === 'whatsapp') {
+            var detailEntry = entries.find(function (x) { return x.id === id; });
+            var detailHome = findHomeForEntry(detailEntry);
+            if (getHomeResidents(detailHome).length >= 2) {
+              ev.preventDefault();
+              openWaPickerModal(id);
+            } else {
+              markWhatsappSent(id);
+            }
+          }
           else if (action === 'tick-out') markCheckedOut(id);
           else if (action === 'undo-out') undoCheckedOut(id);
           else if (action === 'edit') {
@@ -5497,6 +7198,23 @@
         }
         logDetailBody.addEventListener('click', handleLogDetailAction);
         logDetailFooter.addEventListener('click', handleLogDetailAction);
+        document.getElementById('navRepeatBtn').addEventListener('click', openRepeatModal);
+        document.getElementById('mobileRepeatBtn').addEventListener('click', openRepeatModal);
+        modalRepeatBtn.addEventListener('click', openRepeatModal);
+        document.getElementById('closeRepeatModal').addEventListener('click', closeRepeatModal);
+        repeatModal.addEventListener('click', function (ev) {
+          if (ev.target === repeatModal) closeRepeatModal();
+        });
+        repeatSearchInput.addEventListener('input', renderRepeatList);
+        repeatSearchForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          renderRepeatList();
+        });
+        repeatList.addEventListener('click', function (ev) {
+          var row = ev.target.closest('[data-repeat-id]');
+          if (!row) return;
+          applyRepeatVisitor(row.getAttribute('data-repeat-id'));
+        });
         document.getElementById('bottomHomesBtn').addEventListener('click', openHomesModal);
         document.getElementById('navHomesBtn').addEventListener('click', openHomesModal);
         document.getElementById('mobileHomesBtn').addEventListener('click', openHomesModal);
@@ -5535,7 +7253,14 @@
             if (nextApproval) setApprovalStatus(id, nextApproval);
           }
           else if (action === 'whatsapp') {
-            markWhatsappSent(id);
+            var listEntry = entries.find(function (x) { return x.id === id; });
+            var listHome = findHomeForEntry(listEntry);
+            if (getHomeResidents(listHome).length >= 2) {
+              ev.preventDefault();
+              openWaPickerModal(id);
+            } else {
+              markWhatsappSent(id);
+            }
           }
           else if (action === 'edit') openEntryModal(id);
           else if (action === 'delete') openDeleteModal(id);
@@ -5589,6 +7314,20 @@
         saveAppsScriptBtn.addEventListener('click', saveAppsScriptUrl);
         testAppsScriptBtn.addEventListener('click', testAppsScriptUrl);
         homesSearchInput.addEventListener('input', renderHomesTable);
+        addHomeResidentBtn.addEventListener('click', function () {
+          appendHomeResidentRow({ name: '', phone: '', status: 'inside' });
+          var rows = homeResidentsRows.querySelectorAll('.res-name-input');
+          if (rows.length > 0) rows[rows.length - 1].focus();
+        });
+        homeResidentsRows.addEventListener('click', function (ev) {
+          var rem = ev.target.closest('.res-remove-btn');
+          if (!rem || rem.disabled) return;
+          var row = rem.closest('.res-form-row');
+          if (row && homeResidentsRows.querySelectorAll('.res-form-row').length > 1) {
+            row.remove();
+            syncHomeResidentRowNumbers();
+          }
+        });
         homesTbody.addEventListener('click', function (ev) {
           var btn = ev.target.closest('[data-home-action]');
           if (!btn) return;
@@ -5600,10 +7339,19 @@
             editingHomeId = found.id;
             homeBlockInput.value = found.block;
             homeNoInput.value = found.homeNo;
-            homeOwnerInput.value = found.ownerName || '';
-            homePhoneInput.value = found.phone;
+            homeResidentsRows.innerHTML = '';
+            var resList = getHomeResidents(found);
+            if (resList.length === 0) {
+              appendHomeResidentRow({ name: '', phone: '', status: 'inside' });
+            } else {
+              resList.forEach(function (r) { appendHomeResidentRow(r); });
+            }
             saveHomeBtn.textContent = 'Update Home';
             cancelHomeEditBtn.hidden = false;
+            var homesBody = homesModal.querySelector('.modal-body');
+            if (homesBody && typeof homesBody.scrollTo === 'function') {
+              homesBody.scrollTo({ top: 0, behavior: 'smooth' });
+            }
             homeBlockInput.focus();
           } else if (action === 'delete') {
             pendingDeleteId = null;
@@ -5671,14 +7419,32 @@
         confirmDeleteBtn.addEventListener('click', function () {
           if (pendingDeleteHomeId) {
             var homeId = pendingDeleteHomeId;
+            var delTarget = homes.find(function (h) { return h.id === homeId; });
+            var delKey = delTarget ? makeHomeGroupKey(delTarget.block, delTarget.homeNo) : '';
+            deletedHomeIds[homeId] = true;
+            if (delKey) deletedHomeKeys[delKey] = true;
             homes = homes.filter(function (h) { return h.id !== homeId; });
+            lastHomeMutationAt = Date.now();
             saveHomes();
-            syncHomeToAppsScript('delete_home', { id: homeId }).then(function () {
-              scheduleAutoSync(500);
+            syncHomeToAppsScript('delete_home', {
+              id: homeId,
+              block: delTarget ? delTarget.block : '',
+              homeNo: delTarget ? delTarget.homeNo : '',
+            }).then(function () {
+              scheduleAutoSync(1200);
             });
             pendingDeleteHomeId = null;
             closeDeleteModal();
             renderHomesTable();
+            if (entryModal.classList.contains('open')) {
+              populateBlockDropdown(blockSelect.value);
+              populateHomeDropdown(blockSelect.value, homeSelect.value);
+            }
+            if (residentEntryModal.classList.contains('open')) {
+              populateResBlockDropdown(resBlockSelect.value);
+              populateResHomeDropdown(resBlockSelect.value, resHomeSelect.value);
+            }
+            render();
             showToast('Home deleted', null);
             return;
           }
@@ -5706,16 +7472,20 @@
 
         document.addEventListener('keydown', function (ev) {
           if (ev.key === 'Escape') {
-            if (!cameraOverlay.hidden) {
+            if (waPickerModal.classList.contains('open')) closeWaPickerModal();
+            else if (!cameraOverlay.hidden) {
               stopCameraStream();
             } else if (deleteModal.classList.contains('open')) {
               pendingDeleteHomeId = null;
               closeDeleteModal();
-            } else if (homesModal.classList.contains('open')) closeHomesModal();
+            } else if (repeatModal.classList.contains('open')) closeRepeatModal();
+            else if (residentEntryModal.classList.contains('open')) closeResidentEntryModal();
+            else if (homesModal.classList.contains('open')) closeHomesModal();
             else if (photoModal.classList.contains('open')) photoModal.classList.remove('open');
             else if (entryModal.classList.contains('open')) closeEntryModal();
             else if (logDetailModal.classList.contains('open')) closeLogDetailModal();
             else if (!logOverlay.hidden) closeLogOverlay();
+            else if (!entryChooserOverlay.hidden) closeEntryChooser();
           }
         });
 
@@ -5728,7 +7498,9 @@
         // Initialize
         settings = loadSettings();
         homes = loadHomes();
+        residentLogs = loadResidentLogs();
         entries = loadEntries();
+        resetHomeForm();
         updateLiveClock();
         setInterval(updateLiveClock, 1000);
         render();
