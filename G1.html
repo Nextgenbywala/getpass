@@ -21,6 +21,8 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
     <style>
       :root {
         --bg: #f4f6f8;
@@ -415,6 +417,437 @@
 
       #repeatModal {
         z-index: 70;
+      }
+
+      /* Temporary Startup Sync Banner (hides automatically after sync finishes) */
+      .startup-sync-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .startup-sync-bar.is-error {
+        border-color: var(--inside-amber-border);
+        background: var(--inside-amber-bg);
+        color: var(--inside-amber);
+      }
+
+      .startup-sync-spinner {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2px solid var(--border-strong);
+        border-top-color: var(--primary);
+        animation: gatepassSpin 0.75s linear infinite;
+        flex-shrink: 0;
+      }
+
+      @keyframes gatepassSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Resident QR Code Pass, Buttons & Full-Screen Scanner */
+      .res-qr-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+        flex-wrap: wrap;
+      }
+
+      .res-qr-bar-text {
+        min-width: 0;
+        flex: 1 1 180px;
+      }
+
+      .res-qr-bar-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.25;
+      }
+
+      .res-qr-bar-sub {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .res-qr-scan-btn {
+        background: var(--primary);
+        color: var(--primary-ink);
+        border: 1px solid var(--primary);
+        min-height: 40px;
+        padding: 8px 14px;
+        border-radius: var(--radius-md);
+        font-size: 13px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .res-qr-scan-btn:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-qr-xs {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: 24px;
+        padding: 2px 7px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        white-space: nowrap;
+        line-height: 1.2;
+      }
+
+      .btn-qr-xs:hover {
+        background: var(--surface-hover);
+      }
+
+      .btn-qr-xs.is-saved {
+        background: var(--out-green-bg);
+        border-color: var(--out-green-border);
+        color: var(--out-green);
+      }
+
+      .btn-qr-xs.is-saved:hover {
+        background: #dcfce7;
+      }
+
+      .res-person-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+      }
+
+      .res-card-qr-btn {
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .homes-qr-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .homes-qr-link {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--wa-green-hover);
+        text-decoration: none;
+        padding: 6px 10px;
+        border: 1px solid #a7f3d0;
+        border-radius: var(--radius-sm);
+        background: #ecfdf5;
+        white-space: nowrap;
+      }
+
+      .homes-qr-link:hover {
+        background: #d1fae5;
+      }
+
+      #qrCardModal {
+        z-index: 78;
+      }
+
+      .qr-card-preview-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 12px;
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+      }
+
+      .qr-card-canvas {
+        width: 100%;
+        max-width: 280px;
+        height: auto;
+        display: block;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      }
+
+      .qr-card-status {
+        margin: 10px 0 0;
+        font-size: 12px;
+        text-align: center;
+        color: var(--text-muted);
+        min-height: 18px;
+      }
+
+      .qr-card-status.is-saved {
+        color: var(--out-green);
+        font-weight: 600;
+      }
+
+      .qr-card-status.is-error {
+        color: var(--danger);
+        font-weight: 600;
+      }
+
+      .qr-card-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .qr-card-actions .btn {
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 13px;
+        width: 100%;
+      }
+
+      /* Full-Screen QR Scanner Overlay */
+      .qr-scan-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 230;
+        background: #020617;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+
+      .qr-scan-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .qr-scan-top {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: max(14px, env(safe-area-inset-top)) 16px 14px;
+        background: linear-gradient(180deg, rgba(2, 6, 23, 0.78) 0%, rgba(2, 6, 23, 0) 100%);
+      }
+
+      .qr-scan-center {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        padding: 16px;
+        pointer-events: none;
+      }
+
+      .qr-scan-box {
+        position: relative;
+        width: min(72vw, 270px);
+        aspect-ratio: 1 / 1;
+        border-radius: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.45);
+        box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.42);
+        overflow: hidden;
+      }
+
+      .qr-scan-box.is-inside {
+        border-color: #4ade80;
+      }
+
+      .qr-scan-box.is-outside {
+        border-color: #fbbf24;
+      }
+
+      .qr-scan-box.is-error {
+        border-color: #f87171;
+      }
+
+      .qr-scan-line {
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: #4ade80;
+        box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
+        animation: qrScanSweep 2.1s ease-in-out infinite;
+      }
+
+      @keyframes qrScanSweep {
+        0%,
+        100% {
+          top: 12%;
+        }
+        50% {
+          top: 86%;
+        }
+      }
+
+      .qr-scan-hint {
+        margin-top: 16px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.72);
+        color: #f8fafc;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .qr-scan-bottom {
+        position: relative;
+        z-index: 3;
+        padding: 12px 16px max(18px, env(safe-area-inset-bottom));
+        background: linear-gradient(0deg, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0) 100%);
+        min-height: 112px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      .qr-result-card {
+        width: 100%;
+        max-width: 440px;
+        background: #ffffff;
+        color: var(--text);
+        border-radius: 14px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
+        border: 2px solid var(--border);
+      }
+
+      .qr-result-card.is-inside {
+        border-color: var(--out-green);
+        background: #f0fdf4;
+      }
+
+      .qr-result-card.is-outside {
+        border-color: var(--inside-amber);
+        background: #fffbeb;
+      }
+
+      .qr-result-card.is-error {
+        border-color: var(--danger);
+        background: #fef2f2;
+      }
+
+      .qr-result-tick {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: #ffffff;
+        background: var(--primary);
+      }
+
+      .qr-result-card.is-inside .qr-result-tick {
+        background: var(--out-green);
+      }
+
+      .qr-result-card.is-outside .qr-result-tick {
+        background: var(--inside-amber);
+      }
+
+      .qr-result-card.is-error .qr-result-tick {
+        background: var(--danger);
+      }
+
+      .qr-result-info {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .qr-result-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.25;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .qr-result-meta {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-top: 2px;
+      }
+
+      .qr-result-status {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        margin-top: 3px;
+      }
+
+      .qr-result-card.is-inside .qr-result-status {
+        color: var(--out-green);
+      }
+
+      .qr-result-card.is-outside .qr-result-status {
+        color: var(--inside-amber);
+      }
+
+      .qr-result-card.is-error .qr-result-status {
+        color: var(--danger);
+      }
+
+      .qr-result-undo {
+        min-height: 36px;
+        padding: 6px 10px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: #ffffff;
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       /* Full-Screen New Entry Chooser */
@@ -2707,8 +3140,11 @@
         .toolbar,
         .mobile-segments,
         .bottom-app-bar,
+        .startup-sync-bar,
         .entry-chooser-overlay,
         .log-overlay,
+        .camera-overlay,
+        .qr-scan-overlay,
         .toast-wrap,
         .modal-backdrop,
         .actions-cell,
@@ -2823,6 +3259,13 @@
       <!-- Compact Clock Row -->
       <div class="page-header">
         <div class="live-clock" id="liveClock" aria-live="off"></div>
+      </div>
+
+      <!-- Temporary Startup Sync Banner (auto-hides once synced) -->
+      <div class="startup-sync-bar" id="startupSyncBar" role="status" aria-live="polite" hidden>
+        <span class="startup-sync-spinner" id="startupSyncSpinner" aria-hidden="true"></span>
+        <span id="startupSyncText">Syncing previous Google Sheet data...</span>
+        <button type="button" class="btn-mini" id="startupSyncRetryBtn" hidden>Retry</button>
       </div>
 
       <!-- Summary Strip -->
@@ -3120,6 +3563,25 @@
           </div>
         </div>
         <div class="modal-body">
+          <div class="res-qr-bar">
+            <div class="res-qr-bar-text">
+              <div class="res-qr-bar-title">Auto In / Out with QR Code</div>
+              <div class="res-qr-bar-sub">Scan a resident QR pass to flip Inside / Outside instantly.</div>
+            </div>
+            <button type="button" class="res-qr-scan-btn" id="openQrScannerBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                <rect x="7" y="7" width="4" height="4"></rect>
+                <rect x="13" y="7" width="4" height="4"></rect>
+                <rect x="7" y="13" width="4" height="4"></rect>
+                <path d="M13 13h4v4"></path>
+              </svg>
+              <span>Scan QR</span>
+            </button>
+          </div>
           <div class="res-select-grid">
             <div class="field">
               <label for="resBlockSelect">Block</label>
@@ -3489,8 +3951,12 @@
           </form>
 
           <div class="homes-bar">
-            <input type="search" id="homesSearchInput" class="input" style="max-width:280px; min-height:36px;" placeholder="Filter block, home no, or resident..." aria-label="Search homes directory" />
-            <span id="homesCountLabel" style="font-size:12px; color:var(--text-muted);">0 homes saved</span>
+            <input type="search" id="homesSearchInput" class="input" style="max-width:260px; min-height:36px;" placeholder="Filter block, home no, or resident..." aria-label="Search homes directory" />
+            <div class="homes-qr-actions">
+              <button type="button" class="btn btn-secondary" id="uploadAllQrsBtn" style="min-height:36px; padding:6px 12px; font-size:12.5px;">Upload All QRs to Drive</button>
+              <a class="homes-qr-link" id="openQrFolderLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open QR Folder</a>
+              <span id="homesCountLabel" style="font-size:12px; color:var(--text-muted);">0 homes saved</span>
+            </div>
           </div>
 
           <div class="homes-table-wrap">
@@ -3588,6 +4054,78 @@
       </div>
     </div>
 
+    <!-- Resident QR Pass Modal -->
+    <div class="modal-backdrop" id="qrCardModal" role="dialog" aria-modal="true" aria-labelledby="qrCardModalTitle">
+      <div class="modal-dialog small">
+        <div class="modal-header">
+          <h2 class="modal-title" id="qrCardModalTitle">Resident QR Pass</h2>
+          <button type="button" class="btn-icon" id="closeQrCardBtn" aria-label="Close QR pass">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="qr-card-preview-wrap">
+            <canvas id="qrCardCanvas" class="qr-card-canvas" width="540" height="700" aria-label="Resident QR code pass"></canvas>
+          </div>
+          <p class="qr-card-status" id="qrCardStatus"></p>
+          <div class="qr-card-actions">
+            <button type="button" class="btn btn-primary" id="qrDownloadBtn">Download PNG</button>
+            <button type="button" class="btn btn-secondary" id="qrSaveDriveBtn">Save to Drive</button>
+            <a class="btn btn-secondary" id="qrOpenDriveLink" href="#" target="_blank" rel="noopener noreferrer" hidden style="text-decoration:none;">Open Drive QR</a>
+            <button type="button" class="btn btn-secondary" id="qrCopyLinkBtn" hidden>Copy Drive Link</button>
+            <a class="btn btn-wa" id="qrShareWaLink" href="#" target="_blank" rel="noopener noreferrer" style="grid-column: 1 / -1;">Share on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen QR Scanner Overlay (Auto Inside / Outside + Vibrate) -->
+    <div class="qr-scan-overlay" id="qrScanOverlay" role="dialog" aria-modal="true" aria-label="Resident QR scanner" hidden>
+      <video id="qrScanVideo" class="qr-scan-video" autoplay playsinline muted></video>
+      <canvas id="qrScanCanvas" hidden></canvas>
+      <div class="qr-scan-top">
+        <button type="button" class="cam-ctrl-btn" id="closeQrScanBtn" aria-label="Close QR scanner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+          <span>Close</span>
+        </button>
+        <span class="camera-overlay-label" id="qrScanCamLabel">Back Camera · QR</span>
+        <button type="button" class="cam-ctrl-btn" id="switchQrCamBtn" aria-label="Flip QR scanner camera">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          <span>Flip</span>
+        </button>
+      </div>
+      <div class="qr-scan-center">
+        <div class="qr-scan-box" id="qrScanBox">
+          <div class="qr-scan-line"></div>
+        </div>
+        <div class="qr-scan-hint" id="qrScanHint">Show Resident QR code inside the box</div>
+      </div>
+      <div class="qr-scan-bottom">
+        <div class="qr-result-card" id="qrResultCard" hidden>
+          <div class="qr-result-tick" id="qrResultTick" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          </div>
+          <div class="qr-result-info">
+            <div class="qr-result-name" id="qrResultName">—</div>
+            <div class="qr-result-meta" id="qrResultMeta"></div>
+            <div class="qr-result-status" id="qrResultStatus"></div>
+          </div>
+          <button type="button" class="qr-result-undo" id="qrResultUndoBtn" hidden>Flip</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Toast Notification -->
     <div class="toast-wrap" aria-live="polite">
       <div class="toast" id="toast">
@@ -3613,7 +4151,17 @@
         var residentLogs = [];
         var selectedOwnerResidentId = '';
         var activeWaPickerEntryId = null;
-        var settings = { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL };
+        var settings = { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '' };
+        var qrScanStream = null;
+        var qrScanRaf = 0;
+        var qrScanFacingMode = 'environment';
+        var qrLastScanMap = {};
+        var qrScanBusy = false;
+        var qrBarcodeDetector = null;
+        var qrResultHideTimer = null;
+        var activeQrCard = null;
+        var lastQrScanUndo = null;
+        var isBulkUploadingQrs = false;
         var activeStatusFilter = 'all';
         var editingId = null;
         var currentDraftId = '';
@@ -3629,6 +4177,7 @@
         var toastTimer = null;
         var lastUndoAction = null;
         var isSyncing = false;
+        var isInitialSyncing = false;
         var autoSyncTimer = null;
         var lastHomeMutationAt = 0;
         var deletedHomeKeys = {};
@@ -3636,6 +4185,10 @@
 
         // DOM References
         var liveClockEl = document.getElementById('liveClock');
+        var startupSyncBar = document.getElementById('startupSyncBar');
+        var startupSyncSpinner = document.getElementById('startupSyncSpinner');
+        var startupSyncText = document.getElementById('startupSyncText');
+        var startupSyncRetryBtn = document.getElementById('startupSyncRetryBtn');
         var statTotalEl = document.getElementById('statTotal');
         var statInsideEl = document.getElementById('statInside');
         var statPendingEl = document.getElementById('statPending');
@@ -3927,29 +4480,39 @@
           return st === 'outside' ? 'outside' : 'inside';
         }
 
+        function makeResidentQrPayload(residentId) {
+          return 'GP:R:' + String(residentId || '').trim();
+        }
+
         function getHomeResidents(home) {
           if (!home) return [];
           if (Array.isArray(home.residents) && home.residents.length > 0) {
             return home.residents
               .filter(function (r) { return r && (r.phone || r.name); })
               .map(function (r, idx) {
+                var rId = r.id || ('r_' + home.id + '_' + idx);
                 return {
-                  id: r.id || ('r_' + home.id + '_' + idx),
+                  id: rId,
                   name: String(r.name || ('Person ' + (idx + 1))).trim(),
                   phone: String(r.phone || '').trim(),
                   status: normalizeResidentStatus(r.status),
                   lastMovedAt: r.lastMovedAt || '',
+                  qrCode: String(r.qrCode || makeResidentQrPayload(rId)).trim(),
+                  qrUrl: isSafeHttpUrl(r.qrUrl) ? String(r.qrUrl).trim() : '',
                 };
               });
           }
           if (home.phone || home.ownerName) {
+            var fallbackId = 'r_' + (home.id || '0') + '_0';
             return [
               {
-                id: 'r_' + (home.id || '0') + '_0',
+                id: fallbackId,
                 name: String(home.ownerName || 'Owner').trim(),
                 phone: String(home.phone || '').trim(),
                 status: 'inside',
                 lastMovedAt: '',
+                qrCode: makeResidentQrPayload(fallbackId),
+                qrUrl: '',
               },
             ];
           }
@@ -4032,6 +4595,12 @@
                   if (!prev.phone && r.phone) {
                     prev.phone = r.phone;
                   }
+                  if (!prev.qrCode && r.qrCode) {
+                    prev.qrCode = r.qrCode;
+                  }
+                  if (!prev.qrUrl && isSafeHttpUrl(r.qrUrl)) {
+                    prev.qrUrl = String(r.qrUrl).trim();
+                  }
                 }
               });
               if (group.residents.length > 0) {
@@ -4096,15 +4665,17 @@
         function loadSettings() {
           try {
             var raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
-            if (!raw) return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL };
+            if (!raw) return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '' };
             var parsed = JSON.parse(raw);
             var url = parsed && typeof parsed.appsScriptUrl === 'string' ? parsed.appsScriptUrl.trim() : '';
+            var folderUrl = parsed && typeof parsed.qrFolderUrl === 'string' ? parsed.qrFolderUrl.trim() : '';
             return {
               countryCode: String((parsed && parsed.countryCode) || '91').replace(/\D/g, '') || '91',
               appsScriptUrl: isSafeAppsScriptUrl(url) ? url : DEFAULT_APPS_SCRIPT_URL,
+              qrFolderUrl: isSafeHttpUrl(folderUrl) ? folderUrl : '',
             };
           } catch (err) {
-            return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL };
+            return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '' };
           }
         }
 
@@ -4324,9 +4895,15 @@
             mobileList.hidden = true;
             resultFooter.hidden = true;
             if (entries.length === 0) {
-              emptyTitle.textContent = 'No visitor entries yet';
-              emptyDesc.textContent = 'Tap New Entry to capture a visitor photo, phone number, bike or vehicle number, and auto time-in.';
-              emptyAddBtn.hidden = false;
+              if (isInitialSyncing) {
+                emptyTitle.textContent = 'Syncing previous data...';
+                emptyDesc.textContent = 'Loading your visitor entries, homes, and resident status from Google Sheet.';
+                emptyAddBtn.hidden = true;
+              } else {
+                emptyTitle.textContent = 'No visitor entries yet';
+                emptyDesc.textContent = 'Tap New Entry to capture a visitor photo, phone number, bike or vehicle number, and auto time-in.';
+                emptyAddBtn.hidden = false;
+              }
             } else {
               emptyTitle.textContent = 'No matching entries';
               emptyDesc.textContent = 'Try adjusting your search text, visitor type, status, or date filter.';
@@ -6161,9 +6738,12 @@
               escapeHtml(movedText) +
               '</div>' +
               '</div>' +
+              '<div class="res-person-actions">' +
+              '<button type="button" class="btn-qr-xs res-card-qr-btn' + (r.qrUrl ? ' is-saved' : '') + '" data-qr-open-home="' + escapeHtml(home.id) + '" data-qr-open-res="' + escapeHtml(r.id) + '" title="' + (r.qrUrl ? 'View / Download QR (Saved on Drive)' : 'View / Download QR') + '">QR</button>' +
               '<div class="res-toggle-group" role="group" aria-label="Status for ' + escapeHtml(r.name) + '">' +
               '<button type="button" class="res-toggle-btn' + (isIn ? ' is-active-inside' : '') + '" data-res-home-id="' + escapeHtml(home.id) + '" data-res-id="' + escapeHtml(r.id) + '" data-res-status="inside" aria-pressed="' + (isIn ? 'true' : 'false') + '">Inside</button>' +
               '<button type="button" class="res-toggle-btn' + (!isIn ? ' is-active-outside' : '') + '" data-res-home-id="' + escapeHtml(home.id) + '" data-res-id="' + escapeHtml(r.id) + '" data-res-status="outside" aria-pressed="' + (!isIn ? 'true' : 'false') + '">Outside</button>' +
+              '</div>' +
               '</div>' +
               '</div>';
           });
@@ -6211,9 +6791,10 @@
           residentEntryModal.classList.remove('open');
         }
 
-        function markResidentStatus(homeId, residentId, nextStatus) {
+        function markResidentStatus(homeId, residentId, nextStatus, opts) {
+          var options = opts || {};
           var home = homes.find(function (h) { return h.id === homeId; });
-          if (!home) return;
+          if (!home) return null;
           var list = getHomeResidents(home);
           var nowIso = new Date().toISOString();
           var updatedRes = null;
@@ -6224,7 +6805,7 @@
               updatedRes = list[i];
             }
           }
-          if (!updatedRes) return;
+          if (!updatedRes) return null;
           home.residents = list;
           home.ownerName = list[0].name;
           home.phone = list[0].phone;
@@ -6250,8 +6831,618 @@
           });
           renderResidentEntryPersons();
           renderResidentLogs();
+          if (homesModal.classList.contains('open')) {
+            renderHomesTable();
+          }
           render();
-          showToast(updatedRes.name + ' marked ' + (updatedRes.status === 'inside' ? 'Inside' : 'Outside'), null);
+          if (!options.silentToast) {
+            showToast(updatedRes.name + ' marked ' + (updatedRes.status === 'inside' ? 'Inside' : 'Outside'), null);
+          }
+          return { home: home, resident: updatedRes, time: nowIso };
+        }
+
+        // ===== Unique Per-Person QR Pass, Google Drive Upload & Full-Screen Scanner =====
+        var qrCardModal = document.getElementById('qrCardModal');
+        var qrCardCanvas = document.getElementById('qrCardCanvas');
+        var qrCardStatus = document.getElementById('qrCardStatus');
+        var qrDownloadBtn = document.getElementById('qrDownloadBtn');
+        var qrSaveDriveBtn = document.getElementById('qrSaveDriveBtn');
+        var qrOpenDriveLink = document.getElementById('qrOpenDriveLink');
+        var qrCopyLinkBtn = document.getElementById('qrCopyLinkBtn');
+        var qrShareWaLink = document.getElementById('qrShareWaLink');
+        var uploadAllQrsBtn = document.getElementById('uploadAllQrsBtn');
+        var openQrFolderLink = document.getElementById('openQrFolderLink');
+
+        var qrScanOverlay = document.getElementById('qrScanOverlay');
+        var qrScanVideo = document.getElementById('qrScanVideo');
+        var qrScanCanvas = document.getElementById('qrScanCanvas');
+        var qrScanCamLabel = document.getElementById('qrScanCamLabel');
+        var qrScanBox = document.getElementById('qrScanBox');
+        var qrScanHint = document.getElementById('qrScanHint');
+        var qrResultCard = document.getElementById('qrResultCard');
+        var qrResultTick = document.getElementById('qrResultTick');
+        var qrResultName = document.getElementById('qrResultName');
+        var qrResultMeta = document.getElementById('qrResultMeta');
+        var qrResultStatus = document.getElementById('qrResultStatus');
+        var qrResultUndoBtn = document.getElementById('qrResultUndoBtn');
+
+        function updateQrFolderUi() {
+          if (settings.qrFolderUrl && isSafeHttpUrl(settings.qrFolderUrl)) {
+            openQrFolderLink.href = settings.qrFolderUrl;
+            openQrFolderLink.hidden = false;
+          } else {
+            openQrFolderLink.hidden = true;
+          }
+          var total = 0;
+          var missing = 0;
+          homes.forEach(function (h) {
+            getHomeResidents(h).forEach(function (r) {
+              total++;
+              if (!r.qrUrl) missing++;
+            });
+          });
+          if (!isBulkUploadingQrs) {
+            uploadAllQrsBtn.disabled = total === 0 || !isSafeAppsScriptUrl(settings.appsScriptUrl);
+            if (total > 0 && missing === 0) {
+              uploadAllQrsBtn.textContent = 'All QRs Saved (' + total + ')';
+            } else if (missing > 0) {
+              uploadAllQrsBtn.textContent = 'Upload QRs to Drive (' + missing + ')';
+            } else {
+              uploadAllQrsBtn.textContent = 'Upload All QRs to Drive';
+            }
+          }
+        }
+
+        function sanitizeQrFileName(name) {
+          return String(name || 'resident')
+            .replace(/[\\/:*?"<>|]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 60) || 'resident';
+        }
+
+        function drawRoundedRectPath(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        function renderResidentQrCanvas(home, resident, targetCanvas) {
+          var canvas = targetCanvas || document.createElement('canvas');
+          var W = 540;
+          var H = 700;
+          canvas.width = W;
+          canvas.height = H;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) return null;
+
+          var qrPayload = resident.qrCode || makeResidentQrPayload(resident.id);
+
+          // Card background
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          // Top dark header strip
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(0, 0, W, 118);
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '600 18px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('GATEPASS RESIDENT PASS', W / 2, 46);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 32px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillText('Block ' + String(home.block || '') + ' - ' + String(home.homeNo || ''), W / 2, 92);
+
+          // QR Box frame
+          var qrFrameSize = 360;
+          var qrFrameX = (W - qrFrameSize) / 2;
+          var qrFrameY = 148;
+          ctx.fillStyle = '#ffffff';
+          drawRoundedRectPath(ctx, qrFrameX, qrFrameY, qrFrameSize, qrFrameSize, 18);
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.stroke();
+
+          if (typeof window.qrcode === 'function') {
+            var qr = window.qrcode(0, 'M');
+            qr.addData(qrPayload);
+            qr.make();
+            var count = qr.getModuleCount();
+            var quietModules = 3;
+            var totalModules = count + quietModules * 2;
+            var drawArea = qrFrameSize - 24;
+            var cellSize = drawArea / totalModules;
+            var startX = qrFrameX + 12;
+            var startY = qrFrameY + 12;
+
+            ctx.fillStyle = '#0f172a';
+            for (var r = 0; r < count; r++) {
+              for (var c = 0; c < count; c++) {
+                if (qr.isDark(r, c)) {
+                  ctx.fillRect(
+                    startX + (c + quietModules) * cellSize,
+                    startY + (r + quietModules) * cellSize,
+                    Math.ceil(cellSize + 0.35),
+                    Math.ceil(cellSize + 0.35)
+                  );
+                }
+              }
+            }
+          } else {
+            ctx.fillStyle = '#b91c1c';
+            ctx.font = '600 18px sans-serif';
+            ctx.fillText('QR library needs internet once', W / 2, qrFrameY + qrFrameSize / 2 - 10);
+            ctx.fillStyle = '#475569';
+            ctx.font = '500 14px monospace';
+            ctx.fillText(qrPayload, W / 2, qrFrameY + qrFrameSize / 2 + 18);
+          }
+
+          // Resident Name
+          var resName = String(resident.name || 'Resident').trim();
+          var nameFontSize = resName.length > 22 ? 26 : 32;
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 ' + nameFontSize + 'px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillText(resName.slice(0, 30), W / 2, 560);
+
+          // Resident Phone
+          ctx.fillStyle = '#475569';
+          ctx.font = '500 22px "JetBrains Mono", ui-monospace, monospace';
+          ctx.fillText(resident.phone || '', W / 2, 598);
+
+          // Divider + ID footer
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(56, 626);
+          ctx.lineTo(W - 56, 626);
+          ctx.stroke();
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 16px "JetBrains Mono", ui-monospace, monospace';
+          ctx.fillText(qrPayload, W / 2, 658);
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '500 14px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillText('Show at security gate to mark Inside / Outside', W / 2, 682);
+
+          // Crisp outer border
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(2, 2, W - 4, H - 4);
+
+          return canvas;
+        }
+
+        function refreshQrCardModalUi(home, resident) {
+          var waPhone = normalizeWaPhone(resident.phone);
+          var msg = 'GatePass Resident QR Pass\n' +
+            'Name: ' + resident.name + '\n' +
+            'Block: ' + home.block + ' | Home: ' + home.homeNo + '\n' +
+            'Show this QR code at the security gate to mark Inside / Outside.';
+          if (resident.qrUrl) {
+            msg += '\nQR Pass Link: ' + resident.qrUrl;
+          }
+          if (waPhone) {
+            qrShareWaLink.href = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(msg);
+          } else {
+            qrShareWaLink.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+          }
+
+          if (resident.qrUrl && isSafeHttpUrl(resident.qrUrl)) {
+            qrCardStatus.textContent = 'Saved in Google Drive (anyone with link can download).';
+            qrCardStatus.className = 'qr-card-status is-saved';
+            qrOpenDriveLink.href = resident.qrUrl;
+            qrOpenDriveLink.hidden = false;
+            qrCopyLinkBtn.hidden = false;
+            qrSaveDriveBtn.textContent = 'Re-upload QR';
+          } else if (isSafeAppsScriptUrl(settings.appsScriptUrl)) {
+            qrCardStatus.textContent = 'Not uploaded to Google Drive yet.';
+            qrCardStatus.className = 'qr-card-status';
+            qrOpenDriveLink.hidden = true;
+            qrCopyLinkBtn.hidden = true;
+            qrSaveDriveBtn.textContent = 'Save to Drive';
+          } else {
+            qrCardStatus.textContent = 'Connect Apps Script URL in Homes to save QRs in Drive.';
+            qrCardStatus.className = 'qr-card-status';
+            qrOpenDriveLink.hidden = true;
+            qrCopyLinkBtn.hidden = true;
+            qrSaveDriveBtn.textContent = 'Save to Drive';
+          }
+          qrSaveDriveBtn.disabled = !isSafeAppsScriptUrl(settings.appsScriptUrl);
+        }
+
+        function openQrCardModal(homeId, residentId) {
+          var home = homes.find(function (h) { return h.id === homeId; });
+          if (!home) return;
+          var resList = getHomeResidents(home);
+          var resident = resList.find(function (r) { return r.id === residentId; });
+          if (!resident) return;
+
+          activeQrCard = { homeId: home.id, residentId: resident.id };
+          renderResidentQrCanvas(home, resident, qrCardCanvas);
+          refreshQrCardModalUi(home, resident);
+          qrCardModal.classList.add('open');
+        }
+
+        function closeQrCardModal() {
+          activeQrCard = null;
+          qrCardModal.classList.remove('open');
+        }
+
+        function uploadResidentQrToDrive(homeId, residentId) {
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url)) {
+            return Promise.resolve({ ok: false, error: 'Apps Script URL not connected.' });
+          }
+          var home = homes.find(function (h) { return h.id === homeId; });
+          if (!home) return Promise.resolve({ ok: false, error: 'Home not found.' });
+          var resList = getHomeResidents(home);
+          var resident = resList.find(function (r) { return r.id === residentId; });
+          if (!resident) return Promise.resolve({ ok: false, error: 'Resident not found.' });
+          if (typeof window.qrcode !== 'function') {
+            return Promise.resolve({ ok: false, error: 'QR library not loaded yet. Check internet.' });
+          }
+
+          var offCanvas = renderResidentQrCanvas(home, resident, null);
+          if (!offCanvas) return Promise.resolve({ ok: false, error: 'Could not render QR image.' });
+          var qrDataUrl = offCanvas.toDataURL('image/png');
+          var qrCode = resident.qrCode || makeResidentQrPayload(resident.id);
+
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'upload_resident_qr',
+              homeId: home.id,
+              block: home.block,
+              homeNo: home.homeNo,
+              residentId: resident.id,
+              residentName: resident.name,
+              phone: resident.phone,
+              qrCode: qrCode,
+              qrDataUrl: qrDataUrl,
+              existingQrUrl: resident.qrUrl || '',
+              home: home,
+            }),
+          })
+            .then(function (resp) { return resp.json(); })
+            .then(function (data) {
+              if (!data || !data.ok || !isSafeHttpUrl(data.qrUrl)) {
+                return { ok: false, error: (data && data.error) ? data.error : 'Upload failed — redeploy Apps Script (New version).' };
+              }
+              var latestHome = homes.find(function (h) { return h.id === homeId; });
+              if (latestHome) {
+                var latestRes = getHomeResidents(latestHome);
+                for (var i = 0; i < latestRes.length; i++) {
+                  if (latestRes[i].id === residentId) {
+                    latestRes[i].qrCode = qrCode;
+                    latestRes[i].qrUrl = data.qrUrl;
+                    break;
+                  }
+                }
+                latestHome.residents = latestRes;
+                latestHome.updatedAt = data.updatedAt || new Date().toISOString();
+                lastHomeMutationAt = Date.now();
+                saveHomes();
+                if (activeQrCard && activeQrCard.homeId === homeId && activeQrCard.residentId === residentId) {
+                  var matched = latestRes.find(function (r) { return r.id === residentId; });
+                  if (matched) refreshQrCardModalUi(latestHome, matched);
+                }
+              }
+              if (data.folderUrl && isSafeHttpUrl(data.folderUrl)) {
+                settings.qrFolderUrl = data.folderUrl;
+                saveSettings();
+              }
+              updateQrFolderUi();
+              if (homesModal.classList.contains('open')) renderHomesTable();
+              if (residentEntryModal.classList.contains('open')) renderResidentEntryPersons();
+              return { ok: true, qrUrl: data.qrUrl, folderUrl: data.folderUrl || '' };
+            })
+            .catch(function () {
+              return { ok: false, error: 'Network error uploading QR to Drive.' };
+            });
+        }
+
+        function uploadAllMissingQrsToDrive() {
+          if (isBulkUploadingQrs) return;
+          if (!isSafeAppsScriptUrl(settings.appsScriptUrl)) {
+            showToast('Connect Apps Script URL first', null);
+            return;
+          }
+          if (typeof window.qrcode !== 'function') {
+            showToast('QR library not loaded yet — check internet', null);
+            return;
+          }
+          var queue = [];
+          homes.forEach(function (h) {
+            getHomeResidents(h).forEach(function (r) {
+              if (!r.qrUrl) {
+                queue.push({ homeId: h.id, residentId: r.id, name: r.name });
+              }
+            });
+          });
+          if (queue.length === 0) {
+            showToast('All resident QR passes are already saved in Drive', null);
+            return;
+          }
+          isBulkUploadingQrs = true;
+          uploadAllQrsBtn.disabled = true;
+          var doneCount = 0;
+          var failCount = 0;
+
+          function step(index) {
+            if (index >= queue.length) {
+              isBulkUploadingQrs = false;
+              updateQrFolderUi();
+              showToast(
+                'Saved ' + doneCount + ' QR' + (doneCount === 1 ? '' : 's') + ' to Drive' +
+                  (failCount ? ' (' + failCount + ' failed — redeploy Apps Script?)' : ''),
+                null
+              );
+              return;
+            }
+            var item = queue[index];
+            uploadAllQrsBtn.textContent = 'Uploading ' + (index + 1) + '/' + queue.length + '...';
+            uploadResidentQrToDrive(item.homeId, item.residentId).then(function (res) {
+              if (res && res.ok) doneCount++;
+              else failCount++;
+              step(index + 1);
+            });
+          }
+          step(0);
+        }
+
+        function autoUploadMissingQrsForHome(home) {
+          if (!home || !isSafeAppsScriptUrl(settings.appsScriptUrl) || typeof window.qrcode !== 'function') return;
+          var missing = getHomeResidents(home).filter(function (r) { return !r.qrUrl; });
+          if (missing.length === 0) return;
+          var i = 0;
+          function next() {
+            if (i >= missing.length) return;
+            var r = missing[i++];
+            uploadResidentQrToDrive(home.id, r.id).then(function () {
+              next();
+            });
+          }
+          next();
+        }
+
+        function copyTextToClipboard(text) {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return false; });
+          }
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return Promise.resolve(Boolean(ok));
+          } catch (err) {
+            return Promise.resolve(false);
+          }
+        }
+
+        function findResidentByQrPayload(rawText) {
+          var text = String(rawText || '').trim();
+          if (!text) return null;
+          var targetId = text.indexOf('GP:R:') === 0 ? text.slice(5).trim() : '';
+          for (var i = 0; i < homes.length; i++) {
+            var h = homes[i];
+            var list = getHomeResidents(h);
+            for (var j = 0; j < list.length; j++) {
+              var r = list[j];
+              if (
+                (r.qrCode && r.qrCode === text) ||
+                (targetId && r.id === targetId) ||
+                (r.id && r.id === text)
+              ) {
+                return { home: h, resident: r };
+              }
+            }
+          }
+          return null;
+        }
+
+        function triggerScanVibrate(isError) {
+          try {
+            if (navigator.vibrate) {
+              navigator.vibrate(isError ? [200, 80, 200] : [120, 60, 120]);
+            }
+          } catch (err) {
+            // vibrate optional
+          }
+        }
+
+        function playScanBeep(isInside) {
+          try {
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            var ctx = new AudioCtx();
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = isInside ? 880 : 620;
+            gain.gain.value = 0.08;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.11);
+            setTimeout(function () {
+              try { ctx.close(); } catch (e) {}
+            }, 250);
+          } catch (err) {
+            // audio optional
+          }
+        }
+
+        function showQrScanResult(type, name, meta, statusText, undoInfo) {
+          qrResultCard.hidden = false;
+          qrResultCard.className = 'qr-result-card ' + (type === 'inside' ? 'is-inside' : (type === 'outside' ? 'is-outside' : 'is-error'));
+          qrScanBox.className = 'qr-scan-box ' + (type === 'inside' ? 'is-inside' : (type === 'outside' ? 'is-outside' : 'is-error'));
+          if (type === 'error') {
+            qrResultTick.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>';
+          } else {
+            qrResultTick.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>';
+          }
+          qrResultName.textContent = name;
+          qrResultMeta.textContent = meta;
+          qrResultStatus.textContent = statusText;
+          lastQrScanUndo = undoInfo || null;
+          qrResultUndoBtn.hidden = !undoInfo;
+          if (undoInfo) {
+            qrResultUndoBtn.textContent = undoInfo.flipTo === 'inside' ? 'Mark Inside' : 'Mark Outside';
+          }
+          if (qrResultHideTimer) clearTimeout(qrResultHideTimer);
+          qrResultHideTimer = setTimeout(function () {
+            qrScanBox.className = 'qr-scan-box';
+          }, 1600);
+        }
+
+        function handleQrDecoded(rawValue) {
+          var payload = String(rawValue || '').trim();
+          if (!payload) return;
+          var nowMs = Date.now();
+          if (qrLastScanMap[payload] && nowMs - qrLastScanMap[payload] < 3500) {
+            return;
+          }
+          qrLastScanMap[payload] = nowMs;
+
+          var match = findResidentByQrPayload(payload);
+          if (!match) {
+            triggerScanVibrate(true);
+            showQrScanResult('error', 'Unknown QR Code', 'Not found in Homes directory', 'Please scan a GatePass Resident QR', null);
+            return;
+          }
+
+          var prevStatus = normalizeResidentStatus(match.resident.status);
+          var nextStatus = prevStatus === 'inside' ? 'outside' : 'inside';
+          var result = markResidentStatus(match.home.id, match.resident.id, nextStatus, { silentToast: true });
+          if (!result) return;
+
+          var isIn = nextStatus === 'inside';
+          triggerScanVibrate(false);
+          playScanBeep(isIn);
+          showQrScanResult(
+            nextStatus,
+            result.resident.name,
+            'Block ' + result.home.block + ' · Home ' + result.home.homeNo + ' · ' + formatTime(result.time).toUpperCase(),
+            'Counted as ' + (isIn ? 'INSIDE' : 'OUTSIDE'),
+            { homeId: result.home.id, residentId: result.resident.id, flipTo: prevStatus }
+          );
+          qrScanHint.textContent = 'Ready for next QR code';
+        }
+
+        function stopQrScanner() {
+          if (qrScanRaf) {
+            cancelAnimationFrame(qrScanRaf);
+            qrScanRaf = 0;
+          }
+          if (qrScanStream) {
+            qrScanStream.getTracks().forEach(function (t) { t.stop(); });
+            qrScanStream = null;
+          }
+          qrScanVideo.srcObject = null;
+          qrScanOverlay.hidden = true;
+          qrScanBusy = false;
+        }
+
+        function scanQrLoop() {
+          if (qrScanOverlay.hidden || !qrScanStream) return;
+          qrScanRaf = requestAnimationFrame(scanQrLoop);
+          if (qrScanBusy || qrScanVideo.readyState < 2) return;
+
+          if (qrBarcodeDetector) {
+            qrScanBusy = true;
+            qrBarcodeDetector.detect(qrScanVideo)
+              .then(function (codes) {
+                if (codes && codes.length > 0 && codes[0].rawValue) {
+                  handleQrDecoded(codes[0].rawValue);
+                }
+              })
+              .catch(function () {})
+              .then(function () {
+                qrScanBusy = false;
+              });
+            return;
+          }
+
+          if (typeof window.jsQR === 'function') {
+            var vw = qrScanVideo.videoWidth;
+            var vh = qrScanVideo.videoHeight;
+            if (!vw || !vh) return;
+            var maxSide = 640;
+            var scale = Math.min(1, maxSide / Math.max(vw, vh));
+            var tw = Math.round(vw * scale);
+            var th = Math.round(vh * scale);
+            if (qrScanCanvas.width !== tw) qrScanCanvas.width = tw;
+            if (qrScanCanvas.height !== th) qrScanCanvas.height = th;
+            var ctx = qrScanCanvas.getContext('2d', { willReadFrequently: true });
+            if (!ctx) return;
+            ctx.drawImage(qrScanVideo, 0, 0, tw, th);
+            var imgData = ctx.getImageData(0, 0, tw, th);
+            var decoded = window.jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'dontInvert' });
+            if (decoded && decoded.data) {
+              handleQrDecoded(decoded.data);
+            }
+          }
+        }
+
+        function startQrScanner() {
+          stopCameraStream();
+          stopQrScanner();
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showToast('Camera not supported on this browser.', null);
+            return;
+          }
+          if (!qrBarcodeDetector && typeof window.BarcodeDetector === 'function') {
+            try {
+              qrBarcodeDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
+            } catch (err) {
+              qrBarcodeDetector = null;
+            }
+          }
+          qrScanOverlay.hidden = false;
+          qrResultCard.hidden = true;
+          qrScanBox.className = 'qr-scan-box';
+          qrScanHint.textContent = (!qrBarcodeDetector && typeof window.jsQR !== 'function')
+            ? 'Loading QR scanner library...'
+            : 'Show Resident QR code inside the box';
+          qrScanCamLabel.textContent = qrScanFacingMode === 'user' ? 'Front Camera · QR' : 'Back Camera · QR';
+
+          navigator.mediaDevices
+            .getUserMedia({
+              video: { facingMode: { ideal: qrScanFacingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+              audio: false,
+            })
+            .then(function (stream) {
+              if (qrScanOverlay.hidden) {
+                stream.getTracks().forEach(function (t) { t.stop(); });
+                return;
+              }
+              qrScanStream = stream;
+              qrScanVideo.srcObject = stream;
+              qrScanVideo.play().catch(function () {});
+              qrScanRaf = requestAnimationFrame(scanQrLoop);
+            })
+            .catch(function () {
+              stopQrScanner();
+              showToast('Allow camera access to scan Resident QR codes.', null);
+            });
         }
 
         // WhatsApp Multi-Resident Picker Modal
@@ -6316,6 +7507,8 @@
           row.setAttribute('data-res-id', rowData.id || '');
           row.setAttribute('data-status', normalizeResidentStatus(rowData.status));
           row.setAttribute('data-last-moved', rowData.lastMovedAt || '');
+          row.setAttribute('data-qr-code', rowData.qrCode || '');
+          row.setAttribute('data-qr-url', rowData.qrUrl || '');
 
           row.innerHTML =
             '<span class="res-row-index"></span>' +
@@ -6375,10 +7568,12 @@
                   '<span class="res-state-text ' + (r.status === 'inside' ? 'is-inside' : 'is-outside') + '">' +
                   (r.status === 'inside' ? 'Inside' : 'Outside') +
                   '</span>' +
+                  '<button type="button" class="btn-qr-xs' + (r.qrUrl ? ' is-saved' : '') + '" data-home-action="qr" data-home-id="' + escapeHtml(h.id) + '" data-res-id="' + escapeHtml(r.id) + '" title="' + (r.qrUrl ? 'View QR (Saved in Drive)' : 'View / Upload QR') + '">QR</button>' +
                   '</div>';
               });
             }
             resHtml += '</div>';
+            updateQrFolderUi();
 
             html +=
               '<tr>' +
@@ -6418,6 +7613,7 @@
             ? 'Connected: photos save to Drive & rows sync to Google Sheet.'
             : 'Saves photos to your Drive folder with a public link and logs all rows to your Google Sheet.';
           appsScriptNote.style.color = settings.appsScriptUrl ? 'var(--wa-green-hover)' : 'var(--text-muted)';
+          updateQrFolderUi();
           renderHomesTable();
           homesModal.classList.add('open');
           setTimeout(function () {
@@ -6459,12 +7655,17 @@
               homeFormError.classList.add('visible');
               return;
             }
+            var resId = rowEls[i].getAttribute('data-res-id') || ('r_' + generateId());
+            var existingQrCode = rowEls[i].getAttribute('data-qr-code') || makeResidentQrPayload(resId);
+            var existingQrUrl = rowEls[i].getAttribute('data-qr-url') || '';
             parsedResidents.push({
-              id: rowEls[i].getAttribute('data-res-id') || ('r_' + generateId()),
+              id: resId,
               name: rName || ('Person ' + (parsedResidents.length + 1)),
               phone: rPhone,
               status: normalizeResidentStatus(rowEls[i].getAttribute('data-status')),
               lastMovedAt: rowEls[i].getAttribute('data-last-moved') || '',
+              qrCode: existingQrCode,
+              qrUrl: isSafeHttpUrl(existingQrUrl) ? existingQrUrl : '',
             });
           }
 
@@ -6529,7 +7730,8 @@
           );
 
           syncHomeToAppsScript('save_home', item).then(function () {
-            scheduleAutoSync(1200);
+            autoUploadMissingQrsForHome(item);
+            scheduleAutoSync(1600);
           });
           resetHomeForm();
           renderHomesTable();
@@ -6758,25 +7960,97 @@
           }, typeof delayMs === 'number' ? delayMs : 600);
         }
 
-        function syncAllFromGoogleSheet(showFeedback) {
-          var url = settings.appsScriptUrl || '';
-          if (!isSafeAppsScriptUrl(url)) {
-            if (showFeedback) showToast('Add Apps Script URL in Homes first', null);
-            return Promise.resolve(null);
+        function fetchSyncAllPayload(url) {
+          var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timeoutId = controller
+            ? setTimeout(function () {
+                controller.abort();
+              }, 15000)
+            : null;
+          var signal = controller ? controller.signal : undefined;
+
+          function clearTimer() {
+            if (timeoutId) clearTimeout(timeoutId);
           }
-          if (isSyncing) return Promise.resolve(null);
-          isSyncing = true;
-          var syncStartedAt = Date.now();
 
           return fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ action: 'sync_all' }),
+            signal: signal,
           })
             .then(function (res) { return res.json().catch(function () { return null; }); })
             .then(function (data) {
+              if (data && data.ok) {
+                clearTimer();
+                return data;
+              }
+              throw new Error('post_failed');
+            })
+            .catch(function () {
+              // Fallback to GET ?action=sync_all (works better across Apps Script cold redirects on mobile)
+              var sep = url.indexOf('?') === -1 ? '?' : '&';
+              return fetch(url + sep + 'action=sync_all', {
+                method: 'GET',
+                signal: signal,
+              })
+                .then(function (res) { return res.json().catch(function () { return null; }); })
+                .then(function (data) {
+                  clearTimer();
+                  return data;
+                })
+                .catch(function () {
+                  clearTimer();
+                  return null;
+                });
+            });
+        }
+
+        function setStartupSyncUi(state, text) {
+          if (!startupSyncBar) return;
+          if (state === 'loading') {
+            startupSyncBar.classList.remove('is-error');
+            startupSyncSpinner.hidden = false;
+            startupSyncRetryBtn.hidden = true;
+            startupSyncText.textContent = text || 'Syncing previous Google Sheet data...';
+            startupSyncBar.hidden = false;
+          } else if (state === 'error') {
+            startupSyncBar.classList.add('is-error');
+            startupSyncSpinner.hidden = true;
+            startupSyncRetryBtn.hidden = false;
+            startupSyncText.textContent = text || 'Could not sync previous Google Sheet data.';
+            startupSyncBar.hidden = false;
+          } else {
+            startupSyncBar.hidden = true;
+          }
+        }
+
+        function syncAllFromGoogleSheet(showFeedback, isStartup) {
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url)) {
+            if (isStartup) {
+              isInitialSyncing = false;
+              setStartupSyncUi('hide');
+              render();
+            } else if (showFeedback) {
+              showToast('Add Apps Script URL in Homes first', null);
+            }
+            return Promise.resolve(null);
+          }
+          if (isSyncing) return Promise.resolve(null);
+          isSyncing = true;
+          if (isStartup) {
+            isInitialSyncing = true;
+            setStartupSyncUi('loading', 'Syncing previous Google Sheet data...');
+          }
+          var syncStartedAt = Date.now();
+
+          return fetchSyncAllPayload(url)
+            .then(function (data) {
               if (!data || !data.ok) {
-                if (showFeedback) {
+                if (isStartup) {
+                  setStartupSyncUi('error', 'Could not load previous sheet data. Showing saved local copy.');
+                } else if (showFeedback) {
                   showToast((data && data.error) ? data.error : 'Sync failed — redeploy Apps Script with New version', null);
                 }
                 return null;
@@ -6937,6 +8211,12 @@
                 saveResidentLogs();
               }
 
+              if (data.qrFolderUrl && isSafeHttpUrl(data.qrFolderUrl)) {
+                settings.qrFolderUrl = data.qrFolderUrl;
+                saveSettings();
+              }
+              updateQrFolderUi();
+
               render();
               if (homesModal.classList.contains('open')) {
                 renderHomesTable();
@@ -6950,17 +8230,28 @@
                 populateResHomeDropdown(resBlockSelect.value, resHomeSelect.value);
                 renderResidentLogs();
               }
+              if (isStartup) {
+                setStartupSyncUi('hide');
+              }
               if (showFeedback) {
                 showToast('Synced ' + entries.length + ' entries & ' + homes.length + ' homes', null);
               }
               return data;
             })
             .catch(function () {
-              if (showFeedback) showToast('Could not sync from Google Sheet', null);
+              if (isStartup) {
+                setStartupSyncUi('error', 'Could not load previous sheet data. Showing saved local copy.');
+              } else if (showFeedback) {
+                showToast('Could not sync from Google Sheet', null);
+              }
               return null;
             })
             .then(function (result) {
               isSyncing = false;
+              if (isInitialSyncing) {
+                isInitialSyncing = false;
+                render();
+              }
               return result;
             });
         }
@@ -7097,6 +8388,11 @@
         });
         resHomeSelect.addEventListener('change', renderResidentEntryPersons);
         resPersonList.addEventListener('click', function (ev) {
+          var qrBtn = ev.target.closest('[data-qr-open-res]');
+          if (qrBtn) {
+            openQrCardModal(qrBtn.getAttribute('data-qr-open-home'), qrBtn.getAttribute('data-qr-open-res'));
+            return;
+          }
           var btn = ev.target.closest('[data-res-status]');
           if (!btn) return;
           markResidentStatus(
@@ -7105,6 +8401,73 @@
             btn.getAttribute('data-res-status')
           );
         });
+
+        document.getElementById('openQrScannerBtn').addEventListener('click', startQrScanner);
+        document.getElementById('closeQrScanBtn').addEventListener('click', stopQrScanner);
+        document.getElementById('switchQrCamBtn').addEventListener('click', function () {
+          qrScanFacingMode = qrScanFacingMode === 'environment' ? 'user' : 'environment';
+          startQrScanner();
+        });
+        qrResultUndoBtn.addEventListener('click', function () {
+          if (!lastQrScanUndo) return;
+          var u = lastQrScanUndo;
+          var res = markResidentStatus(u.homeId, u.residentId, u.flipTo, { silentToast: true });
+          if (res) {
+            triggerScanVibrate(false);
+            var isIn = u.flipTo === 'inside';
+            showQrScanResult(
+              u.flipTo,
+              res.resident.name,
+              'Block ' + res.home.block + ' · Home ' + res.home.homeNo + ' · Updated',
+              'Counted as ' + (isIn ? 'INSIDE' : 'OUTSIDE'),
+              { homeId: u.homeId, residentId: u.residentId, flipTo: isIn ? 'outside' : 'inside' }
+            );
+          }
+        });
+
+        document.getElementById('closeQrCardBtn').addEventListener('click', closeQrCardModal);
+        qrCardModal.addEventListener('click', function (ev) {
+          if (ev.target === qrCardModal) closeQrCardModal();
+        });
+        qrDownloadBtn.addEventListener('click', function () {
+          if (!activeQrCard) return;
+          var home = homes.find(function (h) { return h.id === activeQrCard.homeId; });
+          var resident = home ? getHomeResidents(home).find(function (r) { return r.id === activeQrCard.residentId; }) : null;
+          if (!home || !resident) return;
+          renderResidentQrCanvas(home, resident, qrCardCanvas);
+          var link = document.createElement('a');
+          link.download = sanitizeQrFileName(resident.name + ' - ' + home.block + '-' + home.homeNo) + '.png';
+          link.href = qrCardCanvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('QR pass downloaded', null);
+        });
+        qrSaveDriveBtn.addEventListener('click', function () {
+          if (!activeQrCard) return;
+          qrSaveDriveBtn.disabled = true;
+          qrCardStatus.textContent = 'Uploading QR pass to Google Drive...';
+          qrCardStatus.className = 'qr-card-status';
+          uploadResidentQrToDrive(activeQrCard.homeId, activeQrCard.residentId).then(function (res) {
+            qrSaveDriveBtn.disabled = !isSafeAppsScriptUrl(settings.appsScriptUrl);
+            if (res && res.ok) {
+              showToast('QR pass saved to Google Drive', null);
+            } else {
+              qrCardStatus.textContent = (res && res.error) ? res.error : 'Could not upload QR to Drive.';
+              qrCardStatus.className = 'qr-card-status is-error';
+            }
+          });
+        });
+        qrCopyLinkBtn.addEventListener('click', function () {
+          if (!activeQrCard) return;
+          var home = homes.find(function (h) { return h.id === activeQrCard.homeId; });
+          var resident = home ? getHomeResidents(home).find(function (r) { return r.id === activeQrCard.residentId; }) : null;
+          if (!resident || !resident.qrUrl) return;
+          copyTextToClipboard(resident.qrUrl).then(function (ok) {
+            showToast(ok ? 'Drive QR link copied' : 'Could not copy link', null);
+          });
+        });
+        uploadAllQrsBtn.addEventListener('click', uploadAllMissingQrsToDrive);
 
         document.getElementById('closeWaPickerBtn').addEventListener('click', closeWaPickerModal);
         document.getElementById('cancelWaPickerBtn').addEventListener('click', closeWaPickerModal);
@@ -7335,6 +8698,10 @@
           var id = btn.getAttribute('data-home-id');
           var found = homes.find(function (h) { return h.id === id; });
           if (!found) return;
+          if (action === 'qr') {
+            openQrCardModal(found.id, btn.getAttribute('data-res-id'));
+            return;
+          }
           if (action === 'edit') {
             editingHomeId = found.id;
             homeBlockInput.value = found.block;
@@ -7472,7 +8839,9 @@
 
         document.addEventListener('keydown', function (ev) {
           if (ev.key === 'Escape') {
-            if (waPickerModal.classList.contains('open')) closeWaPickerModal();
+            if (!qrScanOverlay.hidden) stopQrScanner();
+            else if (qrCardModal.classList.contains('open')) closeQrCardModal();
+            else if (waPickerModal.classList.contains('open')) closeWaPickerModal();
             else if (!cameraOverlay.hidden) {
               stopCameraStream();
             } else if (deleteModal.classList.contains('open')) {
@@ -7495,7 +8864,11 @@
           }
         });
 
-        // Initialize
+        startupSyncRetryBtn.addEventListener('click', function () {
+          syncAllFromGoogleSheet(true, true);
+        });
+
+        // Initialize: load local cache first, then immediately sync previous Google Sheet data before showing empty state
         settings = loadSettings();
         homes = loadHomes();
         residentLogs = loadResidentLogs();
@@ -7503,9 +8876,12 @@
         resetHomeForm();
         updateLiveClock();
         setInterval(updateLiveClock, 1000);
-        render();
         if (isSafeAppsScriptUrl(settings.appsScriptUrl)) {
-          syncAllFromGoogleSheet(false);
+          isInitialSyncing = true;
+          render();
+          syncAllFromGoogleSheet(true, true);
+        } else {
+          render();
         }
       })();
     </script>
