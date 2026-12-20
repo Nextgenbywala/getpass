@@ -330,31 +330,15 @@
       .container {
         max-width: 1280px;
         margin: 0 auto;
-        padding: 28px 24px 96px;
+        padding: 18px 24px 108px;
       }
 
       .page-header {
         display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 20px;
-        flex-wrap: wrap;
-      }
-
-      .page-title {
-        margin: 0;
-        font-size: 28px;
-        font-weight: 700;
-        letter-spacing: -0.025em;
-        line-height: 1.2;
-        color: var(--text);
-      }
-
-      .page-subtitle {
-        margin: 4px 0 0;
-        font-size: 13px;
-        color: var(--text-muted);
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-bottom: 12px;
       }
 
       .live-clock {
@@ -713,6 +697,60 @@
         border-color: var(--danger-border);
       }
 
+      /* One-tap Approval Buttons */
+      .approval-quick {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+      }
+
+      .approval-chip {
+        min-height: 30px;
+        padding: 4px 8px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+      }
+
+      .approval-chip:hover {
+        color: var(--text);
+        background: var(--surface-hover);
+      }
+
+      .approval-chip:active {
+        transform: scale(0.97);
+      }
+
+      .approval-chip.is-active-pending {
+        color: var(--inside-amber);
+        background: var(--inside-amber-bg);
+        border-color: var(--inside-amber-border);
+      }
+
+      .approval-chip.is-active-approved {
+        color: var(--out-green);
+        background: var(--out-green-bg);
+        border-color: var(--out-green-border);
+      }
+
+      .approval-chip.is-active-denied {
+        color: var(--danger);
+        background: var(--danger-bg);
+        border-color: var(--danger-border);
+      }
+
       .actions-cell {
         display: flex;
         align-items: center;
@@ -848,28 +886,429 @@
         color: var(--text-muted);
       }
 
-      /* Mobile Floating Plus Button */
-      .fab {
-        display: none;
+      /* Fixed App-Style Bottom Navigation Bar */
+      .bottom-app-bar {
         position: fixed;
-        right: 20px;
-        bottom: 20px;
-        z-index: 35;
-        width: 56px;
-        height: 56px;
-        border-radius: 999px;
+        left: 50%;
+        bottom: 14px;
+        transform: translateX(-50%);
+        width: min(420px, calc(100vw - 24px));
+        height: 62px;
+        padding: 0 18px;
+        z-index: 40;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      }
+
+      .bottom-bar-btn {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 44px;
+        min-width: 56px;
+        padding: 4px 10px;
         border: none;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        cursor: pointer;
+        white-space: nowrap;
+        justify-self: center;
+        transition: color 150ms ease, background-color 150ms ease, transform 120ms ease;
+      }
+
+      .bottom-bar-btn:hover {
+        color: var(--text);
+        background: var(--surface-hover);
+      }
+
+      .bottom-bar-btn:active {
+        transform: scale(0.96);
+      }
+
+      .bottom-bar-btn[aria-current='true'] {
+        color: var(--text);
+      }
+
+      .bottom-add-btn {
+        width: 54px;
+        height: 54px;
+        margin-top: -22px;
+        border-radius: 999px;
+        border: 4px solid var(--bg);
         background: var(--primary);
         color: #ffffff;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+        display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
+        flex-shrink: 0;
         transition: transform 140ms ease, background-color 140ms ease;
       }
 
-      .fab:active {
-        transform: scale(0.95);
+      .bottom-add-btn:hover {
+        background: var(--primary-hover);
+      }
+
+      .bottom-add-btn:active {
+        transform: scale(0.94);
+      }
+
+      /* Full-Screen Minimal Log View (Name, Time, Home No only) */
+      .log-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .log-header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        height: 60px;
+        padding: 0 20px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .log-title-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .log-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        white-space: nowrap;
+      }
+
+      .log-count {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .log-filters {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 20px;
+        flex-shrink: 0;
+      }
+
+      .log-filters-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .log-filters-inner .search-wrap {
+        flex: 0 0 auto;
+        width: 100%;
+        min-width: 0;
+        position: relative;
+      }
+
+      .log-filters-inner .search-input {
+        display: block;
+        width: 100%;
+        min-height: 40px;
+        padding-left: 38px;
+      }
+
+      .log-filters-inner .search-icon {
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+
+      .log-filters-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .log-filter-input {
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 13px;
+        width: auto;
+        flex: 1 1 130px;
+        min-width: 0;
+      }
+
+      .log-time-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1 1 200px;
+        min-width: 0;
+      }
+
+      .log-time-group .log-filter-input {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      .log-time-sep {
+        font-size: 12px;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+
+      .log-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px 20px 36px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .log-list {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .log-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 16px;
+        padding: 15px 18px;
+        border-bottom: 1px solid var(--border);
+        width: 100%;
+        text-align: left;
+      }
+
+      .log-row:last-child {
+        border-bottom: none;
+      }
+
+      .log-row-btn {
+        background: var(--surface);
+        border: none;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        transition: background-color 140ms ease;
+      }
+
+      .log-row-btn:hover {
+        background: var(--surface-hover);
+      }
+
+      .log-row-btn:active {
+        background: #e2e8f0;
+      }
+
+      .log-row-btn:focus-visible {
+        outline-offset: -2px;
+      }
+
+      .log-row-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .log-row-home {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .log-row-time {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .log-row-head {
+        background: var(--surface-muted);
+        padding: 10px 18px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .log-empty {
+        max-width: 720px;
+        margin: 40px auto 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 14px;
+        padding: 36px 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+      }
+
+      /* Log Detail Modal */
+      .log-detail-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .log-detail-photo {
+        width: 76px;
+        height: 76px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--surface-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+        font-weight: 700;
+        font-size: 20px;
+        color: var(--text-secondary);
+        padding: 0;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .log-detail-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .log-detail-photo.no-click {
+        cursor: default;
+      }
+
+      .log-detail-heading {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .log-detail-name {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.25;
+        word-break: break-word;
+      }
+
+      .log-detail-sub {
+        margin-top: 4px;
+        font-size: 13px;
+        color: var(--text-secondary);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .log-detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+
+      .log-detail-item {
+        min-width: 0;
+      }
+
+      .log-detail-item.full {
+        grid-column: 1 / -1;
+      }
+
+      .log-detail-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 3px;
+      }
+
+      .log-detail-val {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+        word-break: break-word;
+      }
+
+      .log-detail-approval {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .log-detail-approval .approval-quick {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .log-detail-approval .approval-chip {
+        min-height: 40px;
+        font-size: 12.5px;
+      }
+
+      .log-detail-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        width: 100%;
       }
 
       /* Modals */
@@ -1451,11 +1890,22 @@
       }
 
       .m-approval-row {
-        margin-top: 10px;
+        margin-top: 12px;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .m-approval-row .approval-quick {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .m-approval-row .approval-chip {
+        min-height: 44px;
+        font-size: 12.5px;
       }
 
       /* Lightbox Image Viewer */
@@ -1482,7 +1932,7 @@
       .toast-wrap {
         position: fixed;
         left: 50%;
-        bottom: 24px;
+        bottom: 92px;
         transform: translateX(-50%);
         z-index: 80;
         pointer-events: none;
@@ -1545,11 +1995,7 @@
         }
 
         .container {
-          padding: 16px 14px 96px;
-        }
-
-        .page-title {
-          font-size: 22px;
+          padding: 12px 14px 104px;
         }
 
         .summary-strip {
@@ -1583,8 +2029,59 @@
           display: block;
         }
 
-        .fab {
-          display: inline-flex;
+        .bottom-app-bar {
+          left: 0;
+          right: 0;
+          bottom: 0;
+          transform: none;
+          width: 100%;
+          height: calc(64px + env(safe-area-inset-bottom));
+          padding: 0 20px env(safe-area-inset-bottom);
+          border-radius: 0;
+          border-left: none;
+          border-right: none;
+          border-bottom: none;
+          box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .bottom-add-btn {
+          width: 56px;
+          height: 56px;
+          margin-top: -24px;
+        }
+
+        .log-header {
+          padding: 0 14px;
+        }
+
+        .log-filters {
+          padding: 10px 12px;
+        }
+
+        .log-filter-input {
+          flex: 1 1 120px;
+        }
+
+        .log-time-group {
+          flex: 1 1 100%;
+        }
+
+        .log-body {
+          padding: 12px 12px 32px;
+        }
+
+        .log-row {
+          grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+          gap: 10px;
+          padding: 14px 14px;
+        }
+
+        .log-row-head {
+          padding: 10px 14px;
+        }
+
+        .log-detail-grid {
+          grid-template-columns: 1fr;
         }
 
         .modal-backdrop {
@@ -1639,7 +2136,7 @@
         }
 
         .toast-wrap {
-          bottom: 88px;
+          bottom: 92px;
         }
       }
 
@@ -1654,7 +2151,8 @@
         .topbar,
         .toolbar,
         .mobile-segments,
-        .fab,
+        .bottom-app-bar,
+        .log-overlay,
         .toast-wrap,
         .modal-backdrop,
         .actions-cell,
@@ -1735,8 +2233,8 @@
         <button type="button" class="nav-link" data-filter="all" aria-current="true">All Entries</button>
         <button type="button" class="nav-link" data-filter="inside" aria-current="false">Inside Now</button>
         <button type="button" class="nav-link" data-filter="out" aria-current="false">Checked Out</button>
+        <button type="button" class="nav-link" id="navLogBtn">Log</button>
         <button type="button" class="nav-link" id="navHomesBtn">Homes</button>
-        <button type="button" class="nav-link" id="navSyncBtn">Sync</button>
         <button type="button" class="nav-link" id="navExportBtn">Export CSV</button>
       </nav>
 
@@ -1757,12 +2255,8 @@
         <p id="printMeta"></p>
       </div>
 
-      <!-- Page Header -->
+      <!-- Compact Clock Row -->
       <div class="page-header">
-        <div>
-          <h1 class="page-title">Visitor Register</h1>
-          <p class="page-subtitle">Log entry photo, contact, bike or vehicle number, auto time-in, and one-tap time-out.</p>
-        </div>
         <div class="live-clock" id="liveClock" aria-live="off"></div>
       </div>
 
@@ -1837,7 +2331,6 @@
         />
 
         <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileHomesBtn">Homes</button>
-        <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileSyncBtn">Sync</button>
         <button type="button" class="btn-text" id="clearFiltersBtn" hidden>Reset</button>
       </div>
 
@@ -1892,12 +2385,116 @@
       </section>
     </main>
 
-    <!-- Mobile Floating Plus Button -->
-    <button type="button" class="fab" id="fabNewEntry" aria-label="Add new visitor entry">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-        <path d="M12 5v14M5 12h14"></path>
-      </svg>
-    </button>
+    <!-- Fixed App-Style Bottom Navigation Bar -->
+    <nav class="bottom-app-bar" id="bottomAppBar" aria-label="Quick navigation">
+      <button type="button" class="bottom-bar-btn" id="bottomLogBtn" aria-label="Open Log">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+          <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+          <path d="M9 12h6M9 16h4"></path>
+        </svg>
+        <span>Log</span>
+      </button>
+
+      <button type="button" class="bottom-add-btn" id="bottomAddBtn" aria-label="Add new visitor entry">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="bottom-bar-btn" id="bottomHomesBtn" aria-label="Open Homes">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+          <path d="M9 21v-6h6v6"></path>
+        </svg>
+        <span>Homes</span>
+      </button>
+    </nav>
+
+    <!-- Full-Screen Log Section (Name, Home No, Time + Search/Date/Time Filters & Tap for Details) -->
+    <section class="log-overlay" id="logOverlay" role="dialog" aria-modal="true" aria-labelledby="logOverlayTitle" hidden>
+      <div class="log-header">
+        <div class="log-title-wrap">
+          <h2 class="log-title" id="logOverlayTitle">Log</h2>
+          <span class="log-count" id="logCountLabel">0</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="closeLogBtn" aria-label="Close Log">
+          <span>Close</span>
+        </button>
+      </div>
+      <div class="log-filters">
+        <div class="log-filters-inner">
+          <div class="search-wrap" style="min-width:0; width:100%;">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="logSearchInput"
+              class="input search-input"
+              placeholder="Search name, home no, phone, vehicle, or notes..."
+              aria-label="Search log entries"
+            />
+          </div>
+          <div class="log-filters-row">
+            <input type="date" id="logDateFilter" class="input log-filter-input" aria-label="Filter log by date" />
+            <div class="log-time-group" role="group" aria-label="Filter log by time range">
+              <input type="time" id="logTimeFrom" class="input log-filter-input" aria-label="Start time" />
+              <span class="log-time-sep">to</span>
+              <input type="time" id="logTimeTo" class="input log-filter-input" aria-label="End time" />
+            </div>
+          </div>
+          <div class="log-filters-row">
+            <select id="logStatusFilter" class="select log-filter-input" aria-label="Filter log by entry status">
+              <option value="all">All Status</option>
+              <option value="inside">Inside Now</option>
+              <option value="out">Checked Out</option>
+            </select>
+            <select id="logApprovalFilter" class="select log-filter-input" aria-label="Filter log by approval">
+              <option value="all">All Approvals</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="denied">Not Approved</option>
+            </select>
+            <select id="logTypeFilter" class="select log-filter-input" aria-label="Filter log by visitor type">
+              <option value="all">All Types</option>
+              <option value="Guest">Guest</option>
+              <option value="Delivery">Delivery</option>
+              <option value="Staff">Staff</option>
+              <option value="Contractor">Contractor</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="Vendor">Vendor</option>
+              <option value="Cab / Auto">Cab / Auto</option>
+              <option value="Official">Official</option>
+              <option value="Other">Other</option>
+            </select>
+            <button type="button" class="btn-text" id="logResetBtn" hidden>Reset</button>
+          </div>
+        </div>
+      </div>
+      <div class="log-body">
+        <div class="log-list" id="logList" hidden></div>
+        <div class="log-empty" id="logEmpty">No visitor entries logged yet.</div>
+      </div>
+    </section>
+
+    <!-- Log Visitor Details Modal -->
+    <div class="modal-backdrop" id="logDetailModal" role="dialog" aria-modal="true" aria-labelledby="logDetailTitle">
+      <div class="modal-dialog small">
+        <div class="modal-header">
+          <h2 class="modal-title" id="logDetailTitle">Visitor Details</h2>
+          <button type="button" class="btn-icon" id="closeLogDetailBtn" aria-label="Close visitor details">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="logDetailBody"></div>
+        <div class="modal-footer" id="logDetailFooter"></div>
+      </div>
+    </div>
 
     <!-- New / Edit Visitor Modal -->
     <div class="modal-backdrop" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
@@ -2308,6 +2905,8 @@
         var cameraFacingMode = 'environment';
         var toastTimer = null;
         var lastUndoAction = null;
+        var isSyncing = false;
+        var autoSyncTimer = null;
 
         // DOM References
         var liveClockEl = document.getElementById('liveClock');
@@ -2381,6 +2980,22 @@
         var driveRetryBtn = document.getElementById('driveRetryBtn');
         var captureCanvas = document.getElementById('captureCanvas');
 
+        var logOverlay = document.getElementById('logOverlay');
+        var logList = document.getElementById('logList');
+        var logCountLabel = document.getElementById('logCountLabel');
+        var logEmpty = document.getElementById('logEmpty');
+        var logSearchInput = document.getElementById('logSearchInput');
+        var logDateFilter = document.getElementById('logDateFilter');
+        var logTimeFrom = document.getElementById('logTimeFrom');
+        var logTimeTo = document.getElementById('logTimeTo');
+        var logStatusFilter = document.getElementById('logStatusFilter');
+        var logApprovalFilter = document.getElementById('logApprovalFilter');
+        var logTypeFilter = document.getElementById('logTypeFilter');
+        var logResetBtn = document.getElementById('logResetBtn');
+        var logDetailModal = document.getElementById('logDetailModal');
+        var logDetailBody = document.getElementById('logDetailBody');
+        var logDetailFooter = document.getElementById('logDetailFooter');
+        var activeLogDetailId = null;
         var homesModal = document.getElementById('homesModal');
         var homeForm = document.getElementById('homeForm');
         var homeFormError = document.getElementById('homeFormError');
@@ -2810,6 +3425,7 @@
               emptyDesc.textContent = 'Try adjusting your search text, visitor type, status, or date filter.';
               emptyAddBtn.hidden = true;
             }
+            renderLogOverlay();
             return;
           }
 
@@ -2899,23 +3515,31 @@
                 : '<span class="sub-note">—</span>') +
               '</td>' +
               '<td>' +
-              '<select class="approval-select status-' +
-              approval +
-              '" data-approval-id="' +
-              escapeHtml(e.id) +
-              '" aria-label="Approval status for ' +
+              '<div class="approval-quick" role="group" aria-label="Approval status for ' +
               escapeHtml(e.name) +
               '">' +
-              '<option value="pending"' +
-              (approval === 'pending' ? ' selected' : '') +
-              '>Pending</option>' +
-              '<option value="approved"' +
-              (approval === 'approved' ? ' selected' : '') +
-              '>Approved</option>' +
-              '<option value="denied"' +
-              (approval === 'denied' ? ' selected' : '') +
-              '>Not Approved</option>' +
-              '</select>' +
+              '<button type="button" class="approval-chip' +
+              (approval === 'pending' ? ' is-active-pending' : '') +
+              '" data-action="set-approval" data-approval-val="pending" data-id="' +
+              escapeHtml(e.id) +
+              '" aria-pressed="' +
+              (approval === 'pending' ? 'true' : 'false') +
+              '">Pending</button>' +
+              '<button type="button" class="approval-chip' +
+              (approval === 'approved' ? ' is-active-approved' : '') +
+              '" data-action="set-approval" data-approval-val="approved" data-id="' +
+              escapeHtml(e.id) +
+              '" aria-pressed="' +
+              (approval === 'approved' ? 'true' : 'false') +
+              '">Approve</button>' +
+              '<button type="button" class="approval-chip' +
+              (approval === 'denied' ? ' is-active-denied' : '') +
+              '" data-action="set-approval" data-approval-val="denied" data-id="' +
+              escapeHtml(e.id) +
+              '" aria-pressed="' +
+              (approval === 'denied' ? 'true' : 'false') +
+              '">Deny</button>' +
+              '</div>' +
               '</td>' +
               '<td>' +
               '<div class="time-main">' +
@@ -3084,23 +3708,31 @@
                 : '') +
               '<div class="m-approval-row">' +
               '<span style="font-size:12px; font-weight:600; color:var(--text-muted);">Approval</span>' +
-              '<select class="approval-select status-' +
-              mApproval +
-              '" style="min-height:40px; min-width:150px;" data-approval-id="' +
-              escapeHtml(m.id) +
-              '" aria-label="Approval status for ' +
+              '<div class="approval-quick" role="group" aria-label="Approval status for ' +
               escapeHtml(m.name) +
               '">' +
-              '<option value="pending"' +
-              (mApproval === 'pending' ? ' selected' : '') +
-              '>Pending</option>' +
-              '<option value="approved"' +
-              (mApproval === 'approved' ? ' selected' : '') +
-              '>Approved</option>' +
-              '<option value="denied"' +
-              (mApproval === 'denied' ? ' selected' : '') +
-              '>Not Approved</option>' +
-              '</select>' +
+              '<button type="button" class="approval-chip' +
+              (mApproval === 'pending' ? ' is-active-pending' : '') +
+              '" data-action="set-approval" data-approval-val="pending" data-id="' +
+              escapeHtml(m.id) +
+              '" aria-pressed="' +
+              (mApproval === 'pending' ? 'true' : 'false') +
+              '">Pending</button>' +
+              '<button type="button" class="approval-chip' +
+              (mApproval === 'approved' ? ' is-active-approved' : '') +
+              '" data-action="set-approval" data-approval-val="approved" data-id="' +
+              escapeHtml(m.id) +
+              '" aria-pressed="' +
+              (mApproval === 'approved' ? 'true' : 'false') +
+              '">Approve</button>' +
+              '<button type="button" class="approval-chip' +
+              (mApproval === 'denied' ? ' is-active-denied' : '') +
+              '" data-action="set-approval" data-approval-val="denied" data-id="' +
+              escapeHtml(m.id) +
+              '" aria-pressed="' +
+              (mApproval === 'denied' ? 'true' : 'false') +
+              '">Deny</button>' +
+              '</div>' +
               '</div>' +
               '<div class="m-card-actions">' +
               '<a class="btn btn-wa-sm" style="flex:1; min-height:44px;" href="' +
@@ -3139,6 +3771,311 @@
               '</article>';
           }
           mobileList.innerHTML = cardsHtml;
+          renderLogOverlay();
+        }
+
+        // Full-Screen Log Filtering, Renderer & Details Modal
+        function toTimeMinutes(hhmm) {
+          if (!hhmm || hhmm.indexOf(':') === -1) return null;
+          var parts = hhmm.split(':');
+          var h = parseInt(parts[0], 10);
+          var m = parseInt(parts[1], 10);
+          if (isNaN(h) || isNaN(m)) return null;
+          return h * 60 + m;
+        }
+
+        function getFilteredLogEntries() {
+          var q = logSearchInput ? logSearchInput.value.trim().toLowerCase() : '';
+          var dateVal = logDateFilter ? logDateFilter.value : '';
+          var fromMins = logTimeFrom ? toTimeMinutes(logTimeFrom.value) : null;
+          var toMins = logTimeTo ? toTimeMinutes(logTimeTo.value) : null;
+          var statusVal = logStatusFilter ? logStatusFilter.value : 'all';
+          var approvalVal = logApprovalFilter ? logApprovalFilter.value : 'all';
+          var typeVal = logTypeFilter ? logTypeFilter.value : 'all';
+
+          return entries
+            .filter(function (item) {
+              var isOut = Boolean(item.timeOut);
+              if (statusVal === 'inside' && isOut) return false;
+              if (statusVal === 'out' && !isOut) return false;
+              if (approvalVal !== 'all' && normalizeApproval(item.approvalStatus) !== approvalVal) return false;
+              if (typeVal !== 'all' && (item.type || 'Guest') !== typeVal) return false;
+              if (dateVal && toLocalDateKey(item.timeIn) !== dateVal) return false;
+
+              if (fromMins !== null || toMins !== null) {
+                var d = new Date(item.timeIn);
+                if (isNaN(d)) return false;
+                var entryMins = d.getHours() * 60 + d.getMinutes();
+                if (fromMins !== null && toMins !== null) {
+                  if (fromMins <= toMins) {
+                    if (entryMins < fromMins || entryMins > toMins) return false;
+                  } else {
+                    if (entryMins < fromMins && entryMins > toMins) return false;
+                  }
+                } else if (fromMins !== null && entryMins < fromMins) {
+                  return false;
+                } else if (toMins !== null && entryMins > toMins) {
+                  return false;
+                }
+              }
+
+              if (q) {
+                var haystack = [
+                  item.name,
+                  item.type,
+                  item.phone,
+                  item.vehicleNo,
+                  item.vehicleKind,
+                  item.block,
+                  item.homeNo,
+                  item.ownerName,
+                  item.ownerPhone,
+                  item.visiting,
+                  item.purpose,
+                  item.notes,
+                ]
+                  .join(' ')
+                  .toLowerCase();
+                if (haystack.indexOf(q) === -1) return false;
+              }
+              return true;
+            })
+            .sort(function (a, b) {
+              return new Date(b.timeIn).getTime() - new Date(a.timeIn).getTime();
+            });
+        }
+
+        function hasActiveLogFilters() {
+          return Boolean(
+            (logSearchInput && logSearchInput.value.trim()) ||
+              (logDateFilter && logDateFilter.value) ||
+              (logTimeFrom && logTimeFrom.value) ||
+              (logTimeTo && logTimeTo.value) ||
+              (logStatusFilter && logStatusFilter.value !== 'all') ||
+              (logApprovalFilter && logApprovalFilter.value !== 'all') ||
+              (logTypeFilter && logTypeFilter.value !== 'all')
+          );
+        }
+
+        function renderLogOverlay() {
+          if (!logList || !logEmpty || !logCountLabel) return;
+          var list = getFilteredLogEntries();
+          var filtered = hasActiveLogFilters();
+          if (logResetBtn) logResetBtn.hidden = !filtered;
+          logCountLabel.textContent = filtered ? list.length + ' / ' + entries.length : String(entries.length);
+
+          if (list.length === 0) {
+            logList.hidden = true;
+            logEmpty.hidden = false;
+            logEmpty.textContent = entries.length === 0
+              ? 'No visitor entries logged yet.'
+              : 'No matching entries for selected filters.';
+          } else {
+            logList.hidden = false;
+            logEmpty.hidden = true;
+            var html =
+              '<div class="log-row log-row-head">' +
+              '<span>Name</span>' +
+              '<span>Home No</span>' +
+              '<span style="text-align:right;">Time</span>' +
+              '</div>';
+            for (var i = 0; i < list.length; i++) {
+              var item = list[i];
+              var homeDisplay =
+                item.block && item.homeNo
+                  ? item.block + ' - ' + item.homeNo
+                  : item.homeNo || item.block || item.visiting || '—';
+              html +=
+                '<button type="button" class="log-row log-row-btn" data-log-id="' +
+                escapeHtml(item.id) +
+                '" aria-label="View details for ' +
+                escapeHtml(item.name || 'Visitor') +
+                '">' +
+                '<span class="log-row-name">' +
+                escapeHtml(item.name || 'Visitor') +
+                '</span>' +
+                '<span class="log-row-home">' +
+                escapeHtml(homeDisplay) +
+                '</span>' +
+                '<span class="log-row-time">' +
+                escapeHtml(formatTime(item.timeIn).toUpperCase()) +
+                '</span>' +
+                '</button>';
+            }
+            logList.innerHTML = html;
+          }
+
+          if (activeLogDetailId && logDetailModal.classList.contains('open')) {
+            renderLogDetailModal(activeLogDetailId);
+          }
+        }
+
+        function renderLogDetailModal(entryId) {
+          var item = entries.find(function (x) { return x.id === entryId; });
+          if (!item) {
+            closeLogDetailModal();
+            return;
+          }
+          var isOut = Boolean(item.timeOut);
+          var duration = isOut ? formatDuration(item.timeIn, item.timeOut) : '';
+          var approval = normalizeApproval(item.approvalStatus);
+          var homeDisplay =
+            item.block && item.homeNo
+              ? 'Block ' + item.block + ' – Home ' + item.homeNo
+              : item.homeNo || item.block || item.visiting || '—';
+          var phoneClean = item.phone ? item.phone.replace(/[^\d+]/g, '') : '';
+          var ownerPhoneClean = item.ownerPhone ? item.ownerPhone.replace(/[^\d+]/g, '') : '';
+
+          var photoHtml = '';
+          if (item.photo && isSafeImageDataUrl(item.photo)) {
+            photoHtml =
+              '<button type="button" class="log-detail-photo" data-detail-action="photo" data-id="' +
+              escapeHtml(item.id) +
+              '" aria-label="Open full photo">' +
+              '<img src="' + escapeHtml(item.photo) + '" alt="' + escapeHtml(item.name) + '" />' +
+              '</button>';
+          } else if (item.photoUrl && isSafeHttpUrl(item.photoUrl)) {
+            var fid = extractDriveFileId(item.photoUrl);
+            if (fid) {
+              photoHtml =
+                '<a class="log-detail-photo" href="' +
+                escapeHtml(item.photoUrl) +
+                '" target="_blank" rel="noopener noreferrer" aria-label="Open Drive photo">' +
+                '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(fid) + '&sz=w240" alt="' + escapeHtml(item.name) + '" loading="lazy" />' +
+                '</a>';
+            } else {
+              photoHtml = '<div class="log-detail-photo no-click">' + escapeHtml(getInitials(item.name)) + '</div>';
+            }
+          } else {
+            photoHtml = '<div class="log-detail-photo no-click">' + escapeHtml(getInitials(item.name)) + '</div>';
+          }
+
+          var vehicleDisplay = item.vehicleNo
+            ? escapeHtml(item.vehicleNo.toUpperCase()) + (item.vehicleKind ? ' · ' + escapeHtml(item.vehicleKind) : '')
+            : item.vehicleKind
+            ? escapeHtml(item.vehicleKind)
+            : '—';
+
+          logDetailBody.innerHTML =
+            '<div class="log-detail-top">' +
+            photoHtml +
+            '<div class="log-detail-heading">' +
+            '<h3 class="log-detail-name">' + escapeHtml(item.name || 'Visitor') + '</h3>' +
+            '<div class="log-detail-sub">' +
+            '<span>' + escapeHtml(item.type || 'Guest') + '</span>' +
+            '<span aria-hidden="true">·</span>' +
+            '<span class="' + (isOut ? 'state-out' : 'state-inside') + '">' + (isOut ? 'Checked Out' : 'Inside Now') + '</span>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="log-detail-grid">' +
+            '<div class="log-detail-item">' +
+            '<div class="log-detail-label">Block / Home</div>' +
+            '<div class="log-detail-val">' + escapeHtml(homeDisplay) + '</div>' +
+            '</div>' +
+            '<div class="log-detail-item">' +
+            '<div class="log-detail-label">Resident / Owner</div>' +
+            '<div class="log-detail-val">' +
+            (item.ownerName ? escapeHtml(item.ownerName) : '—') +
+            (ownerPhoneClean
+              ? '<div><a class="phone-link" href="tel:' + escapeHtml(ownerPhoneClean) + '">' + escapeHtml(item.ownerPhone) + '</a></div>'
+              : '') +
+            '</div>' +
+            '</div>' +
+            '<div class="log-detail-item">' +
+            '<div class="log-detail-label">Visitor Phone</div>' +
+            '<div class="log-detail-val">' +
+            (phoneClean
+              ? '<a class="phone-link" href="tel:' + escapeHtml(phoneClean) + '">' + escapeHtml(item.phone) + '</a>'
+              : '—') +
+            '</div>' +
+            '</div>' +
+            '<div class="log-detail-item">' +
+            '<div class="log-detail-label">Bike / Vehicle</div>' +
+            '<div class="log-detail-val mono">' + vehicleDisplay + '</div>' +
+            '</div>' +
+            '<div class="log-detail-item">' +
+            '<div class="log-detail-label">Time In</div>' +
+            '<div class="log-detail-val mono">' + escapeHtml(formatTime(item.timeIn).toUpperCase()) + '</div>' +
+            '<div class="time-sub">' + escapeHtml(formatShortDate(item.timeIn)) + '</div>' +
+            '</div>' +
+            '<div class="log-detail-item">' +
+            '<div class="log-detail-label">Time Out</div>' +
+            (isOut
+              ? '<div class="log-detail-val mono">' + escapeHtml(formatTime(item.timeOut).toUpperCase()) + '</div>' +
+                '<div class="time-sub">' + escapeHtml(duration ? 'Stay ' + duration + ' · ' + formatShortDate(item.timeOut) : formatShortDate(item.timeOut)) + '</div>'
+              : '<div class="state-inside">Inside now</div>') +
+            '</div>' +
+            (item.purpose
+              ? '<div class="log-detail-item full"><div class="log-detail-label">Purpose</div><div class="log-detail-val">' + escapeHtml(item.purpose) + '</div></div>'
+              : '') +
+            (item.notes
+              ? '<div class="log-detail-item full"><div class="log-detail-label">Notes</div><div class="log-detail-val">' + escapeHtml(item.notes) + '</div></div>'
+              : '') +
+            (isSafeHttpUrl(item.photoUrl)
+              ? '<div class="log-detail-item full"><div class="log-detail-label">Drive Photo</div><div class="log-detail-val"><a class="phone-link" href="' + escapeHtml(item.photoUrl) + '" target="_blank" rel="noopener noreferrer">Open photo link</a></div></div>'
+              : '') +
+            (item.whatsappSentAt
+              ? '<div class="log-detail-item full"><div class="log-detail-label">WhatsApp Sent</div><div class="log-detail-val mono">' + escapeHtml(formatShortDate(item.whatsappSentAt) + ' ' + formatTime(item.whatsappSentAt).toUpperCase()) + '</div></div>'
+              : '') +
+            '</div>' +
+            '<div class="log-detail-approval">' +
+            '<div class="log-detail-label">Approval</div>' +
+            '<div class="approval-quick" role="group" aria-label="Approval status">' +
+            '<button type="button" class="approval-chip' + (approval === 'pending' ? ' is-active-pending' : '') + '" data-detail-action="set-approval" data-approval-val="pending" data-id="' + escapeHtml(item.id) + '" aria-pressed="' + (approval === 'pending' ? 'true' : 'false') + '">Pending</button>' +
+            '<button type="button" class="approval-chip' + (approval === 'approved' ? ' is-active-approved' : '') + '" data-detail-action="set-approval" data-approval-val="approved" data-id="' + escapeHtml(item.id) + '" aria-pressed="' + (approval === 'approved' ? 'true' : 'false') + '">Approve</button>' +
+            '<button type="button" class="approval-chip' + (approval === 'denied' ? ' is-active-denied' : '') + '" data-detail-action="set-approval" data-approval-val="denied" data-id="' + escapeHtml(item.id) + '" aria-pressed="' + (approval === 'denied' ? 'true' : 'false') + '">Deny</button>' +
+            '</div>' +
+            '</div>';
+
+          logDetailFooter.innerHTML =
+            '<div class="log-detail-actions">' +
+            '<a class="btn btn-wa-sm" style="flex:1; min-height:40px;" href="' +
+            escapeHtml(buildWhatsappUrl(item)) +
+            '" target="_blank" rel="noopener noreferrer" data-detail-action="whatsapp" data-id="' +
+            escapeHtml(item.id) +
+            '">WhatsApp</a>' +
+            (isOut
+              ? '<button type="button" class="btn btn-tick-outline" style="min-height:40px;" data-detail-action="undo-out" data-id="' + escapeHtml(item.id) + '">Undo Out</button>'
+              : '<button type="button" class="btn btn-tick" style="min-height:40px;" data-detail-action="tick-out" data-id="' + escapeHtml(item.id) + '">Tick Out</button>') +
+            '<button type="button" class="btn btn-secondary" style="min-height:40px;" data-detail-action="edit" data-id="' + escapeHtml(item.id) + '">Edit</button>' +
+            '</div>';
+        }
+
+        function openLogDetailModal(entryId) {
+          activeLogDetailId = entryId;
+          renderLogDetailModal(entryId);
+          if (activeLogDetailId) logDetailModal.classList.add('open');
+        }
+
+        function closeLogDetailModal() {
+          activeLogDetailId = null;
+          logDetailModal.classList.remove('open');
+        }
+
+        function resetLogFilters() {
+          logSearchInput.value = '';
+          logDateFilter.value = '';
+          logTimeFrom.value = '';
+          logTimeTo.value = '';
+          logStatusFilter.value = 'all';
+          logApprovalFilter.value = 'all';
+          logTypeFilter.value = 'all';
+          renderLogOverlay();
+        }
+
+        function openLogOverlay() {
+          renderLogOverlay();
+          logOverlay.hidden = false;
+          document.getElementById('bottomLogBtn').setAttribute('aria-current', 'true');
+          document.getElementById('navLogBtn').setAttribute('aria-current', 'true');
+        }
+
+        function closeLogOverlay() {
+          closeLogDetailModal();
+          logOverlay.hidden = true;
+          document.getElementById('bottomLogBtn').setAttribute('aria-current', 'false');
+          document.getElementById('navLogBtn').setAttribute('aria-current', 'false');
         }
 
         // Camera & Photo Helpers (Full-Screen Camera)
@@ -3663,7 +4600,9 @@
           entries[idx].timeOut = new Date().toISOString();
           saveEntries();
           render();
-          syncStatusToAppsScript(entries[idx]);
+          syncStatusToAppsScript(entries[idx]).then(function () {
+            scheduleAutoSync(400);
+          });
           var name = entries[idx].name;
           showToast(name + ' marked out at ' + formatTime(entries[idx].timeOut), function () {
             var target = entries.find(function (x) {
@@ -3673,7 +4612,9 @@
               target.timeOut = prevOut;
               saveEntries();
               render();
-              syncStatusToAppsScript(target);
+              syncStatusToAppsScript(target).then(function () {
+                scheduleAutoSync(400);
+              });
             }
           });
         }
@@ -3687,7 +4628,9 @@
           entries[idx].timeOut = '';
           saveEntries();
           render();
-          syncStatusToAppsScript(entries[idx]);
+          syncStatusToAppsScript(entries[idx]).then(function () {
+            scheduleAutoSync(400);
+          });
           var name = entries[idx].name;
           showToast(name + ' marked inside again', function () {
             var target = entries.find(function (x) {
@@ -3697,7 +4640,9 @@
               target.timeOut = prevOut;
               saveEntries();
               render();
-              syncStatusToAppsScript(target);
+              syncStatusToAppsScript(target).then(function () {
+                scheduleAutoSync(400);
+              });
             }
           });
         }
@@ -3710,7 +4655,9 @@
           target.approvalStatus = normalizeApproval(nextStatus);
           saveEntries();
           render();
-          syncStatusToAppsScript(target);
+          syncStatusToAppsScript(target).then(function () {
+            scheduleAutoSync(400);
+          });
           showToast(target.name + ' marked ' + getApprovalLabel(target.approvalStatus), null);
         }
 
@@ -3834,7 +4781,9 @@
                       saveEntries();
                     }
                     // Always save final form details to Google Sheet row without re-uploading photo
-                    syncEntryToAppsScript(record, false);
+                    syncEntryToAppsScript(record, false).then(function () {
+                      scheduleAutoSync(600);
+                    });
                   })
                   .then(function () {
                     var waUrl = buildWhatsappUrl(record);
@@ -3857,7 +4806,9 @@
                 directWaAnchor.href = readyWaUrl;
                 directWaAnchor.click();
                 if (hasScript) {
-                  syncEntryToAppsScript(record, false);
+                  syncEntryToAppsScript(record, false).then(function () {
+                    scheduleAutoSync(600);
+                  });
                 }
                 showToast(
                   record.photoUrl
@@ -3881,10 +4832,14 @@
                       saveEntries();
                       render();
                     }
-                    syncEntryToAppsScript(record, false);
+                    syncEntryToAppsScript(record, false).then(function () {
+                      scheduleAutoSync(600);
+                    });
                   });
                 } else {
-                  syncEntryToAppsScript(record, shouldUploadPhoto);
+                  syncEntryToAppsScript(record, shouldUploadPhoto).then(function () {
+                    scheduleAutoSync(600);
+                  });
                 }
               }
             }
@@ -4022,7 +4977,9 @@
           }
 
           saveHomes();
-          syncHomeToAppsScript('save_home', item);
+          syncHomeToAppsScript('save_home', item).then(function () {
+            scheduleAutoSync(500);
+          });
           resetHomeForm();
           renderHomesTable();
         }
@@ -4030,31 +4987,40 @@
         // Direct WhatsApp Message Builder (Single approval message)
         function buildWhatsappMessage(entry) {
           var lines = [];
-          lines.push('Hello' + (entry.ownerName ? ' ' + entry.ownerName : '') + ',');
-          lines.push('Visitor Approval Request at Gate:');
+          lines.push('*VISITOR APPROVAL REQUEST*');
           lines.push('');
-          lines.push('Name: ' + entry.name);
-          lines.push('Type: ' + (entry.type || 'Guest'));
+          lines.push('Hello' + (entry.ownerName ? ' ' + entry.ownerName : '') + ',');
+          lines.push('A visitor is waiting for your approval.');
+          lines.push('');
+          lines.push('*' + entry.name + '* | ' + (entry.type || 'Guest'));
+          if (entry.block || entry.homeNo) {
+            var dest =
+              (entry.block ? 'Block ' + entry.block : '') +
+              (entry.block && entry.homeNo ? ' – ' : '') +
+              (entry.homeNo ? 'Home ' + entry.homeNo : '');
+            lines.push(dest);
+          } else if (entry.visiting) {
+            lines.push(entry.visiting);
+          }
+          lines.push(formatTime(entry.timeIn).toUpperCase() + ' | ' + formatShortDate(entry.timeIn));
           if (entry.purpose) lines.push('Purpose: ' + entry.purpose);
           if (entry.phone) lines.push('Phone: ' + entry.phone);
-          if (entry.block || entry.homeNo) {
-            var dest = (entry.block ? 'Block ' + entry.block : '') + (entry.block && entry.homeNo ? ', ' : '') + (entry.homeNo ? 'Home ' + entry.homeNo : '');
-            lines.push('Visiting: ' + dest);
-          } else if (entry.visiting) {
-            lines.push('Visiting: ' + entry.visiting);
-          }
           if (entry.vehicleNo) {
             lines.push('Vehicle: ' + entry.vehicleNo.toUpperCase() + (entry.vehicleKind ? ' (' + entry.vehicleKind + ')' : ''));
           } else if (entry.vehicleKind) {
             lines.push('Vehicle: ' + entry.vehicleKind);
           }
-          lines.push('Time In: ' + formatShortDate(entry.timeIn) + ' ' + formatTime(entry.timeIn));
           if (entry.notes) lines.push('Notes: ' + entry.notes);
           if (isSafeHttpUrl(entry.photoUrl)) {
-            lines.push('Photo Link: ' + entry.photoUrl.trim());
+            lines.push('*Visitor Photo:*');
+            lines.push(entry.photoUrl.trim());
           }
+          lines.push('━━━━━━━━━━━━━━');
+          lines.push('*ENTRY PERMISSION*');
+          lines.push('APPROVED');
+          lines.push('NOT APPROVED');
           lines.push('');
-          lines.push('Please reply APPROVED or NOT APPROVED.');
+          lines.push('_Gate Visitor Management System_');
           return lines.join('\n');
         }
 
@@ -4199,17 +5165,23 @@
             .catch(function () { return null; });
         }
 
+        function scheduleAutoSync(delayMs) {
+          if (!isSafeAppsScriptUrl(settings.appsScriptUrl)) return;
+          if (autoSyncTimer) clearTimeout(autoSyncTimer);
+          autoSyncTimer = setTimeout(function () {
+            autoSyncTimer = null;
+            syncAllFromGoogleSheet(false);
+          }, typeof delayMs === 'number' ? delayMs : 600);
+        }
+
         function syncAllFromGoogleSheet(showFeedback) {
           var url = settings.appsScriptUrl || '';
           if (!isSafeAppsScriptUrl(url)) {
             if (showFeedback) showToast('Add Apps Script URL in Homes first', null);
             return Promise.resolve(null);
           }
-          var syncBtn = document.getElementById('navSyncBtn');
-          if (syncBtn) {
-            syncBtn.disabled = true;
-            syncBtn.textContent = 'Syncing...';
-          }
+          if (isSyncing) return Promise.resolve(null);
+          isSyncing = true;
 
           return fetch(url, {
             method: 'POST',
@@ -4335,10 +5307,7 @@
               return null;
             })
             .then(function (result) {
-              if (syncBtn) {
-                syncBtn.disabled = false;
-                syncBtn.textContent = 'Sync';
-              }
+              isSyncing = false;
               return result;
             });
         }
@@ -4458,9 +5427,6 @@
         document.getElementById('newEntryBtn').addEventListener('click', function () {
           openEntryModal(null);
         });
-        document.getElementById('fabNewEntry').addEventListener('click', function () {
-          openEntryModal(null);
-        });
         emptyAddBtn.addEventListener('click', function () {
           openEntryModal(null);
         });
@@ -4490,15 +5456,51 @@
           });
         });
 
+        document.getElementById('bottomAddBtn').addEventListener('click', function () {
+          openEntryModal(null);
+        });
+        document.getElementById('bottomLogBtn').addEventListener('click', openLogOverlay);
+        document.getElementById('navLogBtn').addEventListener('click', openLogOverlay);
+        document.getElementById('closeLogBtn').addEventListener('click', closeLogOverlay);
+        logSearchInput.addEventListener('input', renderLogOverlay);
+        logDateFilter.addEventListener('change', renderLogOverlay);
+        logTimeFrom.addEventListener('change', renderLogOverlay);
+        logTimeTo.addEventListener('change', renderLogOverlay);
+        logStatusFilter.addEventListener('change', renderLogOverlay);
+        logApprovalFilter.addEventListener('change', renderLogOverlay);
+        logTypeFilter.addEventListener('change', renderLogOverlay);
+        logResetBtn.addEventListener('click', resetLogFilters);
+        logList.addEventListener('click', function (ev) {
+          var row = ev.target.closest('[data-log-id]');
+          if (!row) return;
+          openLogDetailModal(row.getAttribute('data-log-id'));
+        });
+        document.getElementById('closeLogDetailBtn').addEventListener('click', closeLogDetailModal);
+        logDetailModal.addEventListener('click', function (ev) {
+          if (ev.target === logDetailModal) closeLogDetailModal();
+        });
+        function handleLogDetailAction(ev) {
+          var trigger = ev.target.closest('[data-detail-action]');
+          if (!trigger) return;
+          var action = trigger.getAttribute('data-detail-action');
+          var id = trigger.getAttribute('data-id');
+          if (!id) return;
+          if (action === 'photo') openPhotoModal(id);
+          else if (action === 'set-approval') setApprovalStatus(id, trigger.getAttribute('data-approval-val'));
+          else if (action === 'whatsapp') markWhatsappSent(id);
+          else if (action === 'tick-out') markCheckedOut(id);
+          else if (action === 'undo-out') undoCheckedOut(id);
+          else if (action === 'edit') {
+            closeLogDetailModal();
+            openEntryModal(id);
+          }
+        }
+        logDetailBody.addEventListener('click', handleLogDetailAction);
+        logDetailFooter.addEventListener('click', handleLogDetailAction);
+        document.getElementById('bottomHomesBtn').addEventListener('click', openHomesModal);
         document.getElementById('navHomesBtn').addEventListener('click', openHomesModal);
         document.getElementById('mobileHomesBtn').addEventListener('click', openHomesModal);
         document.getElementById('manageHomesInlineBtn').addEventListener('click', openHomesModal);
-        document.getElementById('navSyncBtn').addEventListener('click', function () {
-          syncAllFromGoogleSheet(true);
-        });
-        document.getElementById('mobileSyncBtn').addEventListener('click', function () {
-          syncAllFromGoogleSheet(true);
-        });
 
         document.getElementById('navExportBtn').addEventListener('click', exportCsv);
         document.getElementById('footerExportBtn').addEventListener('click', exportCsv);
@@ -4528,6 +5530,10 @@
           if (!id) return;
           if (action === 'tick-out') markCheckedOut(id);
           else if (action === 'undo-out') undoCheckedOut(id);
+          else if (action === 'set-approval') {
+            var nextApproval = trigger.getAttribute('data-approval-val');
+            if (nextApproval) setApprovalStatus(id, nextApproval);
+          }
           else if (action === 'whatsapp') {
             markWhatsappSent(id);
           }
@@ -4667,7 +5673,9 @@
             var homeId = pendingDeleteHomeId;
             homes = homes.filter(function (h) { return h.id !== homeId; });
             saveHomes();
-            syncHomeToAppsScript('delete_home', { id: homeId });
+            syncHomeToAppsScript('delete_home', { id: homeId }).then(function () {
+              scheduleAutoSync(500);
+            });
             pendingDeleteHomeId = null;
             closeDeleteModal();
             renderHomesTable();
@@ -4680,7 +5688,9 @@
             return x.id !== targetId;
           });
           saveEntries();
-          syncDeleteEntryToAppsScript(targetId);
+          syncDeleteEntryToAppsScript(targetId).then(function () {
+            scheduleAutoSync(500);
+          });
           closeDeleteModal();
           render();
           showToast('Entry deleted', null);
@@ -4704,6 +5714,14 @@
             } else if (homesModal.classList.contains('open')) closeHomesModal();
             else if (photoModal.classList.contains('open')) photoModal.classList.remove('open');
             else if (entryModal.classList.contains('open')) closeEntryModal();
+            else if (logDetailModal.classList.contains('open')) closeLogDetailModal();
+            else if (!logOverlay.hidden) closeLogOverlay();
+          }
+        });
+
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden && isSafeAppsScriptUrl(settings.appsScriptUrl)) {
+            scheduleAutoSync(300);
           }
         });
 
