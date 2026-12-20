@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GatePass — Security Visitor Register</title>
+    <title>Gatezy — Security Visitor Register</title>
     <meta
       name="description"
       content="Standalone HTML security visitor register with photo capture, auto time-in, one-tap time-out tick, bike/vehicle number logging, and instant save."
     />
-    <meta property="og:title" content="GatePass — Security Visitor Register" />
+    <meta property="og:title" content="Gatezy — Security Visitor Register" />
     <meta
       property="og:description"
       content="Standalone HTML security visitor register with photo capture, auto time-in, one-tap time-out tick, bike/vehicle number logging, and instant save."
@@ -640,6 +640,7 @@
       .qr-scan-overlay {
         position: fixed;
         inset: 0;
+        height: 100dvh;
         z-index: 230;
         background: #020617;
         display: flex;
@@ -1139,7 +1140,7 @@
 
       .res-log-row {
         display: grid;
-        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) auto;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr) auto;
         gap: 10px;
         align-items: center;
         padding: 9px 12px;
@@ -1149,6 +1150,12 @@
 
       .res-log-row:last-child {
         border-bottom: none;
+      }
+
+      .res-log-head-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
       }
 
       .owner-resident-chips {
@@ -1352,19 +1359,25 @@
         color: var(--out-green);
       }
 
-      /* Filter Toolbar */
+      /* Filter Toolbar & Animated Collapsible Drawer */
       .toolbar {
         display: flex;
-        align-items: center;
-        gap: 12px;
+        flex-direction: column;
+        gap: 0;
         margin-bottom: 16px;
-        flex-wrap: wrap;
+      }
+
+      .toolbar-main-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
       }
 
       .search-wrap {
         position: relative;
-        flex: 1 1 280px;
-        min-width: 200px;
+        flex: 1 1 auto;
+        min-width: 0;
       }
 
       .search-icon {
@@ -1402,14 +1415,140 @@
         padding-left: 38px;
       }
 
-      .toolbar-select {
-        width: auto;
-        min-width: 148px;
+      .filter-toggle-btn {
+        flex-shrink: 0;
+        min-height: 40px;
+        padding: 0 13px;
+        gap: 6px;
+        white-space: nowrap;
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
       }
 
+      .filter-toggle-btn.has-active {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--surface);
+        box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+      }
+
+      .filter-toggle-btn[aria-expanded='true'] {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #ffffff;
+      }
+
+      .filter-toggle-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .filter-toggle-btn[aria-expanded='true'] .filter-toggle-badge {
+        background: #ffffff;
+        color: var(--primary);
+      }
+
+      .filter-toggle-chevron {
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .filter-toggle-btn[aria-expanded='true'] .filter-toggle-chevron {
+        transform: rotate(180deg);
+      }
+
+      .filter-drawer {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        margin-top: 0;
+        visibility: hidden;
+        transition:
+          grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 210ms ease,
+          margin-top 280ms cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 280ms;
+      }
+
+      .filter-drawer.is-open {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        margin-top: 10px;
+        visibility: visible;
+        transition:
+          grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 240ms ease 40ms,
+          margin-top 280ms cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 0s;
+      }
+
+      .filter-drawer-clip {
+        overflow: hidden;
+        min-height: 0;
+      }
+
+      .filter-drawer-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        transform: translateY(-6px);
+        transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .filter-drawer.is-open .filter-drawer-panel {
+        transform: translateY(0);
+      }
+
+      .filter-drawer-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .filter-drawer-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .filter-drawer-footer:has(#clearFiltersBtn[hidden]) {
+        display: none;
+      }
+
+      .filter-drawer-quick {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        flex: 1 1 auto;
+      }
+
+      .toolbar-select,
       .toolbar-date {
-        width: auto;
-        min-width: 152px;
+        width: 100%;
+        min-width: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .filter-drawer,
+        .filter-drawer-panel,
+        .filter-toggle-chevron {
+          transition: none;
+        }
       }
 
       .mobile-segments {
@@ -2047,6 +2186,303 @@
         font-size: 12px;
         color: var(--text-muted);
         flex-shrink: 0;
+      }
+
+      .log-tabs-bar {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 20px 10px;
+        flex-shrink: 0;
+      }
+
+      .log-tab-panel {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .log-tab-panel[hidden] {
+        display: none;
+      }
+
+      .log-tabs {
+        max-width: 720px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 4px;
+        background: #e9edf2;
+        border-radius: var(--radius-md);
+      }
+
+      .log-tab-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 6px 10px;
+        border: none;
+        background: transparent;
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .log-tab-btn[aria-selected='true'] {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      }
+
+      .log-tab-count {
+        font-size: 11px;
+        font-weight: 600;
+        font-family: var(--font-mono);
+        color: var(--text-muted);
+        background: rgba(15, 23, 42, 0.06);
+        padding: 1px 6px;
+        border-radius: 999px;
+      }
+
+      .log-tab-btn[aria-selected='true'] .log-tab-count {
+        background: rgba(15, 23, 42, 0.09);
+        color: var(--text);
+      }
+
+      .res-log-summary {
+        max-width: 720px;
+        margin: 0 auto 12px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .res-log-stat {
+        padding: 10px 12px;
+        border-right: 1px solid var(--border);
+        text-align: center;
+      }
+
+      .res-log-stat:last-child {
+        border-right: none;
+      }
+
+      .res-log-stat-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .res-log-stat-value {
+        margin-top: 2px;
+        font-size: 19px;
+        font-weight: 700;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+      }
+
+      .res-log-stat-value.is-in {
+        color: var(--out-green);
+      }
+
+      .res-log-stat-value.is-out {
+        color: var(--inside-amber);
+      }
+
+      .res-log-groups {
+        max-width: 720px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .res-log-group-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .res-log-group-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 14px;
+        background: var(--surface-muted);
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-secondary);
+      }
+
+      .res-log-group-count {
+        font-family: var(--font-mono);
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .res-move-row {
+        width: 100%;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 140ms ease;
+      }
+
+      .res-move-row:last-child {
+        border-bottom: none;
+      }
+
+      .res-move-row:hover {
+        background: var(--surface-hover);
+      }
+
+      .res-move-row:active {
+        background: #eef2f6;
+      }
+
+      .res-move-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .res-move-icon.is-in {
+        background: var(--out-green-bg);
+        color: var(--out-green);
+        border: 1px solid var(--out-green-border);
+      }
+
+      .res-move-icon.is-out {
+        background: #fffbeb;
+        color: var(--inside-amber);
+        border: 1px solid #fde68a;
+      }
+
+      .res-move-main {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .res-move-name {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--text);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .res-move-sub {
+        margin-top: 2px;
+        font-size: 12.5px;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .res-move-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+        flex-shrink: 0;
+        text-align: right;
+      }
+
+      .res-move-state {
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+
+      .res-move-state.is-in {
+        color: var(--out-green);
+      }
+
+      .res-move-state.is-out {
+        color: var(--inside-amber);
+      }
+
+      .res-move-time {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .res-timeline-wrap {
+        margin-top: 14px;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+      }
+
+      .res-timeline-list {
+        margin-top: 8px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        max-height: 290px;
+        overflow-y: auto;
+      }
+
+      .res-timeline-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+      }
+
+      .res-timeline-row:last-child {
+        border-bottom: none;
+      }
+
+      .res-timeline-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .res-timeline-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .res-timeline-dot.is-in {
+        background: var(--out-green);
+      }
+
+      .res-timeline-dot.is-out {
+        background: var(--inside-amber);
       }
 
       .log-body {
@@ -2973,9 +3409,45 @@
           display: flex;
         }
 
+        .filter-drawer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .filter-drawer-grid .toolbar-date {
+          grid-column: span 2;
+        }
+
+        .filter-drawer-footer,
+        .filter-drawer-footer:has(#clearFiltersBtn[hidden]) {
+          display: flex;
+          flex-wrap: wrap;
+        }
+
+        .filter-drawer-quick {
+          display: flex;
+        }
+
+        .filter-drawer-quick .mobile-homes-btn {
+          flex: 1 1 0;
+          justify-content: center;
+          min-height: 40px;
+        }
+
+        .log-tabs-bar {
+          padding: 8px 12px 10px;
+        }
+
+        .res-log-stat-value {
+          font-size: 17px;
+        }
+
+        .res-move-row {
+          padding: 12px;
+          gap: 10px;
+        }
+
         .toolbar-select,
         .toolbar-date {
-          flex: 1 1 140px;
           min-width: 0;
         }
 
@@ -3111,8 +3583,88 @@
           grid-template-columns: 1fr;
         }
 
-        .res-toggle-group {
+        .input,
+        .select,
+        .textarea {
+          font-size: 16px;
+        }
+
+        .camera-overlay,
+        .qr-scan-overlay {
+          height: 100dvh;
+        }
+
+        .qr-scan-top {
+          padding-left: max(12px, env(safe-area-inset-left));
+          padding-right: max(12px, env(safe-area-inset-right));
+        }
+
+        .qr-scan-bottom {
+          padding-left: max(12px, env(safe-area-inset-left));
+          padding-right: max(12px, env(safe-area-inset-right));
+        }
+
+        .qr-result-name {
+          white-space: normal;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+        }
+
+        .res-qr-bar {
+          align-items: stretch;
+        }
+
+        .res-qr-scan-btn {
           width: 100%;
+          justify-content: center;
+          min-height: 44px;
+        }
+
+        .res-person-actions {
+          width: 100%;
+          flex-wrap: nowrap;
+        }
+
+        .res-card-qr-btn {
+          flex: 0 0 auto;
+          min-height: 42px;
+          padding: 8px 12px;
+        }
+
+        .res-toggle-group {
+          flex: 1 1 auto;
+          width: auto;
+          min-width: 0;
+        }
+
+        .homes-bar {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+        }
+
+        .homes-bar .input {
+          max-width: none !important;
+          width: 100%;
+        }
+
+        .homes-qr-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .homes-table-wrap {
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .btn-qr-xs {
+          min-height: 30px;
+          padding: 4px 9px;
+        }
+
+        .qr-card-actions .btn {
+          min-height: 44px;
         }
 
         .mobile-homes-btn {
@@ -3219,7 +3771,7 @@
   <body>
     <!-- Top Bar (3 zones: brand wordmark — nav links — primary action) -->
     <header class="topbar">
-      <a href="#top" class="brand" id="brandHome">GatePass</a>
+      <a href="#top" class="brand" id="brandHome">Gatezy</a>
 
       <nav class="topnav" aria-label="Register views">
         <button type="button" class="nav-link" data-filter="all" aria-current="true">All Entries</button>
@@ -3227,7 +3779,6 @@
         <button type="button" class="nav-link" data-filter="out" aria-current="false">Checked Out</button>
         <button type="button" class="nav-link" id="navLogBtn">Log</button>
         <button type="button" class="nav-link" id="navHomesBtn">Homes</button>
-        <button type="button" class="nav-link" id="navExportBtn">Export CSV</button>
       </nav>
 
       <div class="topbar-actions">
@@ -3252,7 +3803,7 @@
     <main class="container" id="top">
       <!-- Print-only Header -->
       <div class="print-header">
-        <h1>GatePass — Security Visitor Register</h1>
+        <h1>Gatezy — Security Visitor Register</h1>
         <p id="printMeta"></p>
       </div>
 
@@ -3295,52 +3846,85 @@
         <button type="button" class="segment-btn" data-filter="out" aria-pressed="false">Out</button>
       </div>
 
-      <!-- Search & Filter Toolbar -->
+      <!-- Search & Filter Toolbar (Simple Row + Animated Filter Drawer) -->
       <div class="toolbar">
-        <div class="search-wrap">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input
-            type="search"
-            id="searchInput"
-            class="input search-input"
-            placeholder="Search name, phone, bike no, flat, or notes..."
-            aria-label="Search visitor register"
-          />
+        <div class="toolbar-main-row">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="input search-input"
+              placeholder="Search name, phone, bike no, flat, or notes..."
+              aria-label="Search visitor register"
+            />
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-secondary filter-toggle-btn"
+            id="toggleFiltersBtn"
+            aria-expanded="false"
+            aria-controls="filterDrawer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="7" y1="12" x2="17" y2="12"></line>
+              <line x1="10" y1="18" x2="14" y2="18"></line>
+            </svg>
+            <span>Filter</span>
+            <span class="filter-toggle-badge" id="filterBadge" hidden>0</span>
+            <svg class="filter-toggle-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
         </div>
 
-        <select id="typeFilter" class="select toolbar-select" aria-label="Filter by visitor type">
-          <option value="all">All Types</option>
-          <option value="Guest">Guest</option>
-          <option value="Delivery">Delivery</option>
-          <option value="Staff">Staff</option>
-          <option value="Contractor">Contractor</option>
-          <option value="Maintenance">Maintenance</option>
-          <option value="Vendor">Vendor</option>
-          <option value="Cab / Auto">Cab / Auto</option>
-          <option value="Official">Official</option>
-          <option value="Other">Other</option>
-        </select>
+        <div class="filter-drawer" id="filterDrawer" aria-hidden="true">
+          <div class="filter-drawer-clip">
+            <div class="filter-drawer-panel">
+              <div class="filter-drawer-grid">
+                <select id="typeFilter" class="select toolbar-select" aria-label="Filter by visitor type">
+                  <option value="all">All Types</option>
+                  <option value="Guest">Guest</option>
+                  <option value="Delivery">Delivery</option>
+                  <option value="Staff">Staff</option>
+                  <option value="Contractor">Contractor</option>
+                  <option value="Maintenance">Maintenance</option>
+                  <option value="Vendor">Vendor</option>
+                  <option value="Cab / Auto">Cab / Auto</option>
+                  <option value="Official">Official</option>
+                  <option value="Other">Other</option>
+                </select>
 
-        <select id="approvalFilter" class="select toolbar-select" aria-label="Filter by approval status">
-          <option value="all">All Approvals</option>
-          <option value="pending">Pending</option>
-          <option value="approved">Approved</option>
-          <option value="denied">Not Approved</option>
-        </select>
+                <select id="approvalFilter" class="select toolbar-select" aria-label="Filter by approval status">
+                  <option value="all">All Approvals</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="denied">Not Approved</option>
+                </select>
 
-        <input
-          type="date"
-          id="dateFilter"
-          class="input toolbar-date"
-          aria-label="Filter by entry date"
-        />
+                <input
+                  type="date"
+                  id="dateFilter"
+                  class="input toolbar-date"
+                  aria-label="Filter by entry date"
+                />
+              </div>
 
-        <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileRepeatBtn">Repeat</button>
-        <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileHomesBtn">Homes</button>
-        <button type="button" class="btn-text" id="clearFiltersBtn" hidden>Reset</button>
+              <div class="filter-drawer-footer" id="filterDrawerFooter">
+                <div class="filter-drawer-quick">
+                  <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileRepeatBtn">Repeat</button>
+                  <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileHomesBtn">Homes</button>
+                </div>
+                <button type="button" class="btn-text" id="clearFiltersBtn" hidden>Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Register Table & Mobile Cards -->
@@ -3387,7 +3971,6 @@
         <div class="result-footer" id="resultFooter" hidden>
           <span id="resultCount"></span>
           <div style="display:flex; gap:14px; align-items:center;">
-            <button type="button" class="btn-text" id="footerExportBtn">Export CSV</button>
             <button type="button" class="btn-text" id="footerPrintBtn">Print Sheet</button>
           </div>
         </div>
@@ -3432,60 +4015,132 @@
           <span>Close</span>
         </button>
       </div>
-      <div class="log-filters">
-        <div class="log-filters-inner">
-          <div class="search-wrap" style="min-width:0; width:100%;">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input
-              type="search"
-              id="logSearchInput"
-              class="input search-input"
-              placeholder="Search name, home no, phone, vehicle, or notes..."
-              aria-label="Search log entries"
-            />
-          </div>
-          <div class="log-filters-row">
-            <input type="date" id="logDateFilter" class="input log-filter-input" aria-label="Filter log by date" />
-            <div class="log-time-group" role="group" aria-label="Filter log by time range">
-              <input type="time" id="logTimeFrom" class="input log-filter-input" aria-label="Start time" />
-              <span class="log-time-sep">to</span>
-              <input type="time" id="logTimeTo" class="input log-filter-input" aria-label="End time" />
-            </div>
-          </div>
-          <div class="log-filters-row">
-            <select id="logStatusFilter" class="select log-filter-input" aria-label="Filter log by entry status">
-              <option value="all">All Status</option>
-              <option value="inside">Inside Now</option>
-              <option value="out">Checked Out</option>
-            </select>
-            <select id="logApprovalFilter" class="select log-filter-input" aria-label="Filter log by approval">
-              <option value="all">All Approvals</option>
-              <option value="pending">Pending</option>
-              <option value="approved">Approved</option>
-              <option value="denied">Not Approved</option>
-            </select>
-            <select id="logTypeFilter" class="select log-filter-input" aria-label="Filter log by visitor type">
-              <option value="all">All Types</option>
-              <option value="Guest">Guest</option>
-              <option value="Delivery">Delivery</option>
-              <option value="Staff">Staff</option>
-              <option value="Contractor">Contractor</option>
-              <option value="Maintenance">Maintenance</option>
-              <option value="Vendor">Vendor</option>
-              <option value="Cab / Auto">Cab / Auto</option>
-              <option value="Official">Official</option>
-              <option value="Other">Other</option>
-            </select>
-            <button type="button" class="btn-text" id="logResetBtn" hidden>Reset</button>
-          </div>
+      <div class="log-tabs-bar">
+        <div class="log-tabs" role="tablist" aria-label="Log view tabs">
+          <button type="button" class="log-tab-btn" id="logTabVisitors" role="tab" aria-selected="true" aria-controls="logVisitorsPanel">
+            <span>Visitors</span>
+            <span class="log-tab-count" id="logTabVisitorsCount">0</span>
+          </button>
+          <button type="button" class="log-tab-btn" id="logTabResidents" role="tab" aria-selected="false" aria-controls="logResidentsPanel">
+            <span>Residents</span>
+            <span class="log-tab-count" id="logTabResidentsCount">0</span>
+          </button>
         </div>
       </div>
-      <div class="log-body">
-        <div class="log-list" id="logList" hidden></div>
-        <div class="log-empty" id="logEmpty">No visitor entries logged yet.</div>
+
+      <div id="logVisitorsPanel" class="log-tab-panel">
+        <div class="log-filters">
+          <div class="log-filters-inner">
+            <div class="search-wrap" style="min-width:0; width:100%;">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="logSearchInput"
+                class="input search-input"
+                placeholder="Search name, home no, phone, vehicle, or notes..."
+                aria-label="Search log entries"
+              />
+            </div>
+            <div class="log-filters-row">
+              <input type="date" id="logDateFilter" class="input log-filter-input" aria-label="Filter log by date" />
+              <div class="log-time-group" role="group" aria-label="Filter log by time range">
+                <input type="time" id="logTimeFrom" class="input log-filter-input" aria-label="Start time" />
+                <span class="log-time-sep">to</span>
+                <input type="time" id="logTimeTo" class="input log-filter-input" aria-label="End time" />
+              </div>
+            </div>
+            <div class="log-filters-row">
+              <select id="logStatusFilter" class="select log-filter-input" aria-label="Filter log by entry status">
+                <option value="all">All Status</option>
+                <option value="inside">Inside Now</option>
+                <option value="out">Checked Out</option>
+              </select>
+              <select id="logApprovalFilter" class="select log-filter-input" aria-label="Filter log by approval">
+                <option value="all">All Approvals</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="denied">Not Approved</option>
+              </select>
+              <select id="logTypeFilter" class="select log-filter-input" aria-label="Filter log by visitor type">
+                <option value="all">All Types</option>
+                <option value="Guest">Guest</option>
+                <option value="Delivery">Delivery</option>
+                <option value="Staff">Staff</option>
+                <option value="Contractor">Contractor</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Vendor">Vendor</option>
+                <option value="Cab / Auto">Cab / Auto</option>
+                <option value="Official">Official</option>
+                <option value="Other">Other</option>
+              </select>
+              <button type="button" class="btn-text" id="logResetBtn" hidden>Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="log-body">
+          <div class="log-list" id="logList" hidden></div>
+          <div class="log-empty" id="logEmpty">No visitor entries logged yet.</div>
+        </div>
+      </div>
+
+      <div id="logResidentsPanel" class="log-tab-panel" hidden>
+        <div class="log-filters">
+          <div class="log-filters-inner">
+            <div class="search-wrap" style="min-width:0; width:100%;">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="resLogSearchInput"
+                class="input search-input"
+                placeholder="Search resident name, block, flat, or phone..."
+                aria-label="Search resident logs"
+              />
+            </div>
+            <div class="log-filters-row">
+              <input type="date" id="resLogDateFilter" class="input log-filter-input" aria-label="Filter resident log by date" />
+              <div class="log-time-group" role="group" aria-label="Filter resident log by time range">
+                <input type="time" id="resLogTimeFrom" class="input log-filter-input" aria-label="Start time" />
+                <span class="log-time-sep">to</span>
+                <input type="time" id="resLogTimeTo" class="input log-filter-input" aria-label="End time" />
+              </div>
+            </div>
+            <div class="log-filters-row">
+              <select id="resLogStatusFilter" class="select log-filter-input" aria-label="Filter resident log by movement status">
+                <option value="all">All Movements</option>
+                <option value="inside">Went Inside</option>
+                <option value="outside">Went Outside</option>
+              </select>
+              <select id="resLogBlockFilter" class="select log-filter-input" aria-label="Filter resident log by block">
+                <option value="all">All Blocks</option>
+              </select>
+              <button type="button" class="btn-text" id="resLogResetBtn" hidden>Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="log-body">
+          <div class="res-log-summary" aria-label="Resident status summary">
+            <div class="res-log-stat">
+              <div class="res-log-stat-label">Inside Now</div>
+              <div class="res-log-stat-value is-in" id="resLogStatIn">0</div>
+            </div>
+            <div class="res-log-stat">
+              <div class="res-log-stat-label">Outside Now</div>
+              <div class="res-log-stat-value is-out" id="resLogStatOut">0</div>
+            </div>
+            <div class="res-log-stat">
+              <div class="res-log-stat-label">Today Moves</div>
+              <div class="res-log-stat-value" id="resLogStatToday">0</div>
+            </div>
+          </div>
+          <div class="res-log-groups" id="resFullLogList" hidden></div>
+          <div class="log-empty" id="resFullLogEmpty">No resident movements logged yet.</div>
+        </div>
       </div>
     </section>
 
@@ -3603,7 +4258,10 @@
           <div class="res-log-section">
             <div class="section-heading-row">
               <p class="section-heading">Recent Resident Movements</p>
-              <span id="resLogCount" style="font-size:12px; color:var(--text-muted);">0</span>
+              <div class="res-log-head-actions">
+                <span id="resLogCount" style="font-size:12px; color:var(--text-muted);">0</span>
+                <button type="button" class="btn-text" id="openFullResLogBtn">View Full Log</button>
+              </div>
             </div>
             <div id="resLogList" class="res-log-list" hidden></div>
             <p id="resLogEmpty" style="margin:6px 0 0; font-size:12.5px; color:var(--text-muted);">No resident movements logged yet.</p>
@@ -3978,6 +4636,22 @@
 
           <hr class="form-section-divider" style="margin-top:20px;" />
 
+          <div class="field full" style="margin-bottom:14px;">
+            <label for="societyNameInput">Society Name (shown on QR Gate Pass below logo)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input
+                type="text"
+                id="societyNameInput"
+                class="input"
+                style="flex:1; min-width:200px; min-height:38px;"
+                placeholder="e.g. Green Park Residency"
+                maxlength="60"
+                autocomplete="off"
+              />
+              <button type="button" class="btn btn-secondary" id="saveSocietyNameBtn" style="min-height:38px;">Save Name</button>
+            </div>
+          </div>
+
           <div class="field full">
             <label for="appsScriptUrlInput">Google Sheet &amp; Drive Apps Script URL (optional)</label>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -4067,7 +4741,7 @@
         </div>
         <div class="modal-body">
           <div class="qr-card-preview-wrap">
-            <canvas id="qrCardCanvas" class="qr-card-canvas" width="540" height="700" aria-label="Resident QR code pass"></canvas>
+            <canvas id="qrCardCanvas" class="qr-card-canvas" width="1080" height="1592" aria-label="Resident QR code pass"></canvas>
           </div>
           <p class="qr-card-status" id="qrCardStatus"></p>
           <div class="qr-card-actions">
@@ -4151,7 +4825,12 @@
         var residentLogs = [];
         var selectedOwnerResidentId = '';
         var activeWaPickerEntryId = null;
-        var settings = { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '' };
+        var settings = { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', societyName: '' };
+        var GATEZY_LOGO_URL = 'Gatezy.webp';
+        var GATEZY_LOGO_FALLBACK_URL = 'Gatezy.webp';
+        var gatezyLogoImg = null;
+        var gatezyLogoState = 'idle'; // idle | loading | loaded | error
+        var gatezyLogoWaiters = [];
         var qrScanStream = null;
         var qrScanRaf = 0;
         var qrScanFacingMode = 'environment';
@@ -4179,6 +4858,8 @@
         var isSyncing = false;
         var isInitialSyncing = false;
         var autoSyncTimer = null;
+        var inFlightEntryIds = {};
+        var deletedEntryIds = {};
         var lastHomeMutationAt = 0;
         var deletedHomeKeys = {};
         var deletedHomeIds = {};
@@ -4195,10 +4876,14 @@
         var statOutEl = document.getElementById('statOut');
 
         var searchInput = document.getElementById('searchInput');
+        var toggleFiltersBtn = document.getElementById('toggleFiltersBtn');
+        var filterBadge = document.getElementById('filterBadge');
+        var filterDrawer = document.getElementById('filterDrawer');
         var typeFilter = document.getElementById('typeFilter');
         var approvalFilter = document.getElementById('approvalFilter');
         var dateFilter = document.getElementById('dateFilter');
         var clearFiltersBtn = document.getElementById('clearFiltersBtn');
+        var isFilterDrawerOpen = false;
 
         var emptyState = document.getElementById('emptyState');
         var emptyTitle = document.getElementById('emptyTitle');
@@ -4281,6 +4966,12 @@
         var captureCanvas = document.getElementById('captureCanvas');
 
         var logOverlay = document.getElementById('logOverlay');
+        var logTabVisitors = document.getElementById('logTabVisitors');
+        var logTabResidents = document.getElementById('logTabResidents');
+        var logTabVisitorsCount = document.getElementById('logTabVisitorsCount');
+        var logTabResidentsCount = document.getElementById('logTabResidentsCount');
+        var logVisitorsPanel = document.getElementById('logVisitorsPanel');
+        var logResidentsPanel = document.getElementById('logResidentsPanel');
         var logList = document.getElementById('logList');
         var logCountLabel = document.getElementById('logCountLabel');
         var logEmpty = document.getElementById('logEmpty');
@@ -4292,10 +4983,25 @@
         var logApprovalFilter = document.getElementById('logApprovalFilter');
         var logTypeFilter = document.getElementById('logTypeFilter');
         var logResetBtn = document.getElementById('logResetBtn');
+        var resLogSearchInput = document.getElementById('resLogSearchInput');
+        var resLogDateFilter = document.getElementById('resLogDateFilter');
+        var resLogTimeFrom = document.getElementById('resLogTimeFrom');
+        var resLogTimeTo = document.getElementById('resLogTimeTo');
+        var resLogStatusFilter = document.getElementById('resLogStatusFilter');
+        var resLogBlockFilter = document.getElementById('resLogBlockFilter');
+        var resLogResetBtn = document.getElementById('resLogResetBtn');
+        var resLogStatIn = document.getElementById('resLogStatIn');
+        var resLogStatOut = document.getElementById('resLogStatOut');
+        var resLogStatToday = document.getElementById('resLogStatToday');
+        var resFullLogList = document.getElementById('resFullLogList');
+        var resFullLogEmpty = document.getElementById('resFullLogEmpty');
+        var activeLogTab = 'visitors';
         var logDetailModal = document.getElementById('logDetailModal');
+        var logDetailTitle = document.getElementById('logDetailTitle');
         var logDetailBody = document.getElementById('logDetailBody');
         var logDetailFooter = document.getElementById('logDetailFooter');
         var activeLogDetailId = null;
+        var activeResDetailKey = null;
         var homesModal = document.getElementById('homesModal');
         var homeForm = document.getElementById('homeForm');
         var homeFormError = document.getElementById('homeFormError');
@@ -4457,8 +5163,8 @@
             }
             showToast(
               freedAny
-                ? 'Storage full even after clearing synced thumbnails. Export CSV or delete old entries.'
-                : 'Storage full. Export CSV or remove older entries with photos.',
+                ? 'Storage full even after clearing synced thumbnails. Delete old entries.'
+                : 'Storage full. Remove older entries with photos.',
               null
             );
             return false;
@@ -4665,17 +5371,19 @@
         function loadSettings() {
           try {
             var raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
-            if (!raw) return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '' };
+            if (!raw) return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', societyName: '' };
             var parsed = JSON.parse(raw);
             var url = parsed && typeof parsed.appsScriptUrl === 'string' ? parsed.appsScriptUrl.trim() : '';
             var folderUrl = parsed && typeof parsed.qrFolderUrl === 'string' ? parsed.qrFolderUrl.trim() : '';
+            var socName = parsed && typeof parsed.societyName === 'string' ? parsed.societyName.trim().slice(0, 60) : '';
             return {
               countryCode: String((parsed && parsed.countryCode) || '91').replace(/\D/g, '') || '91',
               appsScriptUrl: isSafeAppsScriptUrl(url) ? url : DEFAULT_APPS_SCRIPT_URL,
               qrFolderUrl: isSafeHttpUrl(folderUrl) ? folderUrl : '',
+              societyName: socName,
             };
           } catch (err) {
-            return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '' };
+            return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', societyName: '' };
           }
         }
 
@@ -4810,6 +5518,20 @@
           statOutEl.textContent = String(out);
         }
 
+        function setFilterDrawerOpen(open) {
+          isFilterDrawerOpen = Boolean(open);
+          if (filterDrawer) {
+            filterDrawer.classList.toggle('is-open', isFilterDrawerOpen);
+            filterDrawer.setAttribute('aria-hidden', isFilterDrawerOpen ? 'false' : 'true');
+            if ('inert' in filterDrawer) {
+              filterDrawer.inert = !isFilterDrawerOpen;
+            }
+          }
+          if (toggleFiltersBtn) {
+            toggleFiltersBtn.setAttribute('aria-expanded', isFilterDrawerOpen ? 'true' : 'false');
+          }
+        }
+
         function syncFilterControls() {
           navFilterBtns.forEach(function (btn) {
             btn.setAttribute('aria-current', btn.dataset.filter === activeStatusFilter ? 'true' : 'false');
@@ -4817,12 +5539,21 @@
           segmentBtns.forEach(function (btn) {
             btn.setAttribute('aria-pressed', btn.dataset.filter === activeStatusFilter ? 'true' : 'false');
           });
+          var extraCount = 0;
+          if (typeFilter.value !== 'all') extraCount++;
+          if (approvalFilter.value !== 'all') extraCount++;
+          if (dateFilter.value !== '') extraCount++;
+          if (filterBadge) {
+            filterBadge.hidden = extraCount === 0;
+            filterBadge.textContent = String(extraCount);
+          }
+          if (toggleFiltersBtn) {
+            toggleFiltersBtn.classList.toggle('has-active', extraCount > 0);
+          }
           var hasFilters =
             activeStatusFilter !== 'all' ||
             searchInput.value.trim() !== '' ||
-            typeFilter.value !== 'all' ||
-            approvalFilter.value !== 'all' ||
-            dateFilter.value !== '';
+            extraCount > 0;
           clearFiltersBtn.hidden = !hasFilters;
         }
 
@@ -5345,10 +6076,14 @@
 
         function renderLogOverlay() {
           if (!logList || !logEmpty || !logCountLabel) return;
+          if (logTabVisitorsCount) logTabVisitorsCount.textContent = String(entries.length);
+          if (logTabResidentsCount) logTabResidentsCount.textContent = String(residentLogs.length);
           var list = getFilteredLogEntries();
           var filtered = hasActiveLogFilters();
           if (logResetBtn) logResetBtn.hidden = !filtered;
-          logCountLabel.textContent = filtered ? list.length + ' / ' + entries.length : String(entries.length);
+          if (activeLogTab === 'visitors') {
+            logCountLabel.textContent = filtered ? list.length + ' / ' + entries.length : String(entries.length);
+          }
 
           if (list.length === 0) {
             logList.hidden = true;
@@ -5529,7 +6264,379 @@
             '</div>';
         }
 
+        function getResidentLogGroupLabel(isoStr) {
+          var key = toLocalDateKey(isoStr);
+          if (!key) return 'Unknown Date';
+          var todayKey = toLocalDateKey(new Date().toISOString());
+          var yDate = new Date();
+          yDate.setDate(yDate.getDate() - 1);
+          var yesterdayKey = toLocalDateKey(yDate.toISOString());
+          var d = new Date(isoStr);
+          var nice = isNaN(d)
+            ? key
+            : d.toLocaleDateString([], { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+          if (key === todayKey) return 'Today · ' + nice;
+          if (key === yesterdayKey) return 'Yesterday · ' + nice;
+          return nice;
+        }
+
+        function formatCompactDay(isoStr) {
+          var key = toLocalDateKey(isoStr);
+          if (!key) return '';
+          var todayKey = toLocalDateKey(new Date().toISOString());
+          if (key === todayKey) return 'Today';
+          var yDate = new Date();
+          yDate.setDate(yDate.getDate() - 1);
+          if (key === toLocalDateKey(yDate.toISOString())) return 'Yesterday';
+          var d = new Date(isoStr);
+          if (isNaN(d)) return '';
+          return d.toLocaleDateString([], { day: '2-digit', month: 'short' });
+        }
+
+        function populateResLogBlockFilter() {
+          if (!resLogBlockFilter) return;
+          var prev = resLogBlockFilter.value || 'all';
+          var seen = {};
+          var blocks = [];
+          homes.forEach(function (h) {
+            var b = String(h.block || '').trim();
+            if (b && !seen[b.toLowerCase()]) {
+              seen[b.toLowerCase()] = true;
+              blocks.push(b);
+            }
+          });
+          residentLogs.forEach(function (rl) {
+            var b = String(rl.block || '').trim();
+            if (b && !seen[b.toLowerCase()]) {
+              seen[b.toLowerCase()] = true;
+              blocks.push(b);
+            }
+          });
+          blocks.sort(function (a, b) {
+            return a.localeCompare(b, undefined, { numeric: true });
+          });
+          var html = '<option value="all">All Blocks</option>';
+          blocks.forEach(function (b) {
+            html += '<option value="' + escapeHtml(b) + '">Block ' + escapeHtml(b) + '</option>';
+          });
+          resLogBlockFilter.innerHTML = html;
+          var exists = prev === 'all' || blocks.some(function (b) { return b === prev; });
+          resLogBlockFilter.value = exists ? prev : 'all';
+        }
+
+        function getFilteredResidentLogs() {
+          var q = resLogSearchInput ? resLogSearchInput.value.trim().toLowerCase() : '';
+          var dateVal = resLogDateFilter ? resLogDateFilter.value : '';
+          var fromMins = resLogTimeFrom ? toTimeMinutes(resLogTimeFrom.value) : null;
+          var toMins = resLogTimeTo ? toTimeMinutes(resLogTimeTo.value) : null;
+          var statusVal = resLogStatusFilter ? resLogStatusFilter.value : 'all';
+          var blockVal = resLogBlockFilter ? resLogBlockFilter.value : 'all';
+
+          return residentLogs
+            .filter(function (rl) {
+              if (!rl) return false;
+              var st = rl.status === 'outside' ? 'outside' : 'inside';
+              if (statusVal !== 'all' && st !== statusVal) return false;
+              if (blockVal !== 'all' && String(rl.block || '').trim() !== blockVal) return false;
+              if (dateVal && toLocalDateKey(rl.time) !== dateVal) return false;
+
+              if (fromMins !== null || toMins !== null) {
+                var d = new Date(rl.time);
+                if (isNaN(d)) return false;
+                var entryMins = d.getHours() * 60 + d.getMinutes();
+                if (fromMins !== null && toMins !== null) {
+                  if (fromMins <= toMins) {
+                    if (entryMins < fromMins || entryMins > toMins) return false;
+                  } else {
+                    if (entryMins < fromMins && entryMins > toMins) return false;
+                  }
+                } else if (fromMins !== null && entryMins < fromMins) {
+                  return false;
+                } else if (toMins !== null && entryMins > toMins) {
+                  return false;
+                }
+              }
+
+              if (q) {
+                var haystack = [
+                  rl.name,
+                  rl.block,
+                  rl.homeNo,
+                  'block ' + (rl.block || ''),
+                  (rl.block || '') + '-' + (rl.homeNo || ''),
+                  rl.phone,
+                  st,
+                ]
+                  .join(' ')
+                  .toLowerCase();
+                if (haystack.indexOf(q) === -1) return false;
+              }
+              return true;
+            })
+            .sort(function (a, b) {
+              return new Date(b.time).getTime() - new Date(a.time).getTime();
+            });
+        }
+
+        function hasActiveResLogFilters() {
+          return Boolean(
+            (resLogSearchInput && resLogSearchInput.value.trim()) ||
+              (resLogDateFilter && resLogDateFilter.value) ||
+              (resLogTimeFrom && resLogTimeFrom.value) ||
+              (resLogTimeTo && resLogTimeTo.value) ||
+              (resLogStatusFilter && resLogStatusFilter.value !== 'all') ||
+              (resLogBlockFilter && resLogBlockFilter.value !== 'all')
+          );
+        }
+
+        function renderResidentLogOverlay() {
+          if (!resFullLogList || !resFullLogEmpty) return;
+          if (logTabVisitorsCount) logTabVisitorsCount.textContent = String(entries.length);
+          if (logTabResidentsCount) logTabResidentsCount.textContent = String(residentLogs.length);
+          populateResLogBlockFilter();
+
+          // Live counts from Homes directory
+          var insideNow = 0;
+          var outsideNow = 0;
+          homes.forEach(function (h) {
+            getHomeResidents(h).forEach(function (r) {
+              if (normalizeResidentStatus(r.status) === 'outside') outsideNow++;
+              else insideNow++;
+            });
+          });
+          var todayKey = toLocalDateKey(new Date().toISOString());
+          var todayMoves = 0;
+          residentLogs.forEach(function (rl) {
+            if (rl && toLocalDateKey(rl.time) === todayKey) todayMoves++;
+          });
+          if (resLogStatIn) resLogStatIn.textContent = String(insideNow);
+          if (resLogStatOut) resLogStatOut.textContent = String(outsideNow);
+          if (resLogStatToday) resLogStatToday.textContent = String(todayMoves);
+
+          var list = getFilteredResidentLogs();
+          var filtered = hasActiveResLogFilters();
+          if (resLogResetBtn) resLogResetBtn.hidden = !filtered;
+          if (activeLogTab === 'residents' && logCountLabel) {
+            logCountLabel.textContent = filtered ? list.length + ' / ' + residentLogs.length : String(residentLogs.length);
+          }
+
+          if (list.length === 0) {
+            resFullLogList.hidden = true;
+            resFullLogEmpty.hidden = false;
+            resFullLogEmpty.textContent = residentLogs.length === 0
+              ? 'No resident movements logged yet.'
+              : 'No matching resident movements for selected filters.';
+            return;
+          }
+
+          resFullLogEmpty.hidden = true;
+          resFullLogList.hidden = false;
+
+          // Group movements by local date
+          var groups = [];
+          var groupMap = {};
+          for (var i = 0; i < list.length; i++) {
+            var rl = list[i];
+            var dKey = toLocalDateKey(rl.time) || 'unknown';
+            if (!groupMap[dKey]) {
+              groupMap[dKey] = { key: dKey, label: getResidentLogGroupLabel(rl.time), items: [] };
+              groups.push(groupMap[dKey]);
+            }
+            groupMap[dKey].items.push(rl);
+          }
+
+          var html = '';
+          for (var g = 0; g < groups.length; g++) {
+            var grp = groups[g];
+            html +=
+              '<div class="res-log-group-card">' +
+              '<div class="res-log-group-head">' +
+              '<span>' + escapeHtml(grp.label) + '</span>' +
+              '<span class="res-log-group-count">' + grp.items.length + (grp.items.length === 1 ? ' move' : ' moves') + '</span>' +
+              '</div>';
+            for (var j = 0; j < grp.items.length; j++) {
+              var item = grp.items[j];
+              var isIn = item.status !== 'outside';
+              var homeText = item.block && item.homeNo
+                ? 'Block ' + item.block + ' · ' + item.homeNo
+                : item.homeNo || item.block || '—';
+              var arrowSvg = isIn
+                ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>'
+                : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>';
+              html +=
+                '<button type="button" class="res-move-row" data-res-log-id="' + escapeHtml(item.id) + '" aria-label="View movement history for ' + escapeHtml(item.name || 'Resident') + '">' +
+                '<span class="res-move-icon ' + (isIn ? 'is-in' : 'is-out') + '">' + arrowSvg + '</span>' +
+                '<span class="res-move-main">' +
+                '<span class="res-move-name" style="display:block;">' + escapeHtml(item.name || 'Resident') + '</span>' +
+                '<span class="res-move-sub">' +
+                '<span class="mono">' + escapeHtml(homeText) + '</span>' +
+                (item.phone ? '<span aria-hidden="true">·</span><span class="mono">' + escapeHtml(item.phone) + '</span>' : '') +
+                '</span>' +
+                '</span>' +
+                '<span class="res-move-right">' +
+                '<span class="res-move-state ' + (isIn ? 'is-in' : 'is-out') + '">' + (isIn ? 'Went Inside' : 'Went Outside') + '</span>' +
+                '<span class="res-move-time">' + escapeHtml(formatTime(item.time).toUpperCase()) + '</span>' +
+                '</span>' +
+                '</button>';
+            }
+            html += '</div>';
+          }
+          resFullLogList.innerHTML = html;
+        }
+
+        function resetResLogFilters() {
+          if (resLogSearchInput) resLogSearchInput.value = '';
+          if (resLogDateFilter) resLogDateFilter.value = '';
+          if (resLogTimeFrom) resLogTimeFrom.value = '';
+          if (resLogTimeTo) resLogTimeTo.value = '';
+          if (resLogStatusFilter) resLogStatusFilter.value = 'all';
+          if (resLogBlockFilter) resLogBlockFilter.value = 'all';
+          renderResidentLogOverlay();
+        }
+
+        function switchLogTab(tabName) {
+          activeLogTab = tabName === 'residents' ? 'residents' : 'visitors';
+          var isRes = activeLogTab === 'residents';
+          if (logTabVisitors) logTabVisitors.setAttribute('aria-selected', isRes ? 'false' : 'true');
+          if (logTabResidents) logTabResidents.setAttribute('aria-selected', isRes ? 'true' : 'false');
+          if (logVisitorsPanel) logVisitorsPanel.hidden = isRes;
+          if (logResidentsPanel) logResidentsPanel.hidden = !isRes;
+          if (isRes) {
+            renderResidentLogOverlay();
+          } else {
+            renderLogOverlay();
+          }
+        }
+
+        function renderResidentDetailModal(logId) {
+          var rl = residentLogs.find(function (x) { return x && x.id === logId; });
+          if (!rl) {
+            closeLogDetailModal();
+            return;
+          }
+          var blockKey = String(rl.block || '').trim().toLowerCase();
+          var homeKey = String(rl.homeNo || '').trim().toLowerCase();
+          var matchedHome = homes.find(function (h) {
+            return String(h.block || '').trim().toLowerCase() === blockKey &&
+              String(h.homeNo || '').trim().toLowerCase() === homeKey;
+          }) || null;
+          var matchedRes = matchedHome
+            ? getHomeResidents(matchedHome).find(function (r) {
+                return (rl.residentId && r.id === rl.residentId) ||
+                  String(r.name || '').trim().toLowerCase() === String(rl.name || '').trim().toLowerCase();
+              }) || null
+            : null;
+
+          var currentStatus = matchedRes
+            ? normalizeResidentStatus(matchedRes.status)
+            : (rl.status === 'outside' ? 'outside' : 'inside');
+          var isCurrentIn = currentStatus === 'inside';
+          var phoneRaw = (matchedRes && matchedRes.phone) || rl.phone || '';
+          var phoneClean = String(phoneRaw).replace(/[^\d+]/g, '');
+          var waPhone = normalizeWaPhone(phoneRaw);
+
+          // Collect full timeline for this resident
+          var history = residentLogs
+            .filter(function (x) {
+              if (!x) return false;
+              if (rl.residentId && x.residentId) return x.residentId === rl.residentId;
+              return String(x.block || '').trim().toLowerCase() === blockKey &&
+                String(x.homeNo || '').trim().toLowerCase() === homeKey &&
+                String(x.name || '').trim().toLowerCase() === String(rl.name || '').trim().toLowerCase();
+            })
+            .sort(function (a, b) {
+              return new Date(b.time).getTime() - new Date(a.time).getTime();
+            })
+            .slice(0, 60);
+
+          if (logDetailTitle) logDetailTitle.textContent = 'Resident Movements';
+
+          var timelineHtml = '';
+          for (var i = 0; i < history.length; i++) {
+            var hItem = history[i];
+            var hIn = hItem.status !== 'outside';
+            var durText = '';
+            // Show time spent in previous state until next chronological event
+            if (i > 0 && history[i - 1]) {
+              var dur = formatDuration(hItem.time, history[i - 1].time);
+              if (dur) durText = (hIn ? 'Inside ' : 'Away ') + dur;
+            } else {
+              var liveDur = formatDuration(hItem.time, new Date().toISOString());
+              if (liveDur) durText = (hIn ? 'Inside ' : 'Away ') + liveDur;
+            }
+            timelineHtml +=
+              '<div class="res-timeline-row">' +
+              '<div class="res-timeline-left">' +
+              '<span class="res-timeline-dot ' + (hIn ? 'is-in' : 'is-out') + '"></span>' +
+              '<div>' +
+              '<div style="font-weight:600; color:' + (hIn ? 'var(--out-green)' : 'var(--inside-amber)') + ';">' + (hIn ? 'Went Inside' : 'Went Outside') + '</div>' +
+              (durText ? '<div style="font-size:11.5px; color:var(--text-muted);">' + escapeHtml(durText) + '</div>' : '') +
+              '</div>' +
+              '</div>' +
+              '<div style="text-align:right; flex-shrink:0;">' +
+              '<div class="mono" style="font-weight:600; color:var(--text);">' + escapeHtml(formatTime(hItem.time).toUpperCase()) + '</div>' +
+              '<div style="font-size:11.5px; color:var(--text-muted);">' + escapeHtml(formatCompactDay(hItem.time)) + '</div>' +
+              '</div>' +
+              '</div>';
+          }
+
+          logDetailBody.innerHTML =
+            '<div class="log-detail-top">' +
+            '<div class="log-detail-photo no-click">' + escapeHtml(getInitials(rl.name || 'R')) + '</div>' +
+            '<div class="log-detail-heading">' +
+            '<h3 class="log-detail-name">' + escapeHtml(rl.name || 'Resident') + '</h3>' +
+            '<div class="log-detail-sub">' +
+            '<span class="mono">Block ' + escapeHtml(rl.block || '') + ' · ' + escapeHtml(rl.homeNo || '') + '</span>' +
+            '<span aria-hidden="true">·</span>' +
+            '<span class="' + (isCurrentIn ? 'state-out' : 'state-inside') + '">' + (isCurrentIn ? 'Inside Now' : 'Outside Now') + '</span>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="log-detail-grid">' +
+            '<div class="log-detail-item">' +
+            '<div class="log-detail-label">Last Movement</div>' +
+            '<div class="log-detail-val mono">' + escapeHtml(formatTime(history[0].time).toUpperCase()) + '</div>' +
+            '<div class="time-sub">' + escapeHtml(formatShortDate(history[0].time)) + '</div>' +
+            '</div>' +
+            '<div class="log-detail-item">' +
+            '<div class="log-detail-label">Phone</div>' +
+            '<div class="log-detail-val">' +
+            (phoneClean ? '<a class="phone-link" href="tel:' + escapeHtml(phoneClean) + '">' + escapeHtml(phoneRaw) + '</a>' : '—') +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="res-timeline-wrap">' +
+            '<div class="log-detail-label">Movement History (' + history.length + ')</div>' +
+            '<div class="res-timeline-list">' + timelineHtml + '</div>' +
+            '</div>';
+
+          var footerHtml = '<div class="log-detail-actions">';
+          if (phoneClean) {
+            footerHtml += '<a class="btn btn-secondary" style="min-height:40px;" href="tel:' + escapeHtml(phoneClean) + '">Call</a>';
+          }
+          if (waPhone) {
+            footerHtml += '<a class="btn btn-wa-sm" style="min-height:40px;" href="https://wa.me/' + escapeHtml(waPhone) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>';
+          }
+          if (matchedHome && matchedRes) {
+            footerHtml +=
+              '<button type="button" class="btn ' + (isCurrentIn ? 'btn-tick-outline' : 'btn-tick') + '" style="flex:1; min-height:40px;" data-detail-action="res-mark" data-res-home-id="' + escapeHtml(matchedHome.id) + '" data-res-id="' + escapeHtml(matchedRes.id) + '" data-res-status="' + (isCurrentIn ? 'outside' : 'inside') + '">' +
+              (isCurrentIn ? 'Mark Outside' : 'Mark Inside') +
+              '</button>';
+          }
+          footerHtml += '</div>';
+          logDetailFooter.innerHTML = footerHtml;
+        }
+
+        function openResidentDetailModal(logId) {
+          activeLogDetailId = null;
+          activeResDetailKey = logId;
+          renderResidentDetailModal(logId);
+          if (activeResDetailKey) logDetailModal.classList.add('open');
+        }
+
         function openLogDetailModal(entryId) {
+          activeResDetailKey = null;
+          if (logDetailTitle) logDetailTitle.textContent = 'Visitor Details';
           activeLogDetailId = entryId;
           renderLogDetailModal(entryId);
           if (activeLogDetailId) logDetailModal.classList.add('open');
@@ -5537,6 +6644,7 @@
 
         function closeLogDetailModal() {
           activeLogDetailId = null;
+          activeResDetailKey = null;
           logDetailModal.classList.remove('open');
         }
 
@@ -5551,8 +6659,11 @@
           renderLogOverlay();
         }
 
-        function openLogOverlay() {
-          renderLogOverlay();
+        function openLogOverlay(initialTab) {
+          if (typeof initialTab === 'string') {
+            activeLogTab = initialTab === 'residents' ? 'residents' : 'visitors';
+          }
+          switchLogTab(activeLogTab);
           logOverlay.hidden = false;
           document.getElementById('bottomLogBtn').setAttribute('aria-current', 'true');
           document.getElementById('navLogBtn').setAttribute('aria-current', 'true');
@@ -6575,7 +7686,7 @@
                     }
                     // Always save final form details to Google Sheet row without re-uploading photo
                     syncEntryToAppsScript(record, false).then(function () {
-                      scheduleAutoSync(600);
+                      scheduleAutoSync(250);
                     });
                   })
                   .then(function () {
@@ -6600,7 +7711,7 @@
                 directWaAnchor.click();
                 if (hasScript) {
                   syncEntryToAppsScript(record, false).then(function () {
-                    scheduleAutoSync(600);
+                    scheduleAutoSync(250);
                   });
                 }
                 showToast(
@@ -6626,12 +7737,12 @@
                       render();
                     }
                     syncEntryToAppsScript(record, false).then(function () {
-                      scheduleAutoSync(600);
+                      scheduleAutoSync(250);
                     });
                   });
                 } else {
                   syncEntryToAppsScript(record, shouldUploadPhoto).then(function () {
-                    scheduleAutoSync(600);
+                    scheduleAutoSync(250);
                   });
                 }
               }
@@ -6764,13 +7875,14 @@
           for (var i = 0; i < slice.length; i++) {
             var rl = slice[i];
             var isIn = rl.status === 'inside';
+            var dayLbl = formatCompactDay(rl.time);
             html +=
               '<div class="res-log-row">' +
               '<span style="font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(rl.name) + '</span>' +
               '<span class="mono" style="color:var(--text-secondary);">' + escapeHtml(rl.block + ' - ' + rl.homeNo) + '</span>' +
               '<span style="text-align:right; white-space:nowrap;">' +
               '<span class="res-state-text ' + (isIn ? 'is-inside' : 'is-outside') + '">' + (isIn ? 'Inside' : 'Outside') + '</span> ' +
-              '<span class="mono" style="color:var(--text-muted);">' + escapeHtml(formatTime(rl.time).toUpperCase()) + '</span>' +
+              '<span class="mono" style="color:var(--text-muted);">' + escapeHtml((dayLbl ? dayLbl + ' ' : '') + formatTime(rl.time).toUpperCase()) + '</span>' +
               '</span>' +
               '</div>';
           }
@@ -6831,6 +7943,9 @@
           });
           renderResidentEntryPersons();
           renderResidentLogs();
+          if (!logOverlay.hidden && activeLogTab === 'residents') {
+            renderResidentLogOverlay();
+          }
           if (homesModal.classList.contains('open')) {
             renderHomesTable();
           }
@@ -6852,6 +7967,8 @@
         var qrShareWaLink = document.getElementById('qrShareWaLink');
         var uploadAllQrsBtn = document.getElementById('uploadAllQrsBtn');
         var openQrFolderLink = document.getElementById('openQrFolderLink');
+        var societyNameInput = document.getElementById('societyNameInput');
+        var saveSocietyNameBtn = document.getElementById('saveSocietyNameBtn');
 
         var qrScanOverlay = document.getElementById('qrScanOverlay');
         var qrScanVideo = document.getElementById('qrScanVideo');
@@ -6915,38 +8032,142 @@
           ctx.closePath();
         }
 
-        function renderResidentQrCanvas(home, resident, targetCanvas) {
+        function ensureGatezyLogoLoaded() {
+          if (gatezyLogoState === 'loaded' || gatezyLogoState === 'error') {
+            return Promise.resolve(gatezyLogoState === 'loaded');
+          }
+          return new Promise(function (resolve) {
+            var done = false;
+            function finish(ok) {
+              if (done) return;
+              done = true;
+              resolve(ok);
+            }
+            var timer = setTimeout(function () {
+              finish(false);
+            }, 2200);
+            gatezyLogoWaiters.push(function (ok) {
+              clearTimeout(timer);
+              finish(ok);
+            });
+            if (gatezyLogoState === 'idle') {
+              gatezyLogoState = 'loading';
+              var triedFallback = false;
+              function loadSrc(srcUrl) {
+                var img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = function () {
+                  gatezyLogoImg = img;
+                  gatezyLogoState = 'loaded';
+                  var list = gatezyLogoWaiters.slice();
+                  gatezyLogoWaiters = [];
+                  list.forEach(function (fn) { fn(true); });
+                };
+                img.onerror = function () {
+                  if (!triedFallback && GATEZY_LOGO_FALLBACK_URL && srcUrl !== GATEZY_LOGO_FALLBACK_URL) {
+                    triedFallback = true;
+                    loadSrc(GATEZY_LOGO_FALLBACK_URL);
+                    return;
+                  }
+                  gatezyLogoState = 'error';
+                  var list = gatezyLogoWaiters.slice();
+                  gatezyLogoWaiters = [];
+                  list.forEach(function (fn) { fn(false); });
+                };
+                img.src = srcUrl;
+              }
+              loadSrc(GATEZY_LOGO_URL);
+            }
+          });
+        }
+
+        function exportQrCanvasPngSafe(home, resident, canvasEl) {
+          try {
+            return canvasEl.toDataURL('image/png');
+          } catch (err) {
+            // Fallback if external logo host lacks CORS headers (prevents tainted canvas error)
+            renderResidentQrCanvas(home, resident, canvasEl, true);
+            return canvasEl.toDataURL('image/png');
+          }
+        }
+
+        function renderResidentQrCanvas(home, resident, targetCanvas, skipLogo) {
           var canvas = targetCanvas || document.createElement('canvas');
+          var SCALE = 2; // Crisp HD PNG output (1080 x 1592) matching native wide Gatezy logo resolution
           var W = 540;
-          var H = 700;
-          canvas.width = W;
-          canvas.height = H;
+          var H = 796;
+          canvas.width = W * SCALE;
+          canvas.height = H * SCALE;
           var ctx = canvas.getContext('2d');
           if (!ctx) return null;
 
+          ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+
           var qrPayload = resident.qrCode || makeResidentQrPayload(resident.id);
+          var societyText = String((settings && settings.societyName) || '').trim();
+          var passHeading = societyText ? ('Gate Pass for ' + societyText) : 'RESIDENT GATE PASS';
 
           // Card background
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, W, H);
 
-          // Top dark header strip
+          // Light clean header so wide dark/emerald Gatezy logo renders razor-sharp without a box
+          var headerH = 204;
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(0, 0, W, headerH);
+
+          // Slim dark top accent bar
           ctx.fillStyle = '#0f172a';
-          ctx.fillRect(0, 0, W, 118);
+          ctx.fillRect(0, 0, W, 8);
 
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '600 18px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+          // Header bottom hairline divider
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, headerH);
+          ctx.lineTo(W, headerH);
+          ctx.stroke();
+
           ctx.textAlign = 'center';
-          ctx.fillText('GATEPASS RESIDENT PASS', W / 2, 46);
+          var hasLogo = !skipLogo && gatezyLogoState === 'loaded' && gatezyLogoImg && gatezyLogoImg.naturalWidth > 0 && gatezyLogoImg.naturalHeight > 0;
+          if (hasLogo) {
+            // Full horizontal width fit preserving exact natural aspect ratio (e.g. 1024x196 -> 476x91 @ 2x HD = 952x182)
+            var maxLogoW = W - 64;
+            var maxLogoH = 98;
+            var natRatio = gatezyLogoImg.naturalWidth / gatezyLogoImg.naturalHeight;
+            var drawW = maxLogoW;
+            var drawH = drawW / natRatio;
+            if (drawH > maxLogoH) {
+              drawH = maxLogoH;
+              drawW = drawH * natRatio;
+            }
+            var logoX = (W - drawW) / 2;
+            var logoY = 22 + (maxLogoH - drawH) / 2;
+            ctx.drawImage(gatezyLogoImg, logoX, logoY, drawW, drawH);
+          } else {
+            // Minimal wordmark fallback when logo is not yet loaded/present
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '700 34px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+            ctx.fillText('Gatezy', W / 2, 82);
+          }
 
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '700 32px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
-          ctx.fillText('Block ' + String(home.block || '') + ' - ' + String(home.homeNo || ''), W / 2, 92);
+          // Downside of logo: "Gate Pass for <Society Name>"
+          var headingSize = passHeading.length > 34 ? 16 : (passHeading.length > 26 ? 18 : 20);
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 ' + headingSize + 'px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillText(passHeading.slice(0, 48), W / 2, 144);
+
+          // Block & Home No
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 30px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillText('Block ' + String(home.block || '') + ' - ' + String(home.homeNo || ''), W / 2, 184);
 
           // QR Box frame
           var qrFrameSize = 360;
           var qrFrameX = (W - qrFrameSize) / 2;
-          var qrFrameY = 148;
+          var qrFrameY = 230;
           ctx.fillStyle = '#ffffff';
           drawRoundedRectPath(ctx, qrFrameX, qrFrameY, qrFrameSize, qrFrameSize, 18);
           ctx.fill();
@@ -6993,28 +8214,28 @@
           var nameFontSize = resName.length > 22 ? 26 : 32;
           ctx.fillStyle = '#0f172a';
           ctx.font = '700 ' + nameFontSize + 'px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
-          ctx.fillText(resName.slice(0, 30), W / 2, 560);
+          ctx.fillText(resName.slice(0, 30), W / 2, 644);
 
           // Resident Phone
           ctx.fillStyle = '#475569';
           ctx.font = '500 22px "JetBrains Mono", ui-monospace, monospace';
-          ctx.fillText(resident.phone || '', W / 2, 598);
+          ctx.fillText(resident.phone || '', W / 2, 682);
 
           // Divider + ID footer
           ctx.strokeStyle = '#e2e8f0';
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(56, 626);
-          ctx.lineTo(W - 56, 626);
+          ctx.moveTo(56, 710);
+          ctx.lineTo(W - 56, 710);
           ctx.stroke();
 
           ctx.fillStyle = '#64748b';
           ctx.font = '600 16px "JetBrains Mono", ui-monospace, monospace';
-          ctx.fillText(qrPayload, W / 2, 658);
+          ctx.fillText(qrPayload, W / 2, 742);
 
           ctx.fillStyle = '#94a3b8';
           ctx.font = '500 14px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
-          ctx.fillText('Show at security gate to mark Inside / Outside', W / 2, 682);
+          ctx.fillText('Show at security gate to mark Inside / Outside', W / 2, 768);
 
           // Crisp outer border
           ctx.strokeStyle = '#e2e8f0';
@@ -7026,7 +8247,8 @@
 
         function refreshQrCardModalUi(home, resident) {
           var waPhone = normalizeWaPhone(resident.phone);
-          var msg = 'GatePass Resident QR Pass\n' +
+          var socName = String((settings && settings.societyName) || '').trim();
+          var msg = (socName ? ('Gate Pass for ' + socName) : 'Gatezy Resident QR Pass') + '\n' +
             'Name: ' + resident.name + '\n' +
             'Block: ' + home.block + ' | Home: ' + home.homeNo + '\n' +
             'Show this QR code at the security gate to mark Inside / Outside.';
@@ -7073,6 +8295,13 @@
           renderResidentQrCanvas(home, resident, qrCardCanvas);
           refreshQrCardModalUi(home, resident);
           qrCardModal.classList.add('open');
+          if (gatezyLogoState !== 'loaded' && gatezyLogoState !== 'error') {
+            ensureGatezyLogoLoaded().then(function (ok) {
+              if (ok && activeQrCard && activeQrCard.homeId === home.id && activeQrCard.residentId === resident.id) {
+                renderResidentQrCanvas(home, resident, qrCardCanvas);
+              }
+            });
+          }
         }
 
         function closeQrCardModal() {
@@ -7094,28 +8323,29 @@
             return Promise.resolve({ ok: false, error: 'QR library not loaded yet. Check internet.' });
           }
 
-          var offCanvas = renderResidentQrCanvas(home, resident, null);
-          if (!offCanvas) return Promise.resolve({ ok: false, error: 'Could not render QR image.' });
-          var qrDataUrl = offCanvas.toDataURL('image/png');
-          var qrCode = resident.qrCode || makeResidentQrPayload(resident.id);
+          return ensureGatezyLogoLoaded().then(function () {
+            var offCanvas = renderResidentQrCanvas(home, resident, null);
+            if (!offCanvas) return { ok: false, error: 'Could not render QR image.' };
+            var qrDataUrl = exportQrCanvasPngSafe(home, resident, offCanvas);
+            var qrCode = resident.qrCode || makeResidentQrPayload(resident.id);
 
-          return fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'upload_resident_qr',
-              homeId: home.id,
-              block: home.block,
-              homeNo: home.homeNo,
-              residentId: resident.id,
-              residentName: resident.name,
-              phone: resident.phone,
-              qrCode: qrCode,
-              qrDataUrl: qrDataUrl,
-              existingQrUrl: resident.qrUrl || '',
-              home: home,
-            }),
-          })
+            return fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'upload_resident_qr',
+                homeId: home.id,
+                block: home.block,
+                homeNo: home.homeNo,
+                residentId: resident.id,
+                residentName: resident.name,
+                phone: resident.phone,
+                qrCode: qrCode,
+                qrDataUrl: qrDataUrl,
+                existingQrUrl: resident.qrUrl || '',
+                home: home,
+              }),
+            })
             .then(function (resp) { return resp.json(); })
             .then(function (data) {
               if (!data || !data.ok || !isSafeHttpUrl(data.qrUrl)) {
@@ -7152,6 +8382,7 @@
             .catch(function () {
               return { ok: false, error: 'Network error uploading QR to Drive.' };
             });
+          });
         }
 
         function uploadAllMissingQrsToDrive() {
@@ -7325,7 +8556,7 @@
           var match = findResidentByQrPayload(payload);
           if (!match) {
             triggerScanVibrate(true);
-            showQrScanResult('error', 'Unknown QR Code', 'Not found in Homes directory', 'Please scan a GatePass Resident QR', null);
+            showQrScanResult('error', 'Unknown QR Code', 'Not found in Homes directory', 'Please scan a Gatezy Resident QR', null);
             return;
           }
 
@@ -7352,11 +8583,16 @@
             cancelAnimationFrame(qrScanRaf);
             qrScanRaf = 0;
           }
+          if (qrResultHideTimer) {
+            clearTimeout(qrResultHideTimer);
+            qrResultHideTimer = null;
+          }
           if (qrScanStream) {
             qrScanStream.getTracks().forEach(function (t) { t.stop(); });
             qrScanStream = null;
           }
           qrScanVideo.srcObject = null;
+          qrScanBox.className = 'qr-scan-box';
           qrScanOverlay.hidden = true;
           qrScanBusy = false;
         }
@@ -7385,16 +8621,17 @@
             var vw = qrScanVideo.videoWidth;
             var vh = qrScanVideo.videoHeight;
             if (!vw || !vh) return;
-            var maxSide = 640;
-            var scale = Math.min(1, maxSide / Math.max(vw, vh));
-            var tw = Math.round(vw * scale);
-            var th = Math.round(vh * scale);
-            if (qrScanCanvas.width !== tw) qrScanCanvas.width = tw;
-            if (qrScanCanvas.height !== th) qrScanCanvas.height = th;
+            // Crop to center square matching the viewfinder for faster & sharper mobile decoding
+            var cropSide = Math.round(Math.min(vw, vh) * 0.82);
+            var sx = Math.round((vw - cropSide) / 2);
+            var sy = Math.round((vh - cropSide) / 2);
+            var targetSide = Math.min(480, cropSide);
+            if (qrScanCanvas.width !== targetSide) qrScanCanvas.width = targetSide;
+            if (qrScanCanvas.height !== targetSide) qrScanCanvas.height = targetSide;
             var ctx = qrScanCanvas.getContext('2d', { willReadFrequently: true });
             if (!ctx) return;
-            ctx.drawImage(qrScanVideo, 0, 0, tw, th);
-            var imgData = ctx.getImageData(0, 0, tw, th);
+            ctx.drawImage(qrScanVideo, sx, sy, cropSide, cropSide, 0, 0, targetSide, targetSide);
+            var imgData = ctx.getImageData(0, 0, targetSide, targetSide);
             var decoded = window.jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'dontInvert' });
             if (decoded && decoded.data) {
               handleQrDecoded(decoded.data);
@@ -7573,7 +8810,6 @@
               });
             }
             resHtml += '</div>';
-            updateQrFolderUi();
 
             html +=
               '<tr>' +
@@ -7591,6 +8827,7 @@
               '</tr>';
           });
           homesTbody.innerHTML = html;
+          updateQrFolderUi();
         }
 
         function resetHomeForm() {
@@ -7608,6 +8845,7 @@
         function openHomesModal() {
           resetHomeForm();
           countryCodeInput.value = settings.countryCode || '91';
+          societyNameInput.value = settings.societyName || '';
           appsScriptUrlInput.value = settings.appsScriptUrl || '';
           appsScriptNote.textContent = settings.appsScriptUrl
             ? 'Connected: photos save to Drive & rows sync to Google Sheet.'
@@ -7838,6 +9076,8 @@
               includePhoto && entry.photo && isSafeImageDataUrl(entry.photo) ? entry.photo : '',
           };
 
+          inFlightEntryIds[entry.id] = (inFlightEntryIds[entry.id] || 0) + 1;
+
           var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
           var timeoutId = controller
             ? setTimeout(function () {
@@ -7880,6 +9120,8 @@
             })
             .then(function (result) {
               if (timeoutId) clearTimeout(timeoutId);
+              if (inFlightEntryIds[entry.id] > 1) inFlightEntryIds[entry.id] -= 1;
+              else delete inFlightEntryIds[entry.id];
               return result;
             });
         }
@@ -7936,7 +9178,7 @@
             .catch(function () { return null; });
         }
 
-        function syncDeleteEntryToAppsScript(entryId) {
+        function syncDeleteEntryToAppsScript(entryId, photoUrl) {
           var url = settings.appsScriptUrl || '';
           if (!isSafeAppsScriptUrl(url) || !entryId) return Promise.resolve(null);
           return fetch(url, {
@@ -7945,6 +9187,7 @@
             body: JSON.stringify({
               action: 'delete_entry',
               id: entryId,
+              photoUrl: isSafeHttpUrl(photoUrl) ? photoUrl : '',
             }),
           })
             .then(function (res) { return res.json().catch(function () { return null; }); })
@@ -7957,53 +9200,53 @@
           autoSyncTimer = setTimeout(function () {
             autoSyncTimer = null;
             syncAllFromGoogleSheet(false);
-          }, typeof delayMs === 'number' ? delayMs : 600);
+          }, typeof delayMs === 'number' ? delayMs : 300);
         }
 
         function fetchSyncAllPayload(url) {
-          var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          var timeoutId = controller
-            ? setTimeout(function () {
-                controller.abort();
-              }, 15000)
-            : null;
-          var signal = controller ? controller.signal : undefined;
-
-          function clearTimer() {
-            if (timeoutId) clearTimeout(timeoutId);
+          function tryGet() {
+            var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+            var sep = url.indexOf('?') === -1 ? '?' : '&';
+            return fetch(url + sep + 'action=sync_all&t=' + Date.now(), {
+              method: 'GET',
+              cache: 'no-store',
+              signal: ctrl ? ctrl.signal : undefined,
+            })
+              .then(function (res) { return res.json().catch(function () { return null; }); })
+              .then(function (data) {
+                if (tid) clearTimeout(tid);
+                if (data && data.ok) return data;
+                throw new Error('get_failed');
+              })
+              .catch(function (err) {
+                if (tid) clearTimeout(tid);
+                throw err;
+              });
           }
 
-          return fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'sync_all' }),
-            signal: signal,
-          })
-            .then(function (res) { return res.json().catch(function () { return null; }); })
-            .then(function (data) {
-              if (data && data.ok) {
-                clearTimer();
-                return data;
-              }
-              throw new Error('post_failed');
+          function tryPost() {
+            var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+            return fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'sync_all' }),
+              signal: ctrl ? ctrl.signal : undefined,
             })
-            .catch(function () {
-              // Fallback to GET ?action=sync_all (works better across Apps Script cold redirects on mobile)
-              var sep = url.indexOf('?') === -1 ? '?' : '&';
-              return fetch(url + sep + 'action=sync_all', {
-                method: 'GET',
-                signal: signal,
+              .then(function (res) { return res.json().catch(function () { return null; }); })
+              .then(function (data) {
+                if (tid) clearTimeout(tid);
+                return data;
               })
-                .then(function (res) { return res.json().catch(function () { return null; }); })
-                .then(function (data) {
-                  clearTimer();
-                  return data;
-                })
-                .catch(function () {
-                  clearTimer();
-                  return null;
-                });
-            });
+              .catch(function () {
+                if (tid) clearTimeout(tid);
+                return null;
+              });
+          }
+
+          // Direct GET first (skips Apps Script POST redirect overhead on phones), fresh POST fallback if needed
+          return tryGet().catch(tryPost);
         }
 
         function setStartupSyncUi(state, text) {
@@ -8056,32 +9299,39 @@
                 return null;
               }
 
-              // Merge entries from Google Sheet (keeps local base64 photo thumbnail if already present)
+              // Direct Sheet-truth sync for entries (removes entries deleted on Sheet or other phones immediately)
               if (Array.isArray(data.entries)) {
-                var entryMap = {};
+                var nowSyncMs = Date.now();
+                Object.keys(deletedEntryIds).forEach(function (dId) {
+                  if (nowSyncMs - deletedEntryIds[dId] > 30000) delete deletedEntryIds[dId];
+                });
+
+                var localEntryMap = {};
                 for (var i = 0; i < entries.length; i++) {
-                  entryMap[entries[i].id] = entries[i];
+                  localEntryMap[entries[i].id] = entries[i];
                 }
-                var addedEntries = 0;
+
+                var nextEntryMap = {};
                 for (var j = 0; j < data.entries.length; j++) {
                   var remote = data.entries[j];
                   if (!remote || !remote.id) continue;
-                  var local = entryMap[remote.id];
+                  if (deletedEntryIds[remote.id]) continue;
+                  var local = localEntryMap[remote.id];
                   if (local) {
-                    entryMap[remote.id] = {
+                    nextEntryMap[remote.id] = {
                       id: remote.id,
                       name: remote.name || local.name,
                       type: remote.type || local.type,
-                      phone: remote.phone || local.phone || '',
-                      vehicleKind: remote.vehicleKind || local.vehicleKind || '',
-                      vehicleNo: remote.vehicleNo || local.vehicleNo || '',
-                      block: remote.block || local.block || '',
-                      homeNo: remote.homeNo || local.homeNo || '',
-                      ownerName: remote.ownerName || local.ownerName || '',
-                      ownerPhone: remote.ownerPhone || local.ownerPhone || '',
-                      visiting: remote.visiting || local.visiting || '',
-                      purpose: remote.purpose || local.purpose || '',
-                      notes: remote.notes || local.notes || '',
+                      phone: remote.phone || '',
+                      vehicleKind: remote.vehicleKind || '',
+                      vehicleNo: remote.vehicleNo || '',
+                      block: remote.block || '',
+                      homeNo: remote.homeNo || '',
+                      ownerName: remote.ownerName || '',
+                      ownerPhone: remote.ownerPhone || '',
+                      visiting: remote.visiting || '',
+                      purpose: remote.purpose || '',
+                      notes: remote.notes || '',
                       approvalStatus: normalizeApproval(remote.approvalStatus || local.approvalStatus),
                       whatsappSentAt: local.whatsappSentAt || '',
                       timeIn: remote.timeIn || local.timeIn,
@@ -8090,7 +9340,7 @@
                       photoUrl: isSafeHttpUrl(remote.photoUrl) ? remote.photoUrl : (local.photoUrl || ''),
                     };
                   } else {
-                    entryMap[remote.id] = {
+                    nextEntryMap[remote.id] = {
                       id: remote.id,
                       name: remote.name || 'Visitor',
                       type: remote.type || 'Guest',
@@ -8111,11 +9361,18 @@
                       photo: '',
                       photoUrl: isSafeHttpUrl(remote.photoUrl) ? remote.photoUrl : '',
                     };
-                    addedEntries++;
                   }
                 }
-                entries = Object.keys(entryMap)
-                  .map(function (k) { return entryMap[k]; })
+
+                // Preserve only entries currently in-flight to Google Sheet so brand-new saves never flicker out
+                Object.keys(inFlightEntryIds).forEach(function (fid) {
+                  if (!nextEntryMap[fid] && localEntryMap[fid] && !deletedEntryIds[fid]) {
+                    nextEntryMap[fid] = localEntryMap[fid];
+                  }
+                });
+
+                entries = Object.keys(nextEntryMap)
+                  .map(function (k) { return nextEntryMap[k]; })
                   .sort(function (a, b) {
                     return new Date(b.timeIn).getTime() - new Date(a.timeIn).getTime();
                   });
@@ -8230,6 +9487,10 @@
                 populateResHomeDropdown(resBlockSelect.value, resHomeSelect.value);
                 renderResidentLogs();
               }
+              if (!logOverlay.hidden) {
+                if (activeLogTab === 'residents') renderResidentLogOverlay();
+                else renderLogOverlay();
+              }
               if (isStartup) {
                 setStartupSyncUi('hide');
               }
@@ -8265,10 +9526,12 @@
           }
           settings.appsScriptUrl = val;
           saveSettings();
+          updateQrFolderUi();
           if (val) {
             appsScriptNote.textContent = 'Saved. Photos will upload to Drive and rows will save to Google Sheet.';
             appsScriptNote.style.color = 'var(--wa-green-hover)';
-            showToast('Apps Script URL saved', null);
+            showToast('Apps Script URL saved · Syncing...', null);
+            syncAllFromGoogleSheet(false, false);
           } else {
             appsScriptNote.textContent = 'Apps Script URL cleared.';
             appsScriptNote.style.color = 'var(--text-muted)';
@@ -8314,59 +9577,6 @@
             });
         }
 
-        // Export CSV
-        function csvCell(val) {
-          var s = String(val == null ? '' : val);
-          return '"' + s.replace(/"/g, '""') + '"';
-        }
-
-        function exportCsv() {
-          var list = getFilteredEntries();
-          if (list.length === 0) {
-            showToast('No entries to export', null);
-            return;
-          }
-          var headers = ['Name', 'Type', 'Purpose', 'Phone', 'Block', 'Home No', 'Owner Name', 'Owner Phone', 'Approval', 'Vehicle Type', 'Bike / Vehicle No', 'Visiting', 'Notes', 'Time In', 'Time Out', 'Duration', 'Gate Status', 'Photo Link'];
-          var lines = [headers.map(csvCell).join(',')];
-          for (var i = 0; i < list.length; i++) {
-            var e = list[i];
-            var inLabel = formatShortDate(e.timeIn) + ' ' + formatTime(e.timeIn);
-            var outLabel = e.timeOut ? formatShortDate(e.timeOut) + ' ' + formatTime(e.timeOut) : '';
-            var row = [
-              e.name,
-              e.type || '',
-              e.purpose || '',
-              e.phone || '',
-              e.block || '',
-              e.homeNo || '',
-              e.ownerName || '',
-              e.ownerPhone || '',
-              getApprovalLabel(normalizeApproval(e.approvalStatus)),
-              e.vehicleKind || '',
-              e.vehicleNo || '',
-              e.visiting || '',
-              e.notes || '',
-              inLabel,
-              outLabel,
-              e.timeOut ? formatDuration(e.timeIn, e.timeOut) : '',
-              e.timeOut ? 'Checked Out' : 'Inside',
-              isSafeHttpUrl(e.photoUrl) ? e.photoUrl : '',
-            ];
-            lines.push(row.map(csvCell).join(','));
-          }
-          var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          var todayKey = toLocalDateKey(new Date().toISOString());
-          a.href = url;
-          a.download = 'visitor-register-' + todayKey + '.csv';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('Exported ' + list.length + ' entries to CSV', null);
-        }
-
         // Event Listeners
         document.getElementById('newEntryBtn').addEventListener('click', openEntryChooser);
         emptyAddBtn.addEventListener('click', openEntryChooser);
@@ -8380,6 +9590,10 @@
         document.getElementById('closeResidentEntryBtn').addEventListener('click', closeResidentEntryModal);
         document.getElementById('doneResidentEntryBtn').addEventListener('click', closeResidentEntryModal);
         document.getElementById('resManageHomesBtn').addEventListener('click', openHomesModal);
+        document.getElementById('openFullResLogBtn').addEventListener('click', function () {
+          closeResidentEntryModal();
+          openLogOverlay('residents');
+        });
         residentEntryModal.addEventListener('click', function (ev) {
           if (ev.target === residentEntryModal) closeResidentEntryModal();
         });
@@ -8413,6 +9627,9 @@
           var u = lastQrScanUndo;
           var res = markResidentStatus(u.homeId, u.residentId, u.flipTo, { silentToast: true });
           if (res) {
+            // Refresh cooldown so the camera doesn't immediately flip it back while still pointed at the QR
+            var undoPayload = res.resident.qrCode || makeResidentQrPayload(res.resident.id);
+            qrLastScanMap[undoPayload] = Date.now();
             triggerScanVibrate(false);
             var isIn = u.flipTo === 'inside';
             showQrScanResult(
@@ -8434,14 +9651,16 @@
           var home = homes.find(function (h) { return h.id === activeQrCard.homeId; });
           var resident = home ? getHomeResidents(home).find(function (r) { return r.id === activeQrCard.residentId; }) : null;
           if (!home || !resident) return;
-          renderResidentQrCanvas(home, resident, qrCardCanvas);
-          var link = document.createElement('a');
-          link.download = sanitizeQrFileName(resident.name + ' - ' + home.block + '-' + home.homeNo) + '.png';
-          link.href = qrCardCanvas.toDataURL('image/png');
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          showToast('QR pass downloaded', null);
+          ensureGatezyLogoLoaded().then(function () {
+            renderResidentQrCanvas(home, resident, qrCardCanvas);
+            var link = document.createElement('a');
+            link.download = sanitizeQrFileName(resident.name + ' - ' + home.block + '-' + home.homeNo) + '.png';
+            link.href = exportQrCanvasPngSafe(home, resident, qrCardCanvas);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('QR pass downloaded', null);
+          });
         });
         qrSaveDriveBtn.addEventListener('click', function () {
           if (!activeQrCard) return;
@@ -8514,9 +9733,11 @@
         });
 
         document.getElementById('bottomAddBtn').addEventListener('click', openEntryChooser);
-        document.getElementById('bottomLogBtn').addEventListener('click', openLogOverlay);
-        document.getElementById('navLogBtn').addEventListener('click', openLogOverlay);
+        document.getElementById('bottomLogBtn').addEventListener('click', function () { openLogOverlay(); });
+        document.getElementById('navLogBtn').addEventListener('click', function () { openLogOverlay(); });
         document.getElementById('closeLogBtn').addEventListener('click', closeLogOverlay);
+        logTabVisitors.addEventListener('click', function () { switchLogTab('visitors'); });
+        logTabResidents.addEventListener('click', function () { switchLogTab('residents'); });
         logSearchInput.addEventListener('input', renderLogOverlay);
         logDateFilter.addEventListener('change', renderLogOverlay);
         logTimeFrom.addEventListener('change', renderLogOverlay);
@@ -8525,6 +9746,18 @@
         logApprovalFilter.addEventListener('change', renderLogOverlay);
         logTypeFilter.addEventListener('change', renderLogOverlay);
         logResetBtn.addEventListener('click', resetLogFilters);
+        resLogSearchInput.addEventListener('input', renderResidentLogOverlay);
+        resLogDateFilter.addEventListener('change', renderResidentLogOverlay);
+        resLogTimeFrom.addEventListener('change', renderResidentLogOverlay);
+        resLogTimeTo.addEventListener('change', renderResidentLogOverlay);
+        resLogStatusFilter.addEventListener('change', renderResidentLogOverlay);
+        resLogBlockFilter.addEventListener('change', renderResidentLogOverlay);
+        resLogResetBtn.addEventListener('click', resetResLogFilters);
+        resFullLogList.addEventListener('click', function (ev) {
+          var row = ev.target.closest('[data-res-log-id]');
+          if (!row) return;
+          openResidentDetailModal(row.getAttribute('data-res-log-id'));
+        });
         logList.addEventListener('click', function (ev) {
           var row = ev.target.closest('[data-log-id]');
           if (!row) return;
@@ -8538,6 +9771,17 @@
           var trigger = ev.target.closest('[data-detail-action]');
           if (!trigger) return;
           var action = trigger.getAttribute('data-detail-action');
+          if (action === 'res-mark') {
+            var rHomeId = trigger.getAttribute('data-res-home-id');
+            var rId = trigger.getAttribute('data-res-id');
+            var rStatus = trigger.getAttribute('data-res-status');
+            var resOut = markResidentStatus(rHomeId, rId, rStatus);
+            if (resOut && residentLogs[0]) {
+              activeResDetailKey = residentLogs[0].id;
+              renderResidentDetailModal(activeResDetailKey);
+            }
+            return;
+          }
           var id = trigger.getAttribute('data-id');
           if (!id) return;
           if (action === 'photo') openPhotoModal(id);
@@ -8583,12 +9827,13 @@
         document.getElementById('mobileHomesBtn').addEventListener('click', openHomesModal);
         document.getElementById('manageHomesInlineBtn').addEventListener('click', openHomesModal);
 
-        document.getElementById('navExportBtn').addEventListener('click', exportCsv);
-        document.getElementById('footerExportBtn').addEventListener('click', exportCsv);
         document.getElementById('footerPrintBtn').addEventListener('click', function () {
           window.print();
         });
 
+        toggleFiltersBtn.addEventListener('click', function () {
+          setFilterDrawerOpen(!isFilterDrawerOpen);
+        });
         searchInput.addEventListener('input', render);
         typeFilter.addEventListener('change', render);
         approvalFilter.addEventListener('change', render);
@@ -8674,6 +9919,14 @@
         });
         homeForm.addEventListener('submit', handleHomeFormSubmit);
         cancelHomeEditBtn.addEventListener('click', resetHomeForm);
+        saveSocietyNameBtn.addEventListener('click', function () {
+          settings.societyName = societyNameInput.value.trim().slice(0, 60);
+          saveSettings();
+          showToast(
+            settings.societyName ? ('Society name saved: ' + settings.societyName) : 'Society name cleared',
+            null
+          );
+        });
         saveAppsScriptBtn.addEventListener('click', saveAppsScriptUrl);
         testAppsScriptBtn.addEventListener('click', testAppsScriptUrl);
         homesSearchInput.addEventListener('input', renderHomesTable);
@@ -8817,16 +10070,19 @@
           }
           if (!pendingDeleteId) return;
           var targetId = pendingDeleteId;
+          var delEntry = entries.find(function (x) { return x.id === targetId; });
+          var delPhotoUrl = delEntry && isSafeHttpUrl(delEntry.photoUrl) ? delEntry.photoUrl : '';
+          deletedEntryIds[targetId] = Date.now();
           entries = entries.filter(function (x) {
             return x.id !== targetId;
           });
           saveEntries();
-          syncDeleteEntryToAppsScript(targetId).then(function () {
-            scheduleAutoSync(500);
+          syncDeleteEntryToAppsScript(targetId, delPhotoUrl).then(function () {
+            scheduleAutoSync(250);
           });
           closeDeleteModal();
           render();
-          showToast('Entry deleted', null);
+          showToast(delPhotoUrl ? 'Entry & Drive photo deleted' : 'Entry deleted', null);
         });
 
         toastUndoBtn.addEventListener('click', function () {
@@ -8873,6 +10129,7 @@
         homes = loadHomes();
         residentLogs = loadResidentLogs();
         entries = loadEntries();
+        setFilterDrawerOpen(false);
         resetHomeForm();
         updateLiveClock();
         setInterval(updateLiveClock, 1000);
