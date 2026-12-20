@@ -1,0 +1,4292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GatePass — Security Visitor Register</title>
+    <meta
+      name="description"
+      content="Standalone HTML security visitor register with photo capture, auto time-in, one-tap time-out tick, bike/vehicle number logging, and instant save."
+    />
+    <meta property="og:title" content="GatePass — Security Visitor Register" />
+    <meta
+      property="og:description"
+      content="Standalone HTML security visitor register with photo capture, auto time-in, one-tap time-out tick, bike/vehicle number logging, and instant save."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface-muted: #f8fafc;
+        --surface-hover: #f1f5f9;
+        --border: #dfe4ea;
+        --border-strong: #cbd5e1;
+        --text: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --primary: #0f172a;
+        --primary-hover: #1e293b;
+        --primary-ink: #ffffff;
+        --out-green: #15803d;
+        --out-green-hover: #166534;
+        --out-green-bg: #f0fdf4;
+        --out-green-border: #bbf7d0;
+        --inside-amber: #b45309;
+        --inside-amber-bg: #fffbeb;
+        --inside-amber-border: #fde68a;
+        --wa-green: #128c7e;
+        --wa-green-hover: #075e54;
+        --danger: #b91c1c;
+        --danger-bg: #fef2f2;
+        --danger-border: #fecaca;
+        --radius-sm: 6px;
+        --radius-md: 8px;
+        --radius-lg: 12px;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.16);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+        font-size: inherit;
+        color: inherit;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Top Bar — Strict 3-zone single-row contract */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        height: 60px;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .topnav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-width: 0;
+      }
+
+      .nav-link {
+        background: none;
+        border: none;
+        padding: 6px 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border-bottom: 2px solid transparent;
+        transition: color 160ms ease, border-color 160ms ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text);
+      }
+
+      .nav-link[aria-current='true'] {
+        color: var(--text);
+        border-bottom-color: var(--text);
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: var(--primary-ink);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+
+      .btn-secondary:hover {
+        background: var(--surface-hover);
+      }
+
+      .btn-tick {
+        background: var(--out-green);
+        color: #ffffff;
+        min-height: 36px;
+        padding: 8px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: var(--radius-sm);
+      }
+
+      .btn-tick:hover {
+        background: var(--out-green-hover);
+      }
+
+      .btn-tick-outline {
+        background: var(--out-green-bg);
+        color: var(--out-green);
+        border: 1px solid var(--out-green-border);
+        min-height: 36px;
+        padding: 8px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: var(--radius-sm);
+      }
+
+      .btn-tick-outline:hover {
+        background: #dcfce7;
+      }
+
+      .btn-danger {
+        background: var(--danger);
+        color: #ffffff;
+      }
+
+      .btn-danger:hover {
+        background: #991b1b;
+      }
+
+      .btn-wa {
+        background: var(--wa-green);
+        color: #ffffff;
+        text-decoration: none;
+      }
+
+      .btn-wa:hover {
+        background: var(--wa-green-hover);
+      }
+
+      .btn-wa-sm {
+        background: #ecfdf5;
+        color: var(--wa-green-hover);
+        border: 1px solid #a7f3d0;
+        min-height: 36px;
+        padding: 8px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+      }
+
+      .btn-wa-sm:hover {
+        background: #d1fae5;
+      }
+
+      .mobile-homes-btn {
+        display: none;
+      }
+
+      .btn-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .btn-icon:hover {
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+
+      .btn-icon.danger:hover {
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      .btn-text {
+        background: none;
+        border: none;
+        padding: 4px 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        white-space: nowrap;
+      }
+
+      .btn-text:hover {
+        color: var(--text);
+      }
+
+      /* Main Layout Container */
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 28px 24px 96px;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .page-title {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+        color: var(--text);
+      }
+
+      .page-subtitle {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .live-clock {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+
+      /* Summary Strip — Single flat container divided by hairlines */
+      .summary-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+
+      .summary-cell {
+        padding: 16px 20px;
+        border-right: 1px solid var(--border);
+      }
+
+      .summary-cell:last-child {
+        border-right: none;
+      }
+
+      .summary-label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .summary-value {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 1.15;
+        color: var(--text);
+      }
+
+      .summary-value.inside-tone {
+        color: var(--inside-amber);
+      }
+
+      .summary-value.out-tone {
+        color: var(--out-green);
+      }
+
+      /* Filter Toolbar */
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+
+      .search-wrap {
+        position: relative;
+        flex: 1 1 280px;
+        min-width: 200px;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        pointer-events: none;
+      }
+
+      .input,
+      .select,
+      .textarea {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 12px;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        color: var(--text);
+        font-size: 14px;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .input:focus,
+      .select:focus,
+      .textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+      }
+
+      .search-input {
+        padding-left: 38px;
+      }
+
+      .toolbar-select {
+        width: auto;
+        min-width: 148px;
+      }
+
+      .toolbar-date {
+        width: auto;
+        min-width: 152px;
+      }
+
+      .mobile-segments {
+        display: none;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background: #e9edf2;
+        border-radius: var(--radius-md);
+        margin-bottom: 12px;
+      }
+
+      .segment-btn {
+        flex: 1;
+        min-height: 36px;
+        border: none;
+        background: transparent;
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .segment-btn[aria-pressed='true'] {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      }
+
+      /* Register Table Surface */
+      .register-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      table.register-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        min-width: 860px;
+      }
+
+      .register-table thead th {
+        padding: 12px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        background: var(--surface-muted);
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      .register-table tbody tr {
+        border-bottom: 1px solid var(--border);
+        transition: background-color 140ms ease;
+      }
+
+      .register-table tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      .register-table tbody tr:hover {
+        background: var(--surface-muted);
+      }
+
+      .register-table tbody tr.row-out {
+        color: var(--text-secondary);
+      }
+
+      .register-table tbody td {
+        padding: 14px 16px;
+        vertical-align: middle;
+      }
+
+      .visitor-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 210px;
+      }
+
+      .thumb-btn {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: var(--surface-muted);
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        cursor: default;
+      }
+
+      .thumb-btn.has-photo {
+        cursor: zoom-in;
+      }
+
+      .thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .visitor-name {
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.3;
+        word-break: break-word;
+      }
+
+      .visitor-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .phone-link {
+        color: var(--text);
+        text-decoration: none;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .phone-link:hover {
+        text-decoration: underline;
+      }
+
+      .plate-text {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .sub-note {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+        word-break: break-word;
+      }
+
+      .notes-cell {
+        max-width: 240px;
+      }
+
+      .visiting-text {
+        font-weight: 500;
+        color: var(--text);
+        word-break: break-word;
+      }
+
+      .time-main {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+        white-space: nowrap;
+      }
+
+      .time-sub {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+        color: var(--text-muted);
+        white-space: nowrap;
+        margin-top: 2px;
+      }
+
+      .state-inside {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--inside-amber);
+        white-space: nowrap;
+      }
+
+      .state-out {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--out-green);
+        white-space: nowrap;
+      }
+
+      .state-denied {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--danger);
+        white-space: nowrap;
+      }
+
+      .approval-select {
+        min-height: 34px;
+        padding: 4px 8px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        min-width: 124px;
+      }
+
+      .approval-select.status-pending {
+        color: var(--inside-amber);
+        background: var(--inside-amber-bg);
+        border-color: var(--inside-amber-border);
+      }
+
+      .approval-select.status-approved {
+        color: var(--out-green);
+        background: var(--out-green-bg);
+        border-color: var(--out-green-border);
+      }
+
+      .approval-select.status-denied {
+        color: var(--danger);
+        background: var(--danger-bg);
+        border-color: var(--danger-border);
+      }
+
+      .actions-cell {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .col-actions {
+        text-align: right;
+      }
+
+      .result-footer {
+        padding: 12px 16px;
+        border-top: 1px solid var(--border);
+        background: var(--surface-muted);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--text-muted);
+        flex-wrap: wrap;
+      }
+
+      /* Mobile Card List (hidden on desktop) */
+      .mobile-list {
+        display: none;
+      }
+
+      .m-card {
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .m-card:last-child {
+        border-bottom: none;
+      }
+
+      .m-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .m-card-person {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .m-card-details {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid #eef2f6;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 12px;
+        font-size: 13px;
+      }
+
+      .m-detail-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        display: block;
+      }
+
+      .m-card-note {
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--text-secondary);
+        word-break: break-word;
+      }
+
+      .m-card-actions {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .m-card-actions .btn-tick {
+        flex: 1;
+        min-height: 44px;
+      }
+
+      .m-card-actions .btn-tick-outline {
+        flex: 1;
+        min-height: 44px;
+      }
+
+      .m-card-actions .btn-icon {
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border);
+      }
+
+      /* Empty State */
+      .empty-state {
+        padding: 56px 24px;
+        text-align: center;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .empty-icon {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 16px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        background: var(--surface-muted);
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .empty-title {
+        margin: 0 0 6px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .empty-desc {
+        margin: 0 0 20px;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      /* Mobile Floating Plus Button */
+      .fab {
+        display: none;
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 35;
+        width: 56px;
+        height: 56px;
+        border-radius: 999px;
+        border: none;
+        background: var(--primary);
+        color: #ffffff;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 140ms ease, background-color 140ms ease;
+      }
+
+      .fab:active {
+        transform: scale(0.95);
+      }
+
+      /* Modals */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(15, 23, 42, 0.48);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-dialog {
+        width: 100%;
+        max-width: 680px;
+        max-height: calc(100vh - 32px);
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-modal);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .modal-dialog.small {
+        max-width: 420px;
+      }
+
+      .modal-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .modal-body {
+        padding: 20px;
+        overflow-y: auto;
+        flex: 1;
+      }
+
+      .modal-footer {
+        padding: 14px 20px;
+        border-top: 1px solid var(--border);
+        background: var(--surface-muted);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      /* Entry Form Layout */
+      .form-top-grid {
+        display: grid;
+        grid-template-columns: 188px minmax(0, 1fr);
+        gap: 20px;
+        margin-bottom: 16px;
+      }
+
+      .photo-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .photo-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--text-muted);
+      }
+
+      .photo-frame img,
+      .photo-frame video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo-placeholder {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .photo-controls {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .photo-controls .btn {
+        min-height: 36px;
+        font-size: 13px;
+        padding: 6px 10px;
+        width: 100%;
+      }
+
+      .photo-controls-row {
+        display: flex;
+        gap: 6px;
+      }
+
+      .photo-controls-row .btn {
+        flex: 1;
+        min-height: 34px;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+
+      .photo-error {
+        font-size: 12px;
+        color: var(--danger);
+        margin: 0;
+        line-height: 1.35;
+      }
+
+      .drive-status {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--text-muted);
+        margin: 2px 0 0;
+        flex-wrap: wrap;
+      }
+
+      .drive-status.is-loading {
+        color: var(--brand);
+      }
+
+      .drive-status.is-ready {
+        color: var(--wa-green-hover);
+      }
+
+      .drive-status.is-error {
+        color: var(--danger);
+      }
+
+      .drive-spinner {
+        width: 12px;
+        height: 12px;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        flex-shrink: 0;
+        animation: gatepass-spin 0.7s linear infinite;
+      }
+
+      @keyframes gatepass-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .drive-retry-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        color: var(--brand);
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      .form-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      .field label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .req-mark {
+        color: var(--danger);
+      }
+
+      .field-inline {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .field-inline .input {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .btn-mini {
+        min-height: 40px;
+        padding: 0 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .btn-mini:hover {
+        background: var(--surface-hover);
+      }
+
+      .textarea {
+        min-height: 84px;
+        resize: vertical;
+        line-height: 1.45;
+      }
+
+      .plate-input {
+        font-family: var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .form-section-divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 16px 0;
+      }
+
+      .form-error {
+        font-size: 13px;
+        color: var(--danger);
+        background: var(--danger-bg);
+        border: 1px solid var(--danger-border);
+        border-radius: var(--radius-md);
+        padding: 10px 12px;
+        margin-bottom: 14px;
+        display: none;
+      }
+
+      .form-error.visible {
+        display: block;
+      }
+
+      .owner-preview {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+        font-size: 13px;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .owner-preview strong {
+        color: var(--text);
+      }
+
+      .section-heading-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .section-heading {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+        margin: 0;
+      }
+
+      /* Homes Directory Modal */
+      .modal-dialog.wide {
+        max-width: 780px;
+      }
+
+      .home-form-grid {
+        display: grid;
+        grid-template-columns: 110px 120px minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px;
+        align-items: end;
+      }
+
+      .homes-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 16px 0 12px;
+        flex-wrap: wrap;
+      }
+
+      .homes-table-wrap {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow-x: auto;
+      }
+
+      table.homes-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+      }
+
+      .homes-table th {
+        padding: 10px 12px;
+        background: var(--surface-muted);
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .homes-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+
+      .homes-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* WhatsApp Send Modal */
+      .wa-preview-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+        margin-bottom: 14px;
+      }
+
+      .wa-preview-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .wa-preview-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .wa-hint {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin: 8px 0 0;
+        line-height: 1.45;
+      }
+
+      .wa-actions-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .wa-actions-grid .btn {
+        flex: 1 1 150px;
+      }
+
+      .wa-approval-box {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+
+      .wa-approval-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .wa-approval-btn {
+        min-height: 40px;
+        padding: 8px 10px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .wa-approval-btn.active-pending {
+        color: var(--inside-amber);
+        background: var(--inside-amber-bg);
+        border-color: var(--inside-amber-border);
+      }
+
+      .wa-approval-btn.active-approved {
+        color: var(--out-green);
+        background: var(--out-green-bg);
+        border-color: var(--out-green-border);
+      }
+
+      .wa-approval-btn.active-denied {
+        color: var(--danger);
+        background: var(--danger-bg);
+        border-color: var(--danger-border);
+      }
+
+      .m-card-actions {
+        flex-wrap: wrap;
+      }
+
+      .m-approval-row {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      /* Lightbox Image Viewer */
+      .lightbox-img {
+        width: 100%;
+        max-height: 60vh;
+        object-fit: contain;
+        border-radius: var(--radius-md);
+        background: #0f172a;
+        display: block;
+      }
+
+      .lightbox-meta {
+        margin-top: 12px;
+        font-size: 13px;
+        color: var(--text-secondary);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+
+      /* Toast Notification */
+      .toast-wrap {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        z-index: 80;
+        pointer-events: none;
+      }
+
+      .toast {
+        display: none;
+        align-items: center;
+        gap: 12px;
+        background: #0f172a;
+        color: #ffffff;
+        padding: 10px 16px;
+        border-radius: var(--radius-md);
+        font-size: 13px;
+        font-weight: 500;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
+        pointer-events: auto;
+        white-space: normal;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: calc(100vw - 32px);
+      }
+
+      .toast.visible {
+        display: inline-flex;
+      }
+
+      .toast-undo,
+      .toast-link {
+        background: none;
+        border: none;
+        color: #86efac;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 2px 4px;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        white-space: nowrap;
+      }
+
+      /* Print header (only shown when printing) */
+      .print-header {
+        display: none;
+      }
+
+      .print-sig-col {
+        display: none;
+      }
+
+      /* Responsive Rules */
+      @media (max-width: 899px) {
+        .topbar {
+          padding: 0 16px;
+          gap: 12px;
+        }
+
+        .topnav {
+          display: none;
+        }
+
+        .container {
+          padding: 16px 14px 96px;
+        }
+
+        .page-title {
+          font-size: 22px;
+        }
+
+        .summary-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .summary-cell:nth-child(2) {
+          border-right: none;
+        }
+
+        .summary-cell:nth-child(1),
+        .summary-cell:nth-child(2) {
+          border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-segments {
+          display: flex;
+        }
+
+        .toolbar-select,
+        .toolbar-date {
+          flex: 1 1 140px;
+          min-width: 0;
+        }
+
+        .table-scroll {
+          display: none;
+        }
+
+        .mobile-list {
+          display: block;
+        }
+
+        .fab {
+          display: inline-flex;
+        }
+
+        .modal-backdrop {
+          padding: 0;
+          align-items: flex-end;
+        }
+
+        .modal-dialog {
+          max-width: 100%;
+          max-height: 92vh;
+          border-radius: 16px 16px 0 0;
+        }
+
+        .modal-dialog.small {
+          max-width: 100%;
+        }
+
+        .form-top-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .photo-box {
+          flex-direction: row;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .photo-frame {
+          width: 112px;
+          height: 112px;
+          flex-shrink: 0;
+        }
+
+        .photo-controls {
+          flex: 1;
+        }
+
+        .form-fields {
+          grid-template-columns: 1fr;
+        }
+
+        .home-form-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .mobile-homes-btn {
+          display: inline-flex;
+        }
+
+        .wa-approval-row {
+          grid-template-columns: 1fr;
+        }
+
+        .toast-wrap {
+          bottom: 88px;
+        }
+      }
+
+      /* Print Stylesheet for Physical Register Sheet */
+      @media print {
+        body {
+          background: #ffffff;
+          color: #000000;
+          font-size: 11px;
+        }
+
+        .topbar,
+        .toolbar,
+        .mobile-segments,
+        .fab,
+        .toast-wrap,
+        .modal-backdrop,
+        .actions-cell,
+        .col-actions,
+        .result-footer,
+        .page-header,
+        .summary-strip,
+        .mobile-list {
+          display: none !important;
+        }
+
+        .container {
+          max-width: none;
+          padding: 0;
+          margin: 0;
+        }
+
+        .print-header {
+          display: block;
+          margin-bottom: 14px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid #000000;
+        }
+
+        .print-header h1 {
+          margin: 0 0 2px;
+          font-size: 18px;
+        }
+
+        .print-header p {
+          margin: 0;
+          font-size: 11px;
+          color: #333333;
+        }
+
+        .register-panel {
+          border: none;
+          border-radius: 0;
+        }
+
+        .table-scroll {
+          display: block !important;
+          overflow: visible;
+        }
+
+        table.register-table {
+          min-width: 0;
+          width: 100%;
+          border: 1px solid #000000;
+        }
+
+        .register-table thead th,
+        .register-table tbody td {
+          border: 1px solid #666666;
+          padding: 6px 8px;
+          font-size: 10px;
+          color: #000000;
+        }
+
+        .print-sig-col {
+          display: table-cell;
+          width: 80px;
+        }
+
+        .thumb-btn {
+          width: 32px;
+          height: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Bar (3 zones: brand wordmark — nav links — primary action) -->
+    <header class="topbar">
+      <a href="#top" class="brand" id="brandHome">GatePass</a>
+
+      <nav class="topnav" aria-label="Register views">
+        <button type="button" class="nav-link" data-filter="all" aria-current="true">All Entries</button>
+        <button type="button" class="nav-link" data-filter="inside" aria-current="false">Inside Now</button>
+        <button type="button" class="nav-link" data-filter="out" aria-current="false">Checked Out</button>
+        <button type="button" class="nav-link" id="navHomesBtn">Homes</button>
+        <button type="button" class="nav-link" id="navExportBtn">Export CSV</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-primary" id="newEntryBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>New Entry</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container" id="top">
+      <!-- Print-only Header -->
+      <div class="print-header">
+        <h1>GatePass — Security Visitor Register</h1>
+        <p id="printMeta"></p>
+      </div>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Visitor Register</h1>
+          <p class="page-subtitle">Log entry photo, contact, bike or vehicle number, auto time-in, and one-tap time-out.</p>
+        </div>
+        <div class="live-clock" id="liveClock" aria-live="off"></div>
+      </div>
+
+      <!-- Summary Strip -->
+      <section class="summary-strip" aria-label="Daily register totals">
+        <div class="summary-cell">
+          <div class="summary-label">Total Entries</div>
+          <div class="summary-value" id="statTotal">0</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">Inside Now</div>
+          <div class="summary-value inside-tone" id="statInside">0</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">Pending Approval</div>
+          <div class="summary-value inside-tone" id="statPending">0</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">Checked Out</div>
+          <div class="summary-value out-tone" id="statOut">0</div>
+        </div>
+      </section>
+
+      <!-- Mobile Segmented Status Filter -->
+      <div class="mobile-segments" role="group" aria-label="Filter by status">
+        <button type="button" class="segment-btn" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="segment-btn" data-filter="inside" aria-pressed="false">Inside</button>
+        <button type="button" class="segment-btn" data-filter="out" aria-pressed="false">Out</button>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="input search-input"
+            placeholder="Search name, phone, bike no, flat, or notes..."
+            aria-label="Search visitor register"
+          />
+        </div>
+
+        <select id="typeFilter" class="select toolbar-select" aria-label="Filter by visitor type">
+          <option value="all">All Types</option>
+          <option value="Guest">Guest</option>
+          <option value="Delivery">Delivery</option>
+          <option value="Staff">Staff</option>
+          <option value="Contractor">Contractor</option>
+          <option value="Maintenance">Maintenance</option>
+          <option value="Vendor">Vendor</option>
+          <option value="Cab / Auto">Cab / Auto</option>
+          <option value="Official">Official</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <select id="approvalFilter" class="select toolbar-select" aria-label="Filter by approval status">
+          <option value="all">All Approvals</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="denied">Not Approved</option>
+        </select>
+
+        <input
+          type="date"
+          id="dateFilter"
+          class="input toolbar-date"
+          aria-label="Filter by entry date"
+        />
+
+        <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileHomesBtn">Homes</button>
+        <button type="button" class="btn-text" id="clearFiltersBtn" hidden>Reset</button>
+      </div>
+
+      <!-- Register Table & Mobile Cards -->
+      <section class="register-panel" aria-label="Visitor entries">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+              <path d="M9 12h6M9 16h4"></path>
+            </svg>
+          </div>
+          <h2 class="empty-title" id="emptyTitle">No visitor entries yet</h2>
+          <p class="empty-desc" id="emptyDesc">Tap New Entry to capture a visitor photo, phone number, bike or vehicle number, and auto time-in.</p>
+          <button type="button" class="btn btn-primary" id="emptyAddBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>Add First Entry</span>
+          </button>
+        </div>
+
+        <div class="table-scroll" id="tableWrap" hidden>
+          <table class="register-table">
+            <thead>
+              <tr>
+                <th>Visitor</th>
+                <th>Phone</th>
+                <th>Block / Home</th>
+                <th>Bike / Vehicle</th>
+                <th>Approval</th>
+                <th>Time In</th>
+                <th>Time Out</th>
+                <th class="print-sig-col">Signature</th>
+                <th class="col-actions">Action</th>
+              </tr>
+            </thead>
+            <tbody id="registerTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-list" id="mobileList" hidden></div>
+
+        <div class="result-footer" id="resultFooter" hidden>
+          <span id="resultCount"></span>
+          <div style="display:flex; gap:14px; align-items:center;">
+            <button type="button" class="btn-text" id="footerExportBtn">Export CSV</button>
+            <button type="button" class="btn-text" id="footerPrintBtn">Print Sheet</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Floating Plus Button -->
+    <button type="button" class="fab" id="fabNewEntry" aria-label="Add new visitor entry">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"></path>
+      </svg>
+    </button>
+
+    <!-- New / Edit Visitor Modal -->
+    <div class="modal-backdrop" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="entryModalTitle">New Visitor Entry</h2>
+          <button type="button" class="btn-icon" id="closeEntryModal" aria-label="Close form">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <form id="entryForm" novalidate style="display:flex; flex-direction:column; flex:1; min-height:0;">
+          <div class="modal-body">
+            <div class="form-error" id="formError" role="alert"></div>
+
+            <div class="form-top-grid">
+              <!-- Photo Capture -->
+              <div class="photo-box">
+                <div class="photo-frame" id="photoFrame">
+                  <div class="photo-placeholder" id="photoPlaceholder">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                      <circle cx="12" cy="13" r="3"></circle>
+                    </svg>
+                    <span>No photo</span>
+                  </div>
+                  <video id="cameraVideo" autoplay playsinline muted hidden></video>
+                  <img id="photoPreview" alt="Captured visitor photo" hidden />
+                </div>
+
+                <div class="photo-controls">
+                  <button type="button" class="btn btn-secondary" id="openCameraBtn">Click Photo</button>
+                  <button type="button" class="btn btn-primary" id="capturePhotoBtn" hidden>Capture</button>
+                  <div class="photo-controls-row" id="cameraActiveRow" hidden>
+                    <button type="button" class="btn btn-secondary" id="switchCameraBtn">Flip</button>
+                    <button type="button" class="btn btn-secondary" id="stopCameraBtn">Cancel</button>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="uploadPhotoBtn">Upload Photo</button>
+                  <div class="photo-controls-row" id="photoTakenRow" hidden>
+                    <button type="button" class="btn btn-secondary" id="retakePhotoBtn">Retake</button>
+                    <button type="button" class="btn btn-secondary" id="removePhotoBtn">Remove</button>
+                  </div>
+                  <input type="file" id="photoFileInput" accept="image/*" capture="user" hidden />
+                  <p class="photo-error" id="photoError" hidden></p>
+                  <p class="drive-status" id="driveStatus" hidden>
+                    <span class="drive-spinner" id="driveSpinner" hidden></span>
+                    <span id="driveStatusText"></span>
+                    <button type="button" class="drive-retry-btn" id="driveRetryBtn" hidden>Retry</button>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Core Details -->
+              <div class="form-fields">
+                <div class="field full">
+                  <label for="visitorName">Name <span class="req-mark">*</span></label>
+                  <input type="text" id="visitorName" class="input" placeholder="Full name" required maxlength="100" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label for="visitorType">Type</label>
+                  <select id="visitorType" class="select">
+                    <option value="Guest">Guest</option>
+                    <option value="Delivery">Delivery</option>
+                    <option value="Staff">Staff</option>
+                    <option value="Contractor">Contractor</option>
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="Vendor">Vendor</option>
+                    <option value="Cab / Auto">Cab / Auto</option>
+                    <option value="Official">Official</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="visitorPhone">Phone No</label>
+                  <input type="tel" id="visitorPhone" class="input mono" placeholder="e.g. 9876543210" maxlength="20" inputmode="tel" autocomplete="off" />
+                </div>
+
+                <div class="field full" id="customTypeField" hidden>
+                  <label for="customTypeInput">Specify Type</label>
+                  <input type="text" id="customTypeInput" class="input" placeholder="Write visitor type" maxlength="40" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label for="vehicleKind">Vehicle Type</label>
+                  <select id="vehicleKind" class="select">
+                    <option value="">None (Walk-in)</option>
+                    <option value="Bike">Bike / Scooter</option>
+                    <option value="Car">Car</option>
+                    <option value="Auto / Van">Auto / Van</option>
+                    <option value="Truck">Truck / Tempo</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="vehicleNo">Bike / Vehicle No</label>
+                  <input type="text" id="vehicleNo" class="input plate-input" placeholder="e.g. MH 12 AB 1234" maxlength="24" autocomplete="off" />
+                </div>
+              </div>
+            </div>
+
+            <hr class="form-section-divider" />
+
+            <!-- Block & Home Owner Selection -->
+            <div class="section-heading-row">
+              <p class="section-heading">Select Block &amp; Home No</p>
+              <button type="button" class="btn-text" id="manageHomesInlineBtn">Manage Homes / Owners</button>
+            </div>
+
+            <div class="form-fields">
+              <div class="field">
+                <label for="blockSelect">Block</label>
+                <select id="blockSelect" class="select">
+                  <option value="">Select block</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="homeSelect">Home / Flat No</label>
+                <select id="homeSelect" class="select">
+                  <option value="">Select home no</option>
+                </select>
+              </div>
+
+              <div class="field full" id="ownerPreviewBox" hidden>
+                <div class="owner-preview">
+                  <div>
+                    <strong id="ownerPreviewName">—</strong>
+                    <span style="color:var(--text-muted);" id="ownerPreviewPhone"></span>
+                  </div>
+                  <span style="font-size:12px; color:var(--wa-green-hover); font-weight:600;">Ready for WhatsApp</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="visitingInput">Person / Flat / Unit to Meet</label>
+                <input type="text" id="visitingInput" class="input" placeholder="Auto-filled or write custom" maxlength="100" autocomplete="off" />
+              </div>
+
+              <div class="field">
+                <label for="approvalStatusInput">Security Approval</label>
+                <select id="approvalStatusInput" class="select">
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="denied">Not Approved</option>
+                </select>
+              </div>
+            </div>
+
+            <hr class="form-section-divider" />
+
+            <!-- Time Capture & Write Section -->
+            <div class="form-fields">
+              <div class="field">
+                <label for="timeInInput">Time In (Auto Capture)</label>
+                <div class="field-inline">
+                  <input type="datetime-local" id="timeInInput" class="input mono" required />
+                  <button type="button" class="btn-mini" id="setTimeInNowBtn">Now</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="timeOutInput">Time Out (Use ✓ button after exit)</label>
+                <div class="field-inline">
+                  <input type="datetime-local" id="timeOutInput" class="input mono" />
+                  <button type="button" class="btn-mini" id="setTimeOutNowBtn">Now</button>
+                  <button type="button" class="btn-mini" id="clearTimeOutBtn" title="Clear out time">Clear</button>
+                </div>
+              </div>
+
+              <div class="field full">
+                <label for="purposeInput">Visiting Purpose</label>
+                <input
+                  type="text"
+                  id="purposeInput"
+                  class="input"
+                  list="purposeSuggestions"
+                  placeholder="Select or write purpose (e.g. Delivery, Guest Visit, Repair)"
+                  maxlength="120"
+                  autocomplete="off"
+                />
+                <datalist id="purposeSuggestions">
+                  <option value="Personal Visit"></option>
+                  <option value="Delivery"></option>
+                  <option value="Maintenance / Repair"></option>
+                  <option value="House Help / Staff"></option>
+                  <option value="Cab / Pickup / Drop"></option>
+                  <option value="Installation"></option>
+                  <option value="Official Work"></option>
+                  <option value="Inspection / Meter Reading"></option>
+                </datalist>
+              </div>
+
+              <div class="field full">
+                <label for="notesInput">Write Section (Items / Notes)</label>
+                <textarea id="notesInput" class="textarea" placeholder="Write parcel count, ID card details, material carried, or any remark..." maxlength="500"></textarea>
+              </div>
+
+              <div class="field full">
+                <label for="photoLinkInput">Public Photo / Drive Link (optional)</label>
+                <input type="url" id="photoLinkInput" class="input mono" placeholder="Auto-filled after Drive upload via Apps Script, or paste a public Drive link" maxlength="500" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="cancelEntryBtn">Cancel</button>
+            <button type="submit" class="btn btn-secondary" id="saveEntryBtn">Save Entry</button>
+            <button type="button" class="btn btn-wa" id="saveAndWaBtn">Save &amp; Send WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Photo Lightbox Modal -->
+    <div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+      <div class="modal-dialog small">
+        <div class="modal-header">
+          <h2 class="modal-title" id="photoModalTitle">Visitor Photo</h2>
+          <button type="button" class="btn-icon" id="closePhotoModal" aria-label="Close photo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <img id="lightboxImg" class="lightbox-img" alt="Visitor full photo" />
+          <div id="lightboxMeta" class="lightbox-meta"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Homes / Owners Directory Modal -->
+    <div class="modal-backdrop" id="homesModal" role="dialog" aria-modal="true" aria-labelledby="homesModalTitle">
+      <div class="modal-dialog wide">
+        <div class="modal-header">
+          <h2 class="modal-title" id="homesModalTitle">Homes &amp; Owners Directory</h2>
+          <button type="button" class="btn-icon" id="closeHomesModal" aria-label="Close homes directory">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-error" id="homeFormError" role="alert"></div>
+          <form id="homeForm" novalidate>
+            <div class="home-form-grid">
+              <div class="field">
+                <label for="homeBlockInput">Block <span class="req-mark">*</span></label>
+                <input type="text" id="homeBlockInput" class="input" placeholder="e.g. A" maxlength="20" required autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="homeNoInput">Home No <span class="req-mark">*</span></label>
+                <input type="text" id="homeNoInput" class="input mono" placeholder="e.g. 101" maxlength="20" required autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="homeOwnerInput">Owner Name</label>
+                <input type="text" id="homeOwnerInput" class="input" placeholder="e.g. Mr. Patel" maxlength="80" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="homePhoneInput">Owner WhatsApp No <span class="req-mark">*</span></label>
+                <input type="tel" id="homePhoneInput" class="input mono" placeholder="e.g. 9876543210" maxlength="20" inputmode="tel" required autocomplete="off" />
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap;">
+              <div class="field-inline">
+                <label for="countryCodeInput" style="font-size:12px; font-weight:600; color:var(--text-secondary); white-space:nowrap;">Default Country Code</label>
+                <input type="text" id="countryCodeInput" class="input mono" style="width:76px; min-height:36px; padding:6px 8px;" value="91" maxlength="5" inputmode="numeric" />
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-secondary" id="cancelHomeEditBtn" hidden style="min-height:36px;">Cancel Edit</button>
+                <button type="submit" class="btn btn-primary" id="saveHomeBtn" style="min-height:36px;">Add Home</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="homes-bar">
+            <input type="search" id="homesSearchInput" class="input" style="max-width:280px; min-height:36px;" placeholder="Filter block, home no, or owner..." aria-label="Search homes directory" />
+            <span id="homesCountLabel" style="font-size:12px; color:var(--text-muted);">0 homes saved</span>
+          </div>
+
+          <div class="homes-table-wrap">
+            <table class="homes-table">
+              <thead>
+                <tr>
+                  <th>Block</th>
+                  <th>Home No</th>
+                  <th>Owner Name</th>
+                  <th>WhatsApp No</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="homesTbody"></tbody>
+            </table>
+          </div>
+          <p id="homesEmptyNote" style="margin:14px 0 0; font-size:13px; color:var(--text-muted); text-align:center;" hidden>
+            No homes added yet. Add Block, Home No, and owner WhatsApp number above.
+          </p>
+
+          <hr class="form-section-divider" style="margin-top:20px;" />
+
+          <div class="field full">
+            <label for="appsScriptUrlInput">Google Sheet &amp; Drive Apps Script URL (optional)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input
+                type="url"
+                id="appsScriptUrlInput"
+                class="input mono"
+                style="flex:1; min-width:220px; min-height:38px;"
+                placeholder="https://script.google.com/macros/s/.../exec"
+                maxlength="500"
+                autocomplete="off"
+              />
+              <button type="button" class="btn btn-secondary" id="saveAppsScriptBtn" style="min-height:38px;">Save URL</button>
+              <button type="button" class="btn btn-secondary" id="testAppsScriptBtn" style="min-height:38px;">Test</button>
+            </div>
+            <p id="appsScriptNote" style="margin:6px 0 0; font-size:12px; color:var(--text-muted);">
+              Saves photos to your Drive folder with a public link and logs all rows to your Google Sheet.
+            </p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="doneHomesBtn">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden anchor used to open direct wa.me links without window.open -->
+    <a id="directWaAnchor" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+
+    <!-- Delete Confirmation Modal (replaces window.confirm) -->
+    <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="modal-dialog small">
+        <div class="modal-header">
+          <h2 class="modal-title" id="deleteModalTitle">Delete Entry</h2>
+          <button type="button" class="btn-icon" id="closeDeleteModal" aria-label="Close dialog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p id="deleteConfirmText" style="margin:0; color:var(--text-secondary);"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-wrap" aria-live="polite">
+      <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+        <a class="toast-link" id="toastWaLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp</a>
+        <button type="button" class="toast-undo" id="toastUndoBtn" hidden>Undo</button>
+      </div>
+    </div>
+
+    <canvas id="captureCanvas" hidden></canvas>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var STORAGE_KEY = 'gatepass_visitor_register_v1';
+        var HOMES_STORAGE_KEY = 'gatepass_homes_v1';
+        var SETTINGS_STORAGE_KEY = 'gatepass_settings_v1';
+        var DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzsHOpGI07e4DbA1M84OmjcGxE0QI1fZpveoxNgWRjJwMPdqw1mz1_PV0lgNTHctPkD/exec';
+        var entries = [];
+        var homes = [];
+        var settings = { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL };
+        var activeStatusFilter = 'all';
+        var editingId = null;
+        var currentDraftId = '';
+        var editingHomeId = null;
+        var pendingDeleteId = null;
+        var pendingDeleteHomeId = null;
+        var currentPhotoData = '';
+        var activeDriveUploadPromise = null;
+        var driveUploadToken = 0;
+        var lastDriveError = '';
+        var mediaStream = null;
+        var cameraFacingMode = 'environment';
+        var toastTimer = null;
+        var lastUndoAction = null;
+
+        // DOM References
+        var liveClockEl = document.getElementById('liveClock');
+        var statTotalEl = document.getElementById('statTotal');
+        var statInsideEl = document.getElementById('statInside');
+        var statPendingEl = document.getElementById('statPending');
+        var statOutEl = document.getElementById('statOut');
+
+        var searchInput = document.getElementById('searchInput');
+        var typeFilter = document.getElementById('typeFilter');
+        var approvalFilter = document.getElementById('approvalFilter');
+        var dateFilter = document.getElementById('dateFilter');
+        var clearFiltersBtn = document.getElementById('clearFiltersBtn');
+
+        var emptyState = document.getElementById('emptyState');
+        var emptyTitle = document.getElementById('emptyTitle');
+        var emptyDesc = document.getElementById('emptyDesc');
+        var emptyAddBtn = document.getElementById('emptyAddBtn');
+        var tableWrap = document.getElementById('tableWrap');
+        var registerTbody = document.getElementById('registerTbody');
+        var mobileList = document.getElementById('mobileList');
+        var resultFooter = document.getElementById('resultFooter');
+        var resultCount = document.getElementById('resultCount');
+        var printMeta = document.getElementById('printMeta');
+
+        var entryModal = document.getElementById('entryModal');
+        var entryModalTitle = document.getElementById('entryModalTitle');
+        var entryForm = document.getElementById('entryForm');
+        var formError = document.getElementById('formError');
+        var saveEntryBtn = document.getElementById('saveEntryBtn');
+        var saveAndWaBtn = document.getElementById('saveAndWaBtn');
+
+        var visitorNameInput = document.getElementById('visitorName');
+        var visitorTypeSelect = document.getElementById('visitorType');
+        var customTypeField = document.getElementById('customTypeField');
+        var customTypeInput = document.getElementById('customTypeInput');
+        var visitorPhoneInput = document.getElementById('visitorPhone');
+        var vehicleKindSelect = document.getElementById('vehicleKind');
+        var vehicleNoInput = document.getElementById('vehicleNo');
+        var blockSelect = document.getElementById('blockSelect');
+        var homeSelect = document.getElementById('homeSelect');
+        var ownerPreviewBox = document.getElementById('ownerPreviewBox');
+        var ownerPreviewName = document.getElementById('ownerPreviewName');
+        var ownerPreviewPhone = document.getElementById('ownerPreviewPhone');
+        var approvalStatusInput = document.getElementById('approvalStatusInput');
+        var timeInInput = document.getElementById('timeInInput');
+        var timeOutInput = document.getElementById('timeOutInput');
+        var visitingInput = document.getElementById('visitingInput');
+        var purposeInput = document.getElementById('purposeInput');
+        var notesInput = document.getElementById('notesInput');
+        var photoLinkInput = document.getElementById('photoLinkInput');
+
+        var photoPlaceholder = document.getElementById('photoPlaceholder');
+        var cameraVideo = document.getElementById('cameraVideo');
+        var photoPreview = document.getElementById('photoPreview');
+        var openCameraBtn = document.getElementById('openCameraBtn');
+        var capturePhotoBtn = document.getElementById('capturePhotoBtn');
+        var cameraActiveRow = document.getElementById('cameraActiveRow');
+        var switchCameraBtn = document.getElementById('switchCameraBtn');
+        var stopCameraBtn = document.getElementById('stopCameraBtn');
+        var uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
+        var photoTakenRow = document.getElementById('photoTakenRow');
+        var retakePhotoBtn = document.getElementById('retakePhotoBtn');
+        var removePhotoBtn = document.getElementById('removePhotoBtn');
+        var photoFileInput = document.getElementById('photoFileInput');
+        var photoError = document.getElementById('photoError');
+        var driveStatus = document.getElementById('driveStatus');
+        var driveSpinner = document.getElementById('driveSpinner');
+        var driveStatusText = document.getElementById('driveStatusText');
+        var driveRetryBtn = document.getElementById('driveRetryBtn');
+        var captureCanvas = document.getElementById('captureCanvas');
+
+        var homesModal = document.getElementById('homesModal');
+        var homeForm = document.getElementById('homeForm');
+        var homeFormError = document.getElementById('homeFormError');
+        var homeBlockInput = document.getElementById('homeBlockInput');
+        var homeNoInput = document.getElementById('homeNoInput');
+        var homeOwnerInput = document.getElementById('homeOwnerInput');
+        var homePhoneInput = document.getElementById('homePhoneInput');
+        var countryCodeInput = document.getElementById('countryCodeInput');
+        var saveHomeBtn = document.getElementById('saveHomeBtn');
+        var cancelHomeEditBtn = document.getElementById('cancelHomeEditBtn');
+        var homesSearchInput = document.getElementById('homesSearchInput');
+        var homesCountLabel = document.getElementById('homesCountLabel');
+        var homesTbody = document.getElementById('homesTbody');
+        var homesEmptyNote = document.getElementById('homesEmptyNote');
+        var appsScriptUrlInput = document.getElementById('appsScriptUrlInput');
+        var saveAppsScriptBtn = document.getElementById('saveAppsScriptBtn');
+        var testAppsScriptBtn = document.getElementById('testAppsScriptBtn');
+        var appsScriptNote = document.getElementById('appsScriptNote');
+
+        var directWaAnchor = document.getElementById('directWaAnchor');
+
+        var photoModal = document.getElementById('photoModal');
+        var photoModalTitle = document.getElementById('photoModalTitle');
+        var lightboxImg = document.getElementById('lightboxImg');
+        var lightboxMeta = document.getElementById('lightboxMeta');
+
+        var deleteModal = document.getElementById('deleteModal');
+        var deleteConfirmText = document.getElementById('deleteConfirmText');
+        var confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        var toastEl = document.getElementById('toast');
+        var toastMessageEl = document.getElementById('toastMessage');
+        var toastWaLink = document.getElementById('toastWaLink');
+        var toastUndoBtn = document.getElementById('toastUndoBtn');
+
+        var navFilterBtns = document.querySelectorAll('.nav-link[data-filter]');
+        var segmentBtns = document.querySelectorAll('.segment-btn[data-filter]');
+
+        // Utility Helpers
+        function escapeHtml(value) {
+          return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function isSafeImageDataUrl(url) {
+          return typeof url === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(url);
+        }
+
+        function isSafeHttpUrl(url) {
+          return typeof url === 'string' && /^https?:\/\/[^\s"'<>]+$/i.test(url.trim());
+        }
+
+        function isSafeAppsScriptUrl(url) {
+          return typeof url === 'string' && /^https:\/\/script\.(google|googleusercontent)\.com\/[^\s"'<>]+$/i.test(url.trim());
+        }
+
+        function pad2(num) {
+          return String(num).padStart(2, '0');
+        }
+
+        function toLocalDateTimeValue(dateObj) {
+          var d = dateObj instanceof Date && !isNaN(dateObj) ? dateObj : new Date();
+          return (
+            d.getFullYear() +
+            '-' +
+            pad2(d.getMonth() + 1) +
+            '-' +
+            pad2(d.getDate()) +
+            'T' +
+            pad2(d.getHours()) +
+            ':' +
+            pad2(d.getMinutes())
+          );
+        }
+
+        function toLocalDateKey(isoStr) {
+          var d = new Date(isoStr);
+          if (isNaN(d)) return '';
+          return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+        }
+
+        function formatTime(isoStr) {
+          if (!isoStr) return '';
+          var d = new Date(isoStr);
+          if (isNaN(d)) return '';
+          return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+        }
+
+        function formatShortDate(isoStr) {
+          if (!isoStr) return '';
+          var d = new Date(isoStr);
+          if (isNaN(d)) return '';
+          return d.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        function formatDuration(inIso, outIso) {
+          if (!inIso || !outIso) return '';
+          var start = new Date(inIso).getTime();
+          var end = new Date(outIso).getTime();
+          if (isNaN(start) || isNaN(end) || end < start) return '';
+          var totalMins = Math.floor((end - start) / 60000);
+          if (totalMins < 1) return '< 1m';
+          var hrs = Math.floor(totalMins / 60);
+          var mins = totalMins % 60;
+          if (hrs === 0) return mins + 'm';
+          if (mins === 0) return hrs + 'h';
+          return hrs + 'h ' + mins + 'm';
+        }
+
+        function getInitials(name) {
+          var clean = String(name || '').trim();
+          if (!clean) return '?';
+          var parts = clean.split(/\s+/);
+          if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+          return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function generateId() {
+          if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+            return window.crypto.randomUUID();
+          }
+          return 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        }
+
+        function loadEntries() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return [];
+            return parsed;
+          } catch (err) {
+            return [];
+          }
+        }
+
+        function saveEntries() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+            return true;
+          } catch (err) {
+            showToast('Storage full. Export CSV or remove older entries with photos.', null);
+            return false;
+          }
+        }
+
+        function loadHomes() {
+          try {
+            var raw = localStorage.getItem(HOMES_STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (err) {
+            return [];
+          }
+        }
+
+        function saveHomes() {
+          try {
+            localStorage.setItem(HOMES_STORAGE_KEY, JSON.stringify(homes));
+            return true;
+          } catch (err) {
+            showToast('Could not save homes directory.', null);
+            return false;
+          }
+        }
+
+        function loadSettings() {
+          try {
+            var raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+            if (!raw) return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL };
+            var parsed = JSON.parse(raw);
+            var url = parsed && typeof parsed.appsScriptUrl === 'string' ? parsed.appsScriptUrl.trim() : '';
+            return {
+              countryCode: String((parsed && parsed.countryCode) || '91').replace(/\D/g, '') || '91',
+              appsScriptUrl: isSafeAppsScriptUrl(url) ? url : DEFAULT_APPS_SCRIPT_URL,
+            };
+          } catch (err) {
+            return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL };
+          }
+        }
+
+        function saveSettings() {
+          try {
+            localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+          } catch (err) {
+            // ignore storage errors for tiny preference
+          }
+        }
+
+        function normalizeWaPhone(rawPhone) {
+          var digits = String(rawPhone || '').replace(/\D/g, '');
+          if (!digits) return '';
+          var cc = String(settings.countryCode || '91').replace(/\D/g, '');
+          if (digits.length === 10 && cc) {
+            return cc + digits;
+          }
+          if (digits.length === 11 && digits.charAt(0) === '0' && cc) {
+            return cc + digits.slice(1);
+          }
+          return digits;
+        }
+
+        function getApprovalLabel(status) {
+          if (status === 'approved') return 'Approved';
+          if (status === 'denied') return 'Not Approved';
+          return 'Pending';
+        }
+
+        function normalizeApproval(status) {
+          if (status === 'approved' || status === 'denied' || status === 'pending') return status;
+          return 'pending';
+        }
+
+        function updateLiveClock() {
+          var now = new Date();
+          var dateStr = now.toLocaleDateString([], { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+          var timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+          liveClockEl.textContent = dateStr + ' · ' + timeStr;
+        }
+
+        function showToast(message, undoFn, waUrl) {
+          toastMessageEl.textContent = message;
+          lastUndoAction = typeof undoFn === 'function' ? undoFn : null;
+          toastUndoBtn.hidden = !lastUndoAction;
+          if (waUrl && isSafeHttpUrl(waUrl)) {
+            toastWaLink.href = waUrl;
+            toastWaLink.hidden = false;
+          } else {
+            toastWaLink.hidden = true;
+            toastWaLink.href = '#';
+          }
+          toastEl.classList.add('visible');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove('visible');
+            lastUndoAction = null;
+            toastWaLink.hidden = true;
+          }, waUrl ? 10000 : 4200);
+        }
+
+        // Filtering & Stats
+        function getFilteredEntries() {
+          var query = searchInput.value.trim().toLowerCase();
+          var typeVal = typeFilter.value;
+          var approvalVal = approvalFilter.value;
+          var dateVal = dateFilter.value;
+
+          return entries
+            .filter(function (item) {
+              var st = normalizeApproval(item.approvalStatus);
+              if (activeStatusFilter === 'inside' && item.timeOut) return false;
+              if (activeStatusFilter === 'out' && !item.timeOut) return false;
+              if (approvalVal !== 'all' && st !== approvalVal) return false;
+              if (typeVal !== 'all') {
+                var knownTypes = ['Guest', 'Delivery', 'Staff', 'Contractor', 'Maintenance', 'Vendor', 'Cab / Auto', 'Official'];
+                if (typeVal === 'Other') {
+                  if (knownTypes.indexOf(item.type) !== -1) return false;
+                } else if (item.type !== typeVal) {
+                  return false;
+                }
+              }
+              if (dateVal) {
+                if (toLocalDateKey(item.timeIn) !== dateVal) return false;
+              }
+              if (query) {
+                var haystack = [
+                  item.name,
+                  item.type,
+                  item.phone,
+                  item.block,
+                  item.homeNo,
+                  item.ownerName,
+                  item.ownerPhone,
+                  item.vehicleNo,
+                  item.vehicleKind,
+                  item.visiting,
+                  item.purpose,
+                  item.notes,
+                  getApprovalLabel(st),
+                ]
+                  .join(' ')
+                  .toLowerCase();
+                if (haystack.indexOf(query) === -1) return false;
+              }
+              return true;
+            })
+            .sort(function (a, b) {
+              return new Date(b.timeIn).getTime() - new Date(a.timeIn).getTime();
+            });
+        }
+
+        function renderStats() {
+          var total = entries.length;
+          var inside = 0;
+          var out = 0;
+          var pending = 0;
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].timeOut) {
+              out++;
+            } else {
+              inside++;
+            }
+            if (normalizeApproval(entries[i].approvalStatus) === 'pending') {
+              pending++;
+            }
+          }
+          statTotalEl.textContent = String(total);
+          statInsideEl.textContent = String(inside);
+          statPendingEl.textContent = String(pending);
+          statOutEl.textContent = String(out);
+        }
+
+        function syncFilterControls() {
+          navFilterBtns.forEach(function (btn) {
+            btn.setAttribute('aria-current', btn.dataset.filter === activeStatusFilter ? 'true' : 'false');
+          });
+          segmentBtns.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', btn.dataset.filter === activeStatusFilter ? 'true' : 'false');
+          });
+          var hasFilters =
+            activeStatusFilter !== 'all' ||
+            searchInput.value.trim() !== '' ||
+            typeFilter.value !== 'all' ||
+            approvalFilter.value !== 'all' ||
+            dateFilter.value !== '';
+          clearFiltersBtn.hidden = !hasFilters;
+        }
+
+        function renderThumbnailHtml(entry) {
+          if (entry.photo && isSafeImageDataUrl(entry.photo)) {
+            return (
+              '<button type="button" class="thumb-btn has-photo" data-action="photo" data-id="' +
+              escapeHtml(entry.id) +
+              '" aria-label="View photo of ' +
+              escapeHtml(entry.name) +
+              '">' +
+              '<img src="' +
+              escapeHtml(entry.photo) +
+              '" alt="' +
+              escapeHtml(entry.name) +
+              '" />' +
+              '</button>'
+            );
+          }
+          return (
+            '<div class="thumb-btn" aria-hidden="true">' +
+            escapeHtml(getInitials(entry.name)) +
+            '</div>'
+          );
+        }
+
+        function render() {
+          renderStats();
+          syncFilterControls();
+
+          var list = getFilteredEntries();
+          printMeta.textContent =
+            'Printed ' +
+            new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) +
+            ' · Showing ' +
+            list.length +
+            ' of ' +
+            entries.length +
+            ' entries';
+
+          if (list.length === 0) {
+            emptyState.hidden = false;
+            tableWrap.hidden = true;
+            mobileList.hidden = true;
+            resultFooter.hidden = true;
+            if (entries.length === 0) {
+              emptyTitle.textContent = 'No visitor entries yet';
+              emptyDesc.textContent = 'Tap New Entry to capture a visitor photo, phone number, bike or vehicle number, and auto time-in.';
+              emptyAddBtn.hidden = false;
+            } else {
+              emptyTitle.textContent = 'No matching entries';
+              emptyDesc.textContent = 'Try adjusting your search text, visitor type, status, or date filter.';
+              emptyAddBtn.hidden = true;
+            }
+            return;
+          }
+
+          emptyState.hidden = true;
+          tableWrap.hidden = false;
+          mobileList.hidden = false;
+          resultFooter.hidden = false;
+          resultCount.textContent =
+            'Showing ' +
+            list.length +
+            ' of ' +
+            entries.length +
+            (entries.length === 1 ? ' entry' : ' entries');
+
+          // Desktop Table Rows
+          var rowsHtml = '';
+          for (var i = 0; i < list.length; i++) {
+            var e = list[i];
+            var isOut = Boolean(e.timeOut);
+            var duration = isOut ? formatDuration(e.timeIn, e.timeOut) : '';
+            var safePhone = e.phone ? escapeHtml(e.phone) : '';
+            var phoneHref = e.phone ? escapeHtml(e.phone.replace(/[^\d+]/g, '')) : '';
+            var vehicleText = e.vehicleNo ? escapeHtml(e.vehicleNo.toUpperCase()) : '';
+            var vehicleKind = e.vehicleKind ? escapeHtml(e.vehicleKind) : '';
+            var blockHomeLabel =
+              e.block && e.homeNo
+                ? 'Block ' + e.block + ' · ' + e.homeNo
+                : e.homeNo || e.block || e.visiting || '';
+            var approval = normalizeApproval(e.approvalStatus);
+
+            rowsHtml +=
+              '<tr class="' +
+              (isOut ? 'row-out' : '') +
+              '">' +
+              '<td>' +
+              '<div class="visitor-cell">' +
+              renderThumbnailHtml(e) +
+              '<div>' +
+              '<div class="visitor-name">' +
+              escapeHtml(e.name) +
+              '</div>' +
+              '<div class="visitor-meta">' +
+              '<span>' +
+              escapeHtml(e.type || 'Guest') +
+              '</span>' +
+              '<span aria-hidden="true">·</span>' +
+              '<span class="' +
+              (isOut ? 'state-out' : 'state-inside') +
+              '">' +
+              (isOut ? 'Out' : 'Inside') +
+              '</span>' +
+              '</div>' +
+              (e.purpose ? '<div class="sub-note" style="color:var(--text-secondary);">' + escapeHtml(e.purpose) + '</div>' : '') +
+              (e.notes ? '<div class="sub-note">' + escapeHtml(e.notes) + '</div>' : '') +
+              '</div>' +
+              '</div>' +
+              '</td>' +
+              '<td>' +
+              (safePhone
+                ? '<a class="phone-link" href="tel:' + phoneHref + '">' + safePhone + '</a>'
+                : '<span class="sub-note">—</span>') +
+              '</td>' +
+              '<td class="notes-cell">' +
+              (blockHomeLabel
+                ? '<div class="visiting-text">' + escapeHtml(blockHomeLabel) + '</div>'
+                : '<span class="sub-note">—</span>') +
+              (e.ownerName ? '<div class="sub-note">' + escapeHtml(e.ownerName) + '</div>' : '') +
+              (e.whatsappSentAt
+                ? '<div class="sub-note" style="color:var(--wa-green-hover);">WhatsApp ' +
+                  escapeHtml(formatTime(e.whatsappSentAt)) +
+                  '</div>'
+                : '') +
+              (isSafeHttpUrl(e.photoUrl)
+                ? '<div class="sub-note"><a class="phone-link" href="' +
+                  escapeHtml(e.photoUrl) +
+                  '" target="_blank" rel="noopener noreferrer">Drive photo</a></div>'
+                : '') +
+              '</td>' +
+              '<td>' +
+              (vehicleText
+                ? '<div class="plate-text">' +
+                  vehicleText +
+                  '</div>' +
+                  (vehicleKind ? '<div class="sub-note">' + vehicleKind + '</div>' : '')
+                : vehicleKind
+                ? '<span class="sub-note">' + vehicleKind + '</span>'
+                : '<span class="sub-note">—</span>') +
+              '</td>' +
+              '<td>' +
+              '<select class="approval-select status-' +
+              approval +
+              '" data-approval-id="' +
+              escapeHtml(e.id) +
+              '" aria-label="Approval status for ' +
+              escapeHtml(e.name) +
+              '">' +
+              '<option value="pending"' +
+              (approval === 'pending' ? ' selected' : '') +
+              '>Pending</option>' +
+              '<option value="approved"' +
+              (approval === 'approved' ? ' selected' : '') +
+              '>Approved</option>' +
+              '<option value="denied"' +
+              (approval === 'denied' ? ' selected' : '') +
+              '>Not Approved</option>' +
+              '</select>' +
+              '</td>' +
+              '<td>' +
+              '<div class="time-main">' +
+              escapeHtml(formatTime(e.timeIn)) +
+              '</div>' +
+              '<div class="time-sub">' +
+              escapeHtml(formatShortDate(e.timeIn)) +
+              '</div>' +
+              '</td>' +
+              '<td>' +
+              (isOut
+                ? '<div class="time-main">' +
+                  escapeHtml(formatTime(e.timeOut)) +
+                  '</div>' +
+                  '<div class="time-sub">' +
+                  escapeHtml(duration ? 'Stay ' + duration : formatShortDate(e.timeOut)) +
+                  '</div>'
+                : '<div class="state-inside">Inside now</div>') +
+              '</td>' +
+              '<td class="print-sig-col"></td>' +
+              '<td class="col-actions">' +
+              '<div class="actions-cell">' +
+              '<a class="btn btn-wa-sm" href="' +
+              escapeHtml(buildWhatsappUrl(e)) +
+              '" target="_blank" rel="noopener noreferrer" data-action="whatsapp" data-id="' +
+              escapeHtml(e.id) +
+              '" aria-label="Send WhatsApp for ' +
+              escapeHtml(e.name) +
+              '">WhatsApp</a>' +
+              (isOut
+                ? '<button type="button" class="btn btn-tick-outline" data-action="undo-out" data-id="' +
+                  escapeHtml(e.id) +
+                  '" aria-label="Re-open ' +
+                  escapeHtml(e.name) +
+                  ' as inside">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>' +
+                  '<span>Done</span>' +
+                  '</button>'
+                : '<button type="button" class="btn btn-tick" data-action="tick-out" data-id="' +
+                  escapeHtml(e.id) +
+                  '" aria-label="Mark ' +
+                  escapeHtml(e.name) +
+                  ' out now">' +
+                  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>' +
+                  '<span>Out</span>' +
+                  '</button>') +
+              '<button type="button" class="btn-icon" data-action="edit" data-id="' +
+              escapeHtml(e.id) +
+              '" aria-label="Edit ' +
+              escapeHtml(e.name) +
+              '" title="Edit">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>' +
+              '</button>' +
+              '<button type="button" class="btn-icon danger" data-action="delete" data-id="' +
+              escapeHtml(e.id) +
+              '" aria-label="Delete ' +
+              escapeHtml(e.name) +
+              '" title="Delete">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>' +
+              '</button>' +
+              '</div>' +
+              '</td>' +
+              '</tr>';
+          }
+          registerTbody.innerHTML = rowsHtml;
+
+          // Mobile Card List
+          var cardsHtml = '';
+          for (var j = 0; j < list.length; j++) {
+            var m = list[j];
+            var mOut = Boolean(m.timeOut);
+            var mDuration = mOut ? formatDuration(m.timeIn, m.timeOut) : '';
+            var mPhone = m.phone ? escapeHtml(m.phone) : '';
+            var mPhoneHref = m.phone ? escapeHtml(m.phone.replace(/[^\d+]/g, '')) : '';
+            var mVeh = m.vehicleNo ? escapeHtml(m.vehicleNo.toUpperCase()) : '';
+            var mHomeLabel =
+              m.block && m.homeNo
+                ? 'Block ' + m.block + ' · ' + m.homeNo
+                : m.homeNo || m.block || m.visiting || '';
+            var mApproval = normalizeApproval(m.approvalStatus);
+
+            cardsHtml +=
+              '<article class="m-card">' +
+              '<div class="m-card-top">' +
+              '<div class="m-card-person">' +
+              renderThumbnailHtml(m) +
+              '<div style="min-width:0;">' +
+              '<div class="visitor-name">' +
+              escapeHtml(m.name) +
+              '</div>' +
+              '<div class="visitor-meta">' +
+              '<span>' +
+              escapeHtml(m.type || 'Guest') +
+              '</span>' +
+              '<span aria-hidden="true">·</span>' +
+              '<span class="' +
+              (mOut ? 'state-out' : 'state-inside') +
+              '">' +
+              (mOut ? 'Checked Out' : 'Inside Now') +
+              '</span>' +
+              '</div>' +
+              '</div>' +
+              '</div>' +
+              '</div>' +
+              '<div class="m-card-details">' +
+              '<div>' +
+              '<span class="m-detail-label">Block / Home</span>' +
+              '<span class="visiting-text">' +
+              escapeHtml(mHomeLabel || '—') +
+              '</span>' +
+              (m.ownerName ? '<div class="sub-note">' + escapeHtml(m.ownerName) + '</div>' : '') +
+              '</div>' +
+              '<div>' +
+              '<span class="m-detail-label">Phone</span>' +
+              (mPhone
+                ? '<a class="phone-link" href="tel:' + mPhoneHref + '">' + mPhone + '</a>'
+                : '<span class="sub-note">—</span>') +
+              '</div>' +
+              '<div>' +
+              '<span class="m-detail-label">Time In</span>' +
+              '<span class="time-main">' +
+              escapeHtml(formatTime(m.timeIn)) +
+              '</span>' +
+              '<div class="time-sub">' +
+              escapeHtml(formatShortDate(m.timeIn)) +
+              '</div>' +
+              '</div>' +
+              '<div>' +
+              '<span class="m-detail-label">Time Out</span>' +
+              (mOut
+                ? '<span class="time-main">' +
+                  escapeHtml(formatTime(m.timeOut)) +
+                  '</span>' +
+                  '<div class="time-sub">' +
+                  escapeHtml(mDuration ? 'Stay ' + mDuration : '') +
+                  '</div>'
+                : '<span class="state-inside">Pending</span>') +
+              '</div>' +
+              '<div>' +
+              '<span class="m-detail-label">Bike / Vehicle</span>' +
+              (mVeh
+                ? '<span class="plate-text">' +
+                  mVeh +
+                  '</span>' +
+                  (m.vehicleKind ? '<span class="sub-note"> · ' + escapeHtml(m.vehicleKind) + '</span>' : '')
+                : '<span class="sub-note">' + (m.vehicleKind ? escapeHtml(m.vehicleKind) : '—') + '</span>') +
+              '</div>' +
+              '<div>' +
+              '<span class="m-detail-label">WhatsApp</span>' +
+              (m.whatsappSentAt
+                ? '<span class="sub-note" style="color:var(--wa-green-hover);">Sent ' + escapeHtml(formatTime(m.whatsappSentAt)) + '</span>'
+                : '<span class="sub-note">Not sent</span>') +
+              (isSafeHttpUrl(m.photoUrl)
+                ? ' · <a class="phone-link" href="' +
+                  escapeHtml(m.photoUrl) +
+                  '" target="_blank" rel="noopener noreferrer">Drive photo</a>'
+                : '') +
+              '</div>' +
+              '</div>' +
+              (m.purpose || m.notes
+                ? '<div class="m-card-note">' +
+                  (m.purpose ? '<strong>' + escapeHtml(m.purpose) + '</strong>' : '') +
+                  (m.purpose && m.notes ? ' · ' : '') +
+                  (m.notes ? escapeHtml(m.notes) : '') +
+                  '</div>'
+                : '') +
+              '<div class="m-approval-row">' +
+              '<span style="font-size:12px; font-weight:600; color:var(--text-muted);">Approval</span>' +
+              '<select class="approval-select status-' +
+              mApproval +
+              '" style="min-height:40px; min-width:150px;" data-approval-id="' +
+              escapeHtml(m.id) +
+              '" aria-label="Approval status for ' +
+              escapeHtml(m.name) +
+              '">' +
+              '<option value="pending"' +
+              (mApproval === 'pending' ? ' selected' : '') +
+              '>Pending</option>' +
+              '<option value="approved"' +
+              (mApproval === 'approved' ? ' selected' : '') +
+              '>Approved</option>' +
+              '<option value="denied"' +
+              (mApproval === 'denied' ? ' selected' : '') +
+              '>Not Approved</option>' +
+              '</select>' +
+              '</div>' +
+              '<div class="m-card-actions">' +
+              '<a class="btn btn-wa-sm" style="flex:1; min-height:44px;" href="' +
+              escapeHtml(buildWhatsappUrl(m)) +
+              '" target="_blank" rel="noopener noreferrer" data-action="whatsapp" data-id="' +
+              escapeHtml(m.id) +
+              '">WhatsApp</a>' +
+              (mOut
+                ? '<button type="button" class="btn btn-tick-outline" data-action="undo-out" data-id="' +
+                  escapeHtml(m.id) +
+                  '">' +
+                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>' +
+                  '<span>Done (Undo)</span>' +
+                  '</button>'
+                : '<button type="button" class="btn btn-tick" data-action="tick-out" data-id="' +
+                  escapeHtml(m.id) +
+                  '">' +
+                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>' +
+                  '<span>Tick Out</span>' +
+                  '</button>') +
+              '<button type="button" class="btn-icon" data-action="edit" data-id="' +
+              escapeHtml(m.id) +
+              '" aria-label="Edit ' +
+              escapeHtml(m.name) +
+              '">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>' +
+              '</button>' +
+              '<button type="button" class="btn-icon danger" data-action="delete" data-id="' +
+              escapeHtml(m.id) +
+              '" aria-label="Delete ' +
+              escapeHtml(m.name) +
+              '">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>' +
+              '</button>' +
+              '</div>' +
+              '</article>';
+          }
+          mobileList.innerHTML = cardsHtml;
+        }
+
+        // Camera & Photo Helpers
+        function stopCameraStream() {
+          if (mediaStream) {
+            mediaStream.getTracks().forEach(function (track) {
+              track.stop();
+            });
+            mediaStream = null;
+          }
+          cameraVideo.srcObject = null;
+          cameraVideo.hidden = true;
+          capturePhotoBtn.hidden = true;
+          cameraActiveRow.hidden = true;
+          updatePhotoUI();
+        }
+
+        function setPhotoError(msg) {
+          if (msg) {
+            photoError.textContent = msg;
+            photoError.hidden = false;
+          } else {
+            photoError.textContent = '';
+            photoError.hidden = true;
+          }
+        }
+
+        function updatePhotoUI() {
+          var isCameraOn = Boolean(mediaStream);
+          if (isCameraOn) {
+            photoPlaceholder.hidden = true;
+            photoPreview.hidden = true;
+            cameraVideo.hidden = false;
+            openCameraBtn.hidden = true;
+            uploadPhotoBtn.hidden = true;
+            photoTakenRow.hidden = true;
+            capturePhotoBtn.hidden = false;
+            cameraActiveRow.hidden = false;
+            return;
+          }
+
+          if (currentPhotoData && isSafeImageDataUrl(currentPhotoData)) {
+            photoPlaceholder.hidden = true;
+            cameraVideo.hidden = true;
+            photoPreview.src = currentPhotoData;
+            photoPreview.hidden = false;
+            openCameraBtn.hidden = true;
+            uploadPhotoBtn.hidden = true;
+            photoTakenRow.hidden = false;
+          } else {
+            photoPreview.hidden = true;
+            photoPreview.removeAttribute('src');
+            cameraVideo.hidden = true;
+            photoPlaceholder.hidden = false;
+            openCameraBtn.hidden = false;
+            uploadPhotoBtn.hidden = false;
+            photoTakenRow.hidden = true;
+          }
+        }
+
+        function startCamera() {
+          setPhotoError('');
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            setPhotoError('Live camera not available here. Use Upload Photo.');
+            return;
+          }
+          if (mediaStream) {
+            mediaStream.getTracks().forEach(function (t) {
+              t.stop();
+            });
+            mediaStream = null;
+          }
+          navigator.mediaDevices
+            .getUserMedia({
+              video: { facingMode: cameraFacingMode, width: { ideal: 640 }, height: { ideal: 640 } },
+              audio: false,
+            })
+            .then(function (stream) {
+              mediaStream = stream;
+              cameraVideo.srcObject = stream;
+              updatePhotoUI();
+            })
+            .catch(function () {
+              setPhotoError('Camera blocked or unavailable. Use Upload Photo instead.');
+              updatePhotoUI();
+            });
+        }
+
+        function compressImageToDataUrl(source, sourceWidth, sourceHeight) {
+          var maxSize = 560;
+          var width = sourceWidth;
+          var height = sourceHeight;
+          if (width > height && width > maxSize) {
+            height = Math.round((height * maxSize) / width);
+            width = maxSize;
+          } else if (height >= width && height > maxSize) {
+            width = Math.round((width * maxSize) / height);
+            height = maxSize;
+          }
+          captureCanvas.width = Math.max(1, width);
+          captureCanvas.height = Math.max(1, height);
+          var ctx = captureCanvas.getContext('2d');
+          ctx.drawImage(source, 0, 0, captureCanvas.width, captureCanvas.height);
+
+          // Stamp crisp date, time, and Home No (if selected) onto the photo itself
+          var now = new Date();
+          var dateText =
+            now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) +
+            ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
+          var blockVal = blockSelect ? blockSelect.value.trim() : '';
+          var homeVal = homeSelect ? homeSelect.value.trim() : '';
+          var homeTag = blockVal && homeVal ? blockVal + '-' + homeVal : (homeVal || blockVal);
+          var stampText = homeTag ? homeTag + '  |  ' + dateText : dateText;
+
+          var fontSize = Math.max(12, Math.round(captureCanvas.width * 0.036));
+          var barHeight = Math.round(fontSize * 1.9);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+          ctx.fillRect(0, captureCanvas.height - barHeight, captureCanvas.width, barHeight);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '600 ' + fontSize + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'right';
+          ctx.fillText(stampText, captureCanvas.width - Math.round(fontSize * 0.7), captureCanvas.height - Math.round(barHeight / 2));
+
+          return captureCanvas.toDataURL('image/jpeg', 0.78);
+        }
+
+        function setDriveStatus(state, message) {
+          driveStatus.className = 'drive-status';
+          if (!state) {
+            driveStatus.hidden = true;
+            driveSpinner.hidden = true;
+            driveRetryBtn.hidden = true;
+            driveStatusText.textContent = '';
+            return;
+          }
+          driveStatus.hidden = false;
+          driveStatus.classList.add('is-' + state);
+          driveSpinner.hidden = state !== 'loading';
+          driveRetryBtn.hidden = state !== 'error';
+          driveStatusText.textContent = message || '';
+        }
+
+        function startBackgroundDriveUpload() {
+          driveUploadToken += 1;
+          var myToken = driveUploadToken;
+          lastDriveError = '';
+          activeDriveUploadPromise = null;
+
+          if (!currentPhotoData || !isSafeImageDataUrl(currentPhotoData)) {
+            setDriveStatus('', '');
+            return Promise.resolve(null);
+          }
+          if (!isSafeAppsScriptUrl(settings.appsScriptUrl)) {
+            setDriveStatus('', '');
+            return Promise.resolve(null);
+          }
+
+          if (!currentDraftId) {
+            currentDraftId = editingId || generateId();
+          }
+
+          var nowIso = timeInInput.value ? new Date(timeInInput.value).toISOString() : new Date().toISOString();
+          var blockVal = blockSelect.value.trim();
+          var homeNoVal = homeSelect.value.trim();
+          var matchedHome = findHomeByBlockAndNo(blockVal, homeNoVal);
+          var draftEntry = {
+            id: currentDraftId,
+            timeIn: nowIso,
+            timeOut: '',
+            name: visitorNameInput.value.trim() || 'Visitor',
+            type: visitorTypeSelect.value || 'Guest',
+            phone: visitorPhoneInput.value.trim(),
+            vehicleKind: vehicleKindSelect.value,
+            vehicleNo: vehicleNoInput.value.trim().toUpperCase(),
+            block: blockVal,
+            homeNo: homeNoVal,
+            ownerName: matchedHome ? matchedHome.ownerName : '',
+            ownerPhone: matchedHome ? matchedHome.phone : '',
+            visiting: visitingInput.value.trim(),
+            purpose: purposeInput.value.trim(),
+            notes: notesInput.value.trim(),
+            approvalStatus: normalizeApproval(approvalStatusInput.value),
+            photo: currentPhotoData,
+            photoUrl: '',
+          };
+
+          setDriveStatus('loading', 'Generating Drive link...');
+
+          var uploadPromise = syncEntryToAppsScript(draftEntry, true).then(function (data) {
+            if (myToken !== driveUploadToken) return null;
+            if (data && data.photoUrl && isSafeHttpUrl(data.photoUrl)) {
+              photoLinkInput.value = data.photoUrl;
+              setDriveStatus('ready', 'Drive link ready');
+              return data;
+            }
+            lastDriveError = (data && data.error) ? data.error : (lastDriveError || 'Could not generate Drive link');
+            setDriveStatus('error', lastDriveError);
+            return null;
+          });
+
+          activeDriveUploadPromise = uploadPromise.then(function (res) {
+            if (myToken === driveUploadToken) {
+              activeDriveUploadPromise = null;
+            }
+            return res;
+          });
+
+          return activeDriveUploadPromise;
+        }
+
+        function captureFromVideo() {
+          if (!mediaStream || !cameraVideo.videoWidth) return;
+          currentPhotoData = compressImageToDataUrl(cameraVideo, cameraVideo.videoWidth, cameraVideo.videoHeight);
+          photoLinkInput.value = '';
+          stopCameraStream();
+          setPhotoError('');
+          startBackgroundDriveUpload();
+        }
+
+        function handleFileUpload(file) {
+          if (!file) return;
+          setPhotoError('');
+          if (!file.type || file.type.indexOf('image/') !== 0) {
+            setPhotoError('Please choose an image file.');
+            return;
+          }
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              currentPhotoData = compressImageToDataUrl(img, img.naturalWidth, img.naturalHeight);
+              photoLinkInput.value = '';
+              stopCameraStream();
+              updatePhotoUI();
+              startBackgroundDriveUpload();
+            };
+            img.onerror = function () {
+              setPhotoError('Could not read that image.');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+
+        // Block & Home Dropdown Helpers
+        function getUniqueBlocks() {
+          var seen = {};
+          var blocks = [];
+          homes.forEach(function (h) {
+            var b = String(h.block || '').trim();
+            if (b && !seen[b.toLowerCase()]) {
+              seen[b.toLowerCase()] = true;
+              blocks.push(b);
+            }
+          });
+          blocks.sort(function (a, b) {
+            return a.localeCompare(b, undefined, { numeric: true });
+          });
+          return blocks;
+        }
+
+        function findHomeByBlockAndNo(blockVal, homeNoVal) {
+          if (!blockVal || !homeNoVal) return null;
+          var b = blockVal.trim().toLowerCase();
+          var n = homeNoVal.trim().toLowerCase();
+          return (
+            homes.find(function (h) {
+              return h.block.trim().toLowerCase() === b && h.homeNo.trim().toLowerCase() === n;
+            }) || null
+          );
+        }
+
+        function populateBlockDropdown(selectedBlock) {
+          var blocks = getUniqueBlocks();
+          var html = '<option value="">' + (blocks.length ? 'Select block' : 'No homes added yet') + '</option>';
+          blocks.forEach(function (b) {
+            html += '<option value="' + escapeHtml(b) + '">' + escapeHtml('Block ' + b) + '</option>';
+          });
+          if (selectedBlock && !blocks.some(function (b) { return b === selectedBlock; })) {
+            html += '<option value="' + escapeHtml(selectedBlock) + '">' + escapeHtml('Block ' + selectedBlock) + '</option>';
+          }
+          blockSelect.innerHTML = html;
+          blockSelect.value = selectedBlock || '';
+        }
+
+        function populateHomeDropdown(blockVal, selectedHomeNo) {
+          if (!blockVal) {
+            homeSelect.innerHTML = '<option value="">Select block first</option>';
+            homeSelect.disabled = true;
+            updateOwnerPreview();
+            return;
+          }
+          var matching = homes
+            .filter(function (h) {
+              return h.block.trim().toLowerCase() === blockVal.trim().toLowerCase();
+            })
+            .sort(function (a, b) {
+              return a.homeNo.localeCompare(b.homeNo, undefined, { numeric: true });
+            });
+          homeSelect.disabled = false;
+          var html = '<option value="">Select home no</option>';
+          matching.forEach(function (h) {
+            var label = h.homeNo + (h.ownerName ? ' — ' + h.ownerName : '');
+            html += '<option value="' + escapeHtml(h.homeNo) + '">' + escapeHtml(label) + '</option>';
+          });
+          if (selectedHomeNo && !matching.some(function (h) { return h.homeNo === selectedHomeNo; })) {
+            html += '<option value="' + escapeHtml(selectedHomeNo) + '">' + escapeHtml(selectedHomeNo) + '</option>';
+          }
+          homeSelect.innerHTML = html;
+          homeSelect.value = selectedHomeNo || '';
+          updateOwnerPreview();
+        }
+
+        function updateOwnerPreview() {
+          var home = findHomeByBlockAndNo(blockSelect.value, homeSelect.value);
+          if (!home) {
+            ownerPreviewBox.hidden = true;
+            return;
+          }
+          ownerPreviewName.textContent = home.ownerName || 'Owner (Block ' + home.block + ' · ' + home.homeNo + ')';
+          ownerPreviewPhone.textContent = home.phone ? ' · ' + home.phone : '';
+          ownerPreviewBox.hidden = false;
+          if (!visitingInput.value.trim()) {
+            visitingInput.value = 'Block ' + home.block + ' - ' + home.homeNo + (home.ownerName ? ' (' + home.ownerName + ')' : '');
+          }
+        }
+
+        // Modal Open / Close
+        function syncCustomTypeVisibility() {
+          customTypeField.hidden = visitorTypeSelect.value !== 'Other';
+        }
+
+        function openEntryModal(entryId) {
+          formError.classList.remove('visible');
+          formError.textContent = '';
+          setPhotoError('');
+          driveUploadToken += 1;
+          activeDriveUploadPromise = null;
+          lastDriveError = '';
+          setDriveStatus('', '');
+          stopCameraStream();
+          photoFileInput.value = '';
+
+          if (entryId) {
+            var found = entries.find(function (x) {
+              return x.id === entryId;
+            });
+            if (!found) return;
+            editingId = found.id;
+            currentDraftId = found.id;
+            entryModalTitle.textContent = 'Edit Visitor Entry';
+            saveEntryBtn.textContent = 'Save Changes';
+            visitorNameInput.value = found.name || '';
+            var standardTypes = ['Guest', 'Delivery', 'Staff', 'Contractor', 'Maintenance', 'Vendor', 'Cab / Auto', 'Official', 'Other'];
+            if (standardTypes.indexOf(found.type) !== -1) {
+              visitorTypeSelect.value = found.type;
+              customTypeInput.value = '';
+            } else {
+              visitorTypeSelect.value = 'Other';
+              customTypeInput.value = found.type || '';
+            }
+            syncCustomTypeVisibility();
+            visitorPhoneInput.value = found.phone || '';
+            vehicleKindSelect.value = found.vehicleKind || '';
+            vehicleNoInput.value = found.vehicleNo || '';
+            populateBlockDropdown(found.block || '');
+            populateHomeDropdown(found.block || '', found.homeNo || '');
+            approvalStatusInput.value = normalizeApproval(found.approvalStatus);
+            timeInInput.value = toLocalDateTimeValue(new Date(found.timeIn));
+            timeOutInput.value = found.timeOut ? toLocalDateTimeValue(new Date(found.timeOut)) : '';
+            visitingInput.value = found.visiting || '';
+            purposeInput.value = found.purpose || '';
+            notesInput.value = found.notes || '';
+            photoLinkInput.value = found.photoUrl || '';
+            currentPhotoData = found.photo || '';
+            if (isSafeHttpUrl(found.photoUrl)) {
+              setDriveStatus('ready', 'Drive link ready');
+            }
+          } else {
+            editingId = null;
+            currentDraftId = generateId();
+            entryModalTitle.textContent = 'New Visitor Entry';
+            saveEntryBtn.textContent = 'Save Entry';
+            entryForm.reset();
+            visitorTypeSelect.value = 'Guest';
+            syncCustomTypeVisibility();
+            populateBlockDropdown('');
+            populateHomeDropdown('', '');
+            approvalStatusInput.value = 'pending';
+            timeInInput.value = toLocalDateTimeValue(new Date());
+            timeOutInput.value = '';
+            photoLinkInput.value = '';
+            currentPhotoData = '';
+          }
+
+          updatePhotoUI();
+          entryModal.classList.add('open');
+          setTimeout(function () {
+            visitorNameInput.focus();
+          }, 40);
+        }
+
+        function closeEntryModal() {
+          driveUploadToken += 1;
+          activeDriveUploadPromise = null;
+          setDriveStatus('', '');
+          saveEntryBtn.disabled = false;
+          saveAndWaBtn.disabled = false;
+          saveAndWaBtn.textContent = 'Save & Send WhatsApp';
+          stopCameraStream();
+          entryModal.classList.remove('open');
+          editingId = null;
+          currentDraftId = '';
+        }
+
+        function openPhotoModal(entryId) {
+          var found = entries.find(function (x) {
+            return x.id === entryId;
+          });
+          if (!found || !isSafeImageDataUrl(found.photo)) return;
+          photoModalTitle.textContent = found.name;
+          lightboxImg.src = found.photo;
+          lightboxImg.alt = found.name;
+          var parts = [found.type || 'Guest'];
+          if (found.phone) parts.push(found.phone);
+          if (found.vehicleNo) parts.push(found.vehicleNo.toUpperCase());
+          parts.push('In ' + formatTime(found.timeIn));
+          if (found.timeOut) parts.push('Out ' + formatTime(found.timeOut));
+          lightboxMeta.textContent = parts.join(' · ');
+          photoModal.classList.add('open');
+        }
+
+        function openDeleteModal(entryId) {
+          var found = entries.find(function (x) {
+            return x.id === entryId;
+          });
+          if (!found) return;
+          pendingDeleteId = found.id;
+          deleteConfirmText.textContent =
+            'Delete the visitor record for "' + found.name + '"? This cannot be undone.';
+          deleteModal.classList.add('open');
+        }
+
+        function closeDeleteModal() {
+          pendingDeleteId = null;
+          deleteModal.classList.remove('open');
+        }
+
+        // Actions: Tick Out, Undo Out, Save, Delete
+        function markCheckedOut(entryId) {
+          var idx = entries.findIndex(function (x) {
+            return x.id === entryId;
+          });
+          if (idx === -1) return;
+          var prevOut = entries[idx].timeOut || '';
+          entries[idx].timeOut = new Date().toISOString();
+          saveEntries();
+          render();
+          syncStatusToAppsScript(entries[idx]);
+          var name = entries[idx].name;
+          showToast(name + ' marked out at ' + formatTime(entries[idx].timeOut), function () {
+            var target = entries.find(function (x) {
+              return x.id === entryId;
+            });
+            if (target) {
+              target.timeOut = prevOut;
+              saveEntries();
+              render();
+              syncStatusToAppsScript(target);
+            }
+          });
+        }
+
+        function undoCheckedOut(entryId) {
+          var idx = entries.findIndex(function (x) {
+            return x.id === entryId;
+          });
+          if (idx === -1) return;
+          var prevOut = entries[idx].timeOut;
+          entries[idx].timeOut = '';
+          saveEntries();
+          render();
+          syncStatusToAppsScript(entries[idx]);
+          var name = entries[idx].name;
+          showToast(name + ' marked inside again', function () {
+            var target = entries.find(function (x) {
+              return x.id === entryId;
+            });
+            if (target) {
+              target.timeOut = prevOut;
+              saveEntries();
+              render();
+              syncStatusToAppsScript(target);
+            }
+          });
+        }
+
+        function setApprovalStatus(entryId, nextStatus) {
+          var target = entries.find(function (x) {
+            return x.id === entryId;
+          });
+          if (!target) return;
+          target.approvalStatus = normalizeApproval(nextStatus);
+          saveEntries();
+          render();
+          syncStatusToAppsScript(target);
+          showToast(target.name + ' marked ' + getApprovalLabel(target.approvalStatus), null);
+        }
+
+        function saveEntryRecord(openWaAfter) {
+          formError.classList.remove('visible');
+
+          var name = visitorNameInput.value.trim();
+          if (!name) {
+            formError.textContent = 'Please enter the visitor name.';
+            formError.classList.add('visible');
+            visitorNameInput.focus();
+            return;
+          }
+
+          var rawType = visitorTypeSelect.value;
+          var finalType = rawType === 'Other' && customTypeInput.value.trim() ? customTypeInput.value.trim() : rawType;
+
+          var timeInDate = timeInInput.value ? new Date(timeInInput.value) : new Date();
+          if (isNaN(timeInDate.getTime())) {
+            formError.textContent = 'Please provide a valid entry time.';
+            formError.classList.add('visible');
+            timeInInput.focus();
+            return;
+          }
+
+          var timeOutIso = '';
+          if (timeOutInput.value) {
+            var outDate = new Date(timeOutInput.value);
+            if (isNaN(outDate.getTime())) {
+              formError.textContent = 'Please provide a valid out time.';
+              formError.classList.add('visible');
+              timeOutInput.focus();
+              return;
+            }
+            if (outDate.getTime() < timeInDate.getTime()) {
+              formError.textContent = 'Time Out cannot be earlier than Time In.';
+              formError.classList.add('visible');
+              timeOutInput.focus();
+              return;
+            }
+            timeOutIso = outDate.toISOString();
+          }
+
+          var existing = editingId
+            ? entries.find(function (x) { return x.id === editingId; })
+            : null;
+          var blockVal = blockSelect.value.trim();
+          var homeNoVal = homeSelect.value.trim();
+          var matchedHome = findHomeByBlockAndNo(blockVal, homeNoVal);
+          var ownerNameVal = matchedHome ? matchedHome.ownerName : (existing && existing.block === blockVal && existing.homeNo === homeNoVal ? existing.ownerName || '' : '');
+          var ownerPhoneVal = matchedHome ? matchedHome.phone : (existing && existing.block === blockVal && existing.homeNo === homeNoVal ? existing.ownerPhone || '' : '');
+
+          if (openWaAfter && normalizeWaPhone(ownerPhoneVal).length < 8) {
+            formError.textContent = 'Select a Block & Home with a valid owner WhatsApp number before sending.';
+            formError.classList.add('visible');
+            blockSelect.focus();
+            return;
+          }
+
+          var rawPhotoLink = photoLinkInput.value.trim();
+          var safePhotoUrl = isSafeHttpUrl(rawPhotoLink) ? rawPhotoLink : (existing && isSafeHttpUrl(existing.photoUrl) ? existing.photoUrl : '');
+          var photoChanged = Boolean(currentPhotoData && (!existing || existing.photo !== currentPhotoData));
+          if (photoChanged && !rawPhotoLink) {
+            safePhotoUrl = '';
+          }
+
+          var entryId = editingId || currentDraftId || generateId();
+          var record = {
+            id: entryId,
+            name: name,
+            type: finalType,
+            phone: visitorPhoneInput.value.trim(),
+            vehicleKind: vehicleKindSelect.value,
+            vehicleNo: vehicleNoInput.value.trim().toUpperCase(),
+            block: blockVal,
+            homeNo: homeNoVal,
+            ownerName: ownerNameVal,
+            ownerPhone: ownerPhoneVal,
+            approvalStatus: normalizeApproval(approvalStatusInput.value),
+            whatsappSentAt: openWaAfter ? new Date().toISOString() : (existing ? existing.whatsappSentAt || '' : ''),
+            visiting: visitingInput.value.trim(),
+            purpose: purposeInput.value.trim(),
+            notes: notesInput.value.trim(),
+            timeIn: timeInDate.toISOString(),
+            timeOut: timeOutIso,
+            photo: currentPhotoData && isSafeImageDataUrl(currentPhotoData) ? currentPhotoData : '',
+            photoUrl: safePhotoUrl,
+          };
+
+          var existingIdx = entries.findIndex(function (x) {
+            return x.id === record.id;
+          });
+          if (existingIdx !== -1) {
+            entries[existingIdx] = record;
+          } else {
+            entries.unshift(record);
+          }
+
+          if (saveEntries()) {
+            var wasEdit = Boolean(editingId);
+            var hasScript = isSafeAppsScriptUrl(settings.appsScriptUrl);
+            var shouldUploadPhoto = hasScript && Boolean(record.photo) && !record.photoUrl;
+            var inflightUpload = activeDriveUploadPromise;
+
+            if (openWaAfter) {
+              if (hasScript && (inflightUpload || shouldUploadPhoto)) {
+                saveEntryBtn.disabled = true;
+                saveAndWaBtn.disabled = true;
+                saveAndWaBtn.textContent = 'Generating Drive link...';
+                editingId = record.id;
+                render();
+
+                var waitPromise = inflightUpload || syncEntryToAppsScript(record, true);
+                waitPromise
+                  .then(function (data) {
+                    if (data && data.photoUrl && isSafeHttpUrl(data.photoUrl)) {
+                      record.photoUrl = data.photoUrl;
+                      photoLinkInput.value = data.photoUrl;
+                      var t = entries.find(function (x) { return x.id === record.id; });
+                      if (t) t.photoUrl = data.photoUrl;
+                      saveEntries();
+                    }
+                    // Always save final form details to Google Sheet row without re-uploading photo
+                    syncEntryToAppsScript(record, false);
+                  })
+                  .then(function () {
+                    var waUrl = buildWhatsappUrl(record);
+                    closeEntryModal();
+                    render();
+                    directWaAnchor.href = waUrl;
+                    directWaAnchor.click();
+                    showToast(
+                      record.photoUrl
+                        ? 'Drive link ready · Tap if WhatsApp did not open'
+                        : 'Drive link failed · Send WhatsApp without link',
+                      null,
+                      waUrl
+                    );
+                  });
+              } else {
+                var readyWaUrl = buildWhatsappUrl(record);
+                closeEntryModal();
+                render();
+                directWaAnchor.href = readyWaUrl;
+                directWaAnchor.click();
+                if (hasScript) {
+                  syncEntryToAppsScript(record, false);
+                }
+                showToast(
+                  record.photoUrl
+                    ? 'Opening WhatsApp with Drive photo link'
+                    : 'Opening WhatsApp for ' + record.name,
+                  null,
+                  readyWaUrl
+                );
+              }
+            } else {
+              closeEntryModal();
+              render();
+              showToast(wasEdit ? 'Entry updated' : 'Visitor saved', null);
+              if (hasScript) {
+                if (inflightUpload) {
+                  inflightUpload.then(function (data) {
+                    if (data && data.photoUrl && isSafeHttpUrl(data.photoUrl)) {
+                      record.photoUrl = data.photoUrl;
+                      var t = entries.find(function (x) { return x.id === record.id; });
+                      if (t) t.photoUrl = data.photoUrl;
+                      saveEntries();
+                      render();
+                    }
+                    syncEntryToAppsScript(record, false);
+                  });
+                } else {
+                  syncEntryToAppsScript(record, shouldUploadPhoto);
+                }
+              }
+            }
+          }
+        }
+
+        function handleFormSubmit(ev) {
+          ev.preventDefault();
+          saveEntryRecord(false);
+        }
+
+        // Homes Directory Modal Logic
+        function renderHomesTable() {
+          var q = homesSearchInput.value.trim().toLowerCase();
+          var filtered = homes
+            .filter(function (h) {
+              if (!q) return true;
+              return [h.block, h.homeNo, h.ownerName, h.phone].join(' ').toLowerCase().indexOf(q) !== -1;
+            })
+            .sort(function (a, b) {
+              var bc = a.block.localeCompare(b.block, undefined, { numeric: true });
+              if (bc !== 0) return bc;
+              return a.homeNo.localeCompare(b.homeNo, undefined, { numeric: true });
+            });
+
+          homesCountLabel.textContent = homes.length + (homes.length === 1 ? ' home saved' : ' homes saved');
+          if (filtered.length === 0) {
+            homesTbody.innerHTML = '';
+            homesEmptyNote.hidden = false;
+            return;
+          }
+          homesEmptyNote.hidden = true;
+          var html = '';
+          filtered.forEach(function (h) {
+            html +=
+              '<tr>' +
+              '<td><strong>' + escapeHtml(h.block) + '</strong></td>' +
+              '<td class="mono">' + escapeHtml(h.homeNo) + '</td>' +
+              '<td>' + (h.ownerName ? escapeHtml(h.ownerName) : '<span class="sub-note">—</span>') + '</td>' +
+              '<td class="mono">' + escapeHtml(h.phone) + '</td>' +
+              '<td style="text-align:right; white-space:nowrap;">' +
+              '<button type="button" class="btn-icon" data-home-action="edit" data-home-id="' + escapeHtml(h.id) + '" title="Edit home" aria-label="Edit Block ' + escapeHtml(h.block) + ' ' + escapeHtml(h.homeNo) + '">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>' +
+              '</button>' +
+              '<button type="button" class="btn-icon danger" data-home-action="delete" data-home-id="' + escapeHtml(h.id) + '" title="Delete home" aria-label="Delete Block ' + escapeHtml(h.block) + ' ' + escapeHtml(h.homeNo) + '">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>' +
+              '</button>' +
+              '</td>' +
+              '</tr>';
+          });
+          homesTbody.innerHTML = html;
+        }
+
+        function resetHomeForm() {
+          editingHomeId = null;
+          homeForm.reset();
+          countryCodeInput.value = settings.countryCode || '91';
+          saveHomeBtn.textContent = 'Add Home';
+          cancelHomeEditBtn.hidden = true;
+          homeFormError.classList.remove('visible');
+          homeFormError.textContent = '';
+        }
+
+        function openHomesModal() {
+          resetHomeForm();
+          countryCodeInput.value = settings.countryCode || '91';
+          appsScriptUrlInput.value = settings.appsScriptUrl || '';
+          appsScriptNote.textContent = settings.appsScriptUrl
+            ? 'Connected: photos save to Drive & rows sync to Google Sheet.'
+            : 'Saves photos to your Drive folder with a public link and logs all rows to your Google Sheet.';
+          appsScriptNote.style.color = settings.appsScriptUrl ? 'var(--wa-green-hover)' : 'var(--text-muted)';
+          renderHomesTable();
+          homesModal.classList.add('open');
+          setTimeout(function () {
+            homeBlockInput.focus();
+          }, 40);
+        }
+
+        function closeHomesModal() {
+          homesModal.classList.remove('open');
+          if (entryModal.classList.contains('open')) {
+            var prevBlock = blockSelect.value;
+            var prevHome = homeSelect.value;
+            populateBlockDropdown(prevBlock);
+            populateHomeDropdown(prevBlock, prevHome);
+          }
+        }
+
+        function handleHomeFormSubmit(ev) {
+          ev.preventDefault();
+          homeFormError.classList.remove('visible');
+          var blockVal = homeBlockInput.value.trim();
+          var noVal = homeNoInput.value.trim();
+          var ownerVal = homeOwnerInput.value.trim();
+          var phoneVal = homePhoneInput.value.trim();
+          var ccVal = countryCodeInput.value.replace(/\D/g, '') || '91';
+
+          if (!blockVal || !noVal || !phoneVal) {
+            homeFormError.textContent = 'Please enter Block, Home No, and Owner WhatsApp Number.';
+            homeFormError.classList.add('visible');
+            return;
+          }
+
+          var duplicate = homes.find(function (h) {
+            return (
+              h.id !== editingHomeId &&
+              h.block.trim().toLowerCase() === blockVal.toLowerCase() &&
+              h.homeNo.trim().toLowerCase() === noVal.toLowerCase()
+            );
+          });
+          if (duplicate) {
+            homeFormError.textContent = 'Block ' + blockVal + ' - ' + noVal + ' already exists. Edit it instead.';
+            homeFormError.classList.add('visible');
+            return;
+          }
+
+          settings.countryCode = ccVal;
+          saveSettings();
+
+          var item = {
+            id: editingHomeId || generateId(),
+            block: blockVal,
+            homeNo: noVal,
+            ownerName: ownerVal,
+            phone: phoneVal,
+          };
+
+          if (editingHomeId) {
+            var idx = homes.findIndex(function (x) { return x.id === editingHomeId; });
+            if (idx !== -1) homes[idx] = item;
+            showToast('Home updated', null);
+          } else {
+            homes.push(item);
+            showToast('Added Block ' + blockVal + ' · ' + noVal, null);
+          }
+
+          saveHomes();
+          resetHomeForm();
+          renderHomesTable();
+        }
+
+        // Direct WhatsApp Message Builder (Single approval message)
+        function buildWhatsappMessage(entry) {
+          var lines = [];
+          lines.push('Hello' + (entry.ownerName ? ' ' + entry.ownerName : '') + ',');
+          lines.push('Visitor Approval Request at Gate:');
+          lines.push('');
+          lines.push('Name: ' + entry.name);
+          lines.push('Type: ' + (entry.type || 'Guest'));
+          if (entry.purpose) lines.push('Purpose: ' + entry.purpose);
+          if (entry.phone) lines.push('Phone: ' + entry.phone);
+          if (entry.block || entry.homeNo) {
+            var dest = (entry.block ? 'Block ' + entry.block : '') + (entry.block && entry.homeNo ? ', ' : '') + (entry.homeNo ? 'Home ' + entry.homeNo : '');
+            lines.push('Visiting: ' + dest);
+          } else if (entry.visiting) {
+            lines.push('Visiting: ' + entry.visiting);
+          }
+          if (entry.vehicleNo) {
+            lines.push('Vehicle: ' + entry.vehicleNo.toUpperCase() + (entry.vehicleKind ? ' (' + entry.vehicleKind + ')' : ''));
+          } else if (entry.vehicleKind) {
+            lines.push('Vehicle: ' + entry.vehicleKind);
+          }
+          lines.push('Time In: ' + formatShortDate(entry.timeIn) + ' ' + formatTime(entry.timeIn));
+          if (entry.notes) lines.push('Notes: ' + entry.notes);
+          if (isSafeHttpUrl(entry.photoUrl)) {
+            lines.push('Photo Link: ' + entry.photoUrl.trim());
+          }
+          lines.push('');
+          lines.push('Please reply APPROVED or NOT APPROVED.');
+          return lines.join('\n');
+        }
+
+        function buildWhatsappUrl(entry) {
+          var digits = normalizeWaPhone(entry.ownerPhone || '');
+          var text = encodeURIComponent(buildWhatsappMessage(entry));
+          return digits ? 'https://wa.me/' + digits + '?text=' + text : 'https://wa.me/?text=' + text;
+        }
+
+        function markWhatsappSent(entryId) {
+          var target = entries.find(function (x) { return x.id === entryId; });
+          if (!target) return;
+          target.whatsappSentAt = new Date().toISOString();
+          saveEntries();
+          setTimeout(render, 200);
+        }
+
+        function syncEntryToAppsScript(entry, includePhoto) {
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url) || !entry) return Promise.resolve(null);
+
+          var payload = {
+            action: 'save',
+            entry: {
+              id: entry.id,
+              date: formatShortDate(entry.timeIn),
+              timeIn: formatShortDate(entry.timeIn) + ' ' + formatTime(entry.timeIn),
+              timeOut: entry.timeOut ? formatShortDate(entry.timeOut) + ' ' + formatTime(entry.timeOut) : '',
+              name: entry.name || '',
+              type: entry.type || '',
+              phone: entry.phone || '',
+              vehicleKind: entry.vehicleKind || '',
+              vehicleNo: entry.vehicleNo || '',
+              block: entry.block || '',
+              homeNo: entry.homeNo || '',
+              ownerName: entry.ownerName || '',
+              ownerPhone: entry.ownerPhone || '',
+              visiting: entry.visiting || '',
+              purpose: entry.purpose || '',
+              notes: entry.notes || '',
+              approvalStatus: getApprovalLabel(normalizeApproval(entry.approvalStatus)),
+              photoUrl: isSafeHttpUrl(entry.photoUrl) ? entry.photoUrl : '',
+            },
+            photoDataUrl:
+              includePhoto && entry.photo && isSafeImageDataUrl(entry.photo) ? entry.photo : '',
+          };
+
+          var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timeoutId = controller
+            ? setTimeout(function () {
+                controller.abort();
+              }, 20000)
+            : null;
+
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined,
+          })
+            .then(function (res) {
+              return res.json().catch(function () {
+                return { ok: false, error: 'Invalid response from Apps Script' };
+              });
+            })
+            .then(function (data) {
+              if (!data || !data.ok) {
+                lastDriveError = (data && data.error) ? data.error : 'Apps Script upload failed';
+                return null;
+              }
+              if (data.photoUrl && isSafeHttpUrl(data.photoUrl)) {
+                entry.photoUrl = data.photoUrl;
+                var target = entries.find(function (x) { return x.id === entry.id; });
+                if (target) {
+                  target.photoUrl = data.photoUrl;
+                  saveEntries();
+                  render();
+                }
+              }
+              return data;
+            })
+            .catch(function (err) {
+              lastDriveError = err && err.name === 'AbortError'
+                ? 'Drive upload timed out (check connection)'
+                : 'Could not reach Apps Script (check deployment access)';
+              return null;
+            })
+            .then(function (result) {
+              if (timeoutId) clearTimeout(timeoutId);
+              return result;
+            });
+        }
+
+        function syncStatusToAppsScript(entry) {
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url) || !entry) return Promise.resolve(null);
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'status',
+              id: entry.id,
+              approvalStatus: getApprovalLabel(normalizeApproval(entry.approvalStatus)),
+              timeOut: entry.timeOut ? formatShortDate(entry.timeOut) + ' ' + formatTime(entry.timeOut) : '',
+            }),
+          })
+            .then(function (res) { return res.json().catch(function () { return null; }); })
+            .catch(function () { return null; });
+        }
+
+        function saveAppsScriptUrl() {
+          var val = appsScriptUrlInput.value.trim();
+          if (val && !isSafeAppsScriptUrl(val)) {
+            appsScriptNote.textContent = 'Enter a valid Google Apps Script Web App URL starting with https://script.google.com/';
+            appsScriptNote.style.color = '#b91c1c';
+            return;
+          }
+          settings.appsScriptUrl = val;
+          saveSettings();
+          if (val) {
+            appsScriptNote.textContent = 'Saved. Photos will upload to Drive and rows will save to Google Sheet.';
+            appsScriptNote.style.color = 'var(--wa-green-hover)';
+            showToast('Apps Script URL saved', null);
+          } else {
+            appsScriptNote.textContent = 'Apps Script URL cleared.';
+            appsScriptNote.style.color = 'var(--text-muted)';
+          }
+        }
+
+        function testAppsScriptUrl() {
+          var val = appsScriptUrlInput.value.trim();
+          if (!isSafeAppsScriptUrl(val)) {
+            appsScriptNote.textContent = 'Paste a valid Apps Script Web App URL (https://script.google.com/...) first.';
+            appsScriptNote.style.color = '#b91c1c';
+            return;
+          }
+          testAppsScriptBtn.disabled = true;
+          testAppsScriptBtn.textContent = 'Testing...';
+          appsScriptNote.textContent = 'Connecting to Google Apps Script...';
+          appsScriptNote.style.color = 'var(--text-muted)';
+          fetch(val, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'ping' }),
+          })
+            .then(function (res) { return res.json().catch(function () { return null; }); })
+            .then(function (data) {
+              if (data && data.ok) {
+                settings.appsScriptUrl = val;
+                saveSettings();
+                appsScriptNote.textContent = 'Connected! Folder: ' + (data.folderName || 'Drive') + ' · Sheet: ' + (data.sheetName || 'Sheet');
+                appsScriptNote.style.color = 'var(--wa-green-hover)';
+                showToast('Google Sheet & Drive connected', null);
+              } else {
+                appsScriptNote.textContent = (data && data.error) ? data.error : 'Could not verify Apps Script. Check deployment access is set to "Anyone".';
+                appsScriptNote.style.color = '#b91c1c';
+              }
+            })
+            .catch(function () {
+              appsScriptNote.textContent = 'Connection failed. Make sure the Web App is deployed with access set to "Anyone".';
+              appsScriptNote.style.color = '#b91c1c';
+            })
+            .then(function () {
+              testAppsScriptBtn.disabled = false;
+              testAppsScriptBtn.textContent = 'Test';
+            });
+        }
+
+        // Export CSV
+        function csvCell(val) {
+          var s = String(val == null ? '' : val);
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+
+        function exportCsv() {
+          var list = getFilteredEntries();
+          if (list.length === 0) {
+            showToast('No entries to export', null);
+            return;
+          }
+          var headers = ['Name', 'Type', 'Purpose', 'Phone', 'Block', 'Home No', 'Owner Name', 'Owner Phone', 'Approval', 'Vehicle Type', 'Bike / Vehicle No', 'Visiting', 'Notes', 'Time In', 'Time Out', 'Duration', 'Gate Status', 'Photo Link'];
+          var lines = [headers.map(csvCell).join(',')];
+          for (var i = 0; i < list.length; i++) {
+            var e = list[i];
+            var inLabel = formatShortDate(e.timeIn) + ' ' + formatTime(e.timeIn);
+            var outLabel = e.timeOut ? formatShortDate(e.timeOut) + ' ' + formatTime(e.timeOut) : '';
+            var row = [
+              e.name,
+              e.type || '',
+              e.purpose || '',
+              e.phone || '',
+              e.block || '',
+              e.homeNo || '',
+              e.ownerName || '',
+              e.ownerPhone || '',
+              getApprovalLabel(normalizeApproval(e.approvalStatus)),
+              e.vehicleKind || '',
+              e.vehicleNo || '',
+              e.visiting || '',
+              e.notes || '',
+              inLabel,
+              outLabel,
+              e.timeOut ? formatDuration(e.timeIn, e.timeOut) : '',
+              e.timeOut ? 'Checked Out' : 'Inside',
+              isSafeHttpUrl(e.photoUrl) ? e.photoUrl : '',
+            ];
+            lines.push(row.map(csvCell).join(','));
+          }
+          var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          var todayKey = toLocalDateKey(new Date().toISOString());
+          a.href = url;
+          a.download = 'visitor-register-' + todayKey + '.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Exported ' + list.length + ' entries to CSV', null);
+        }
+
+        // Event Listeners
+        document.getElementById('newEntryBtn').addEventListener('click', function () {
+          openEntryModal(null);
+        });
+        document.getElementById('fabNewEntry').addEventListener('click', function () {
+          openEntryModal(null);
+        });
+        emptyAddBtn.addEventListener('click', function () {
+          openEntryModal(null);
+        });
+
+        document.getElementById('brandHome').addEventListener('click', function (ev) {
+          ev.preventDefault();
+          activeStatusFilter = 'all';
+          searchInput.value = '';
+          typeFilter.value = 'all';
+          approvalFilter.value = 'all';
+          dateFilter.value = '';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        navFilterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeStatusFilter = btn.dataset.filter;
+            render();
+          });
+        });
+
+        segmentBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeStatusFilter = btn.dataset.filter;
+            render();
+          });
+        });
+
+        document.getElementById('navHomesBtn').addEventListener('click', openHomesModal);
+        document.getElementById('mobileHomesBtn').addEventListener('click', openHomesModal);
+        document.getElementById('manageHomesInlineBtn').addEventListener('click', openHomesModal);
+
+        document.getElementById('navExportBtn').addEventListener('click', exportCsv);
+        document.getElementById('footerExportBtn').addEventListener('click', exportCsv);
+        document.getElementById('footerPrintBtn').addEventListener('click', function () {
+          window.print();
+        });
+
+        searchInput.addEventListener('input', render);
+        typeFilter.addEventListener('change', render);
+        approvalFilter.addEventListener('change', render);
+        dateFilter.addEventListener('change', render);
+        clearFiltersBtn.addEventListener('click', function () {
+          activeStatusFilter = 'all';
+          searchInput.value = '';
+          typeFilter.value = 'all';
+          approvalFilter.value = 'all';
+          dateFilter.value = '';
+          render();
+        });
+
+        // Delegate table & mobile card button clicks & approval changes
+        function handleListClick(ev) {
+          var trigger = ev.target.closest('[data-action]');
+          if (!trigger) return;
+          var action = trigger.getAttribute('data-action');
+          var id = trigger.getAttribute('data-id');
+          if (!id) return;
+          if (action === 'tick-out') markCheckedOut(id);
+          else if (action === 'undo-out') undoCheckedOut(id);
+          else if (action === 'whatsapp') {
+            markWhatsappSent(id);
+          }
+          else if (action === 'edit') openEntryModal(id);
+          else if (action === 'delete') openDeleteModal(id);
+          else if (action === 'photo') openPhotoModal(id);
+        }
+        function handleListChange(ev) {
+          var sel = ev.target.closest('[data-approval-id]');
+          if (!sel) return;
+          setApprovalStatus(sel.getAttribute('data-approval-id'), sel.value);
+        }
+        registerTbody.addEventListener('click', handleListClick);
+        mobileList.addEventListener('click', handleListClick);
+        registerTbody.addEventListener('change', handleListChange);
+        mobileList.addEventListener('change', handleListChange);
+
+        // Modal controls
+        document.getElementById('closeEntryModal').addEventListener('click', closeEntryModal);
+        document.getElementById('cancelEntryBtn').addEventListener('click', closeEntryModal);
+        entryModal.addEventListener('click', function (ev) {
+          if (ev.target === entryModal) closeEntryModal();
+        });
+
+        visitorTypeSelect.addEventListener('change', syncCustomTypeVisibility);
+        blockSelect.addEventListener('change', function () {
+          populateHomeDropdown(blockSelect.value, '');
+        });
+        homeSelect.addEventListener('change', updateOwnerPreview);
+        entryForm.addEventListener('submit', handleFormSubmit);
+        saveAndWaBtn.addEventListener('click', function () {
+          saveEntryRecord(true);
+        });
+
+        document.getElementById('setTimeInNowBtn').addEventListener('click', function () {
+          timeInInput.value = toLocalDateTimeValue(new Date());
+        });
+        document.getElementById('setTimeOutNowBtn').addEventListener('click', function () {
+          timeOutInput.value = toLocalDateTimeValue(new Date());
+        });
+        document.getElementById('clearTimeOutBtn').addEventListener('click', function () {
+          timeOutInput.value = '';
+        });
+
+        // Homes directory events
+        document.getElementById('closeHomesModal').addEventListener('click', closeHomesModal);
+        document.getElementById('doneHomesBtn').addEventListener('click', closeHomesModal);
+        homesModal.addEventListener('click', function (ev) {
+          if (ev.target === homesModal) closeHomesModal();
+        });
+        homeForm.addEventListener('submit', handleHomeFormSubmit);
+        cancelHomeEditBtn.addEventListener('click', resetHomeForm);
+        saveAppsScriptBtn.addEventListener('click', saveAppsScriptUrl);
+        testAppsScriptBtn.addEventListener('click', testAppsScriptUrl);
+        homesSearchInput.addEventListener('input', renderHomesTable);
+        homesTbody.addEventListener('click', function (ev) {
+          var btn = ev.target.closest('[data-home-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-home-action');
+          var id = btn.getAttribute('data-home-id');
+          var found = homes.find(function (h) { return h.id === id; });
+          if (!found) return;
+          if (action === 'edit') {
+            editingHomeId = found.id;
+            homeBlockInput.value = found.block;
+            homeNoInput.value = found.homeNo;
+            homeOwnerInput.value = found.ownerName || '';
+            homePhoneInput.value = found.phone;
+            saveHomeBtn.textContent = 'Update Home';
+            cancelHomeEditBtn.hidden = false;
+            homeBlockInput.focus();
+          } else if (action === 'delete') {
+            pendingDeleteId = null;
+            pendingDeleteHomeId = found.id;
+            deleteConfirmText.textContent = 'Delete Block ' + found.block + ' · ' + found.homeNo + ' from the homes directory?';
+            deleteModal.classList.add('open');
+          }
+        });
+
+        // Photo events
+        openCameraBtn.addEventListener('click', startCamera);
+        capturePhotoBtn.addEventListener('click', captureFromVideo);
+        switchCameraBtn.addEventListener('click', function () {
+          cameraFacingMode = cameraFacingMode === 'environment' ? 'user' : 'environment';
+          startCamera();
+        });
+        stopCameraBtn.addEventListener('click', stopCameraStream);
+        uploadPhotoBtn.addEventListener('click', function () {
+          photoFileInput.click();
+        });
+        retakePhotoBtn.addEventListener('click', startCamera);
+        removePhotoBtn.addEventListener('click', function () {
+          driveUploadToken += 1;
+          activeDriveUploadPromise = null;
+          lastDriveError = '';
+          currentPhotoData = '';
+          photoLinkInput.value = '';
+          photoFileInput.value = '';
+          setPhotoError('');
+          setDriveStatus('', '');
+          updatePhotoUI();
+        });
+        driveRetryBtn.addEventListener('click', function () {
+          startBackgroundDriveUpload();
+        });
+        photoFileInput.addEventListener('change', function () {
+          if (photoFileInput.files && photoFileInput.files[0]) {
+            handleFileUpload(photoFileInput.files[0]);
+          }
+        });
+
+        // Lightbox close
+        document.getElementById('closePhotoModal').addEventListener('click', function () {
+          photoModal.classList.remove('open');
+        });
+        photoModal.addEventListener('click', function (ev) {
+          if (ev.target === photoModal) photoModal.classList.remove('open');
+        });
+
+        // Delete dialog
+        document.getElementById('closeDeleteModal').addEventListener('click', function () {
+          pendingDeleteHomeId = null;
+          closeDeleteModal();
+        });
+        document.getElementById('cancelDeleteBtn').addEventListener('click', function () {
+          pendingDeleteHomeId = null;
+          closeDeleteModal();
+        });
+        deleteModal.addEventListener('click', function (ev) {
+          if (ev.target === deleteModal) {
+            pendingDeleteHomeId = null;
+            closeDeleteModal();
+          }
+        });
+        confirmDeleteBtn.addEventListener('click', function () {
+          if (pendingDeleteHomeId) {
+            var homeId = pendingDeleteHomeId;
+            homes = homes.filter(function (h) { return h.id !== homeId; });
+            saveHomes();
+            pendingDeleteHomeId = null;
+            closeDeleteModal();
+            renderHomesTable();
+            showToast('Home deleted', null);
+            return;
+          }
+          if (!pendingDeleteId) return;
+          var targetId = pendingDeleteId;
+          entries = entries.filter(function (x) {
+            return x.id !== targetId;
+          });
+          saveEntries();
+          closeDeleteModal();
+          render();
+          showToast('Entry deleted', null);
+        });
+
+        toastUndoBtn.addEventListener('click', function () {
+          if (lastUndoAction) {
+            lastUndoAction();
+            lastUndoAction = null;
+          }
+          toastEl.classList.remove('visible');
+        });
+
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') {
+            if (deleteModal.classList.contains('open')) {
+              pendingDeleteHomeId = null;
+              closeDeleteModal();
+            } else if (homesModal.classList.contains('open')) closeHomesModal();
+            else if (photoModal.classList.contains('open')) photoModal.classList.remove('open');
+            else if (entryModal.classList.contains('open')) closeEntryModal();
+          }
+        });
+
+        // Initialize
+        settings = loadSettings();
+        homes = loadHomes();
+        entries = loadEntries();
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+        render();
+      })();
+    </script>
+  </body>
+</html>
