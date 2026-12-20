@@ -1068,6 +1068,112 @@
         cursor: pointer;
       }
 
+      /* Full-screen live camera overlay */
+      .camera-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 220;
+        background: #000000;
+        width: 100vw;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+
+      .camera-overlay-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: #000000;
+      }
+
+      .camera-overlay-video.is-mirror {
+        transform: scaleX(-1);
+      }
+
+      .camera-overlay-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: max(14px, env(safe-area-inset-top)) 16px 20px;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+      }
+
+      .camera-overlay-label {
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .cam-ctrl-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(15, 23, 42, 0.58);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .cam-ctrl-btn:active {
+        transform: scale(0.96);
+      }
+
+      .camera-overlay-bottom {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 20px max(28px, env(safe-area-inset-bottom));
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+      }
+
+      .cam-shutter-btn {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        padding: 5px;
+        border: 4px solid #ffffff;
+        background: rgba(255, 255, 255, 0.16);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.12s ease;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      }
+
+      .cam-shutter-btn::after {
+        content: '';
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #ffffff;
+      }
+
+      .cam-shutter-btn:active {
+        transform: scale(0.9);
+      }
+
       .form-fields {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1630,6 +1736,7 @@
         <button type="button" class="nav-link" data-filter="inside" aria-current="false">Inside Now</button>
         <button type="button" class="nav-link" data-filter="out" aria-current="false">Checked Out</button>
         <button type="button" class="nav-link" id="navHomesBtn">Homes</button>
+        <button type="button" class="nav-link" id="navSyncBtn">Sync</button>
         <button type="button" class="nav-link" id="navExportBtn">Export CSV</button>
       </nav>
 
@@ -1730,6 +1837,7 @@
         />
 
         <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileHomesBtn">Homes</button>
+        <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileSyncBtn">Sync</button>
         <button type="button" class="btn-text" id="clearFiltersBtn" hidden>Reset</button>
       </div>
 
@@ -1818,17 +1926,11 @@
                     </svg>
                     <span>No photo</span>
                   </div>
-                  <video id="cameraVideo" autoplay playsinline muted hidden></video>
                   <img id="photoPreview" alt="Captured visitor photo" hidden />
                 </div>
 
                 <div class="photo-controls">
                   <button type="button" class="btn btn-secondary" id="openCameraBtn">Click Photo</button>
-                  <button type="button" class="btn btn-primary" id="capturePhotoBtn" hidden>Capture</button>
-                  <div class="photo-controls-row" id="cameraActiveRow" hidden>
-                    <button type="button" class="btn btn-secondary" id="switchCameraBtn">Flip</button>
-                    <button type="button" class="btn btn-secondary" id="stopCameraBtn">Cancel</button>
-                  </div>
                   <button type="button" class="btn btn-secondary" id="uploadPhotoBtn">Upload Photo</button>
                   <div class="photo-controls-row" id="photoTakenRow" hidden>
                     <button type="button" class="btn btn-secondary" id="retakePhotoBtn">Retake</button>
@@ -2144,6 +2246,32 @@
       </div>
     </div>
 
+    <!-- Full-Screen Camera Overlay -->
+    <div class="camera-overlay" id="cameraOverlay" role="dialog" aria-modal="true" aria-label="Full screen camera" hidden>
+      <video id="cameraVideo" class="camera-overlay-video" autoplay playsinline muted></video>
+      <div class="camera-overlay-top">
+        <button type="button" class="cam-ctrl-btn" id="stopCameraBtn" aria-label="Close camera">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+          <span>Close</span>
+        </button>
+        <span class="camera-overlay-label" id="cameraFacingLabel">Back Camera</span>
+        <button type="button" class="cam-ctrl-btn" id="switchCameraBtn" aria-label="Switch camera">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          <span>Flip</span>
+        </button>
+      </div>
+      <div class="camera-overlay-bottom">
+        <button type="button" class="cam-shutter-btn" id="capturePhotoBtn" aria-label="Capture photo"></button>
+      </div>
+    </div>
+
     <!-- Toast Notification -->
     <div class="toast-wrap" aria-live="polite">
       <div class="toast" id="toast">
@@ -2233,11 +2361,12 @@
         var photoLinkInput = document.getElementById('photoLinkInput');
 
         var photoPlaceholder = document.getElementById('photoPlaceholder');
+        var cameraOverlay = document.getElementById('cameraOverlay');
+        var cameraFacingLabel = document.getElementById('cameraFacingLabel');
         var cameraVideo = document.getElementById('cameraVideo');
         var photoPreview = document.getElementById('photoPreview');
         var openCameraBtn = document.getElementById('openCameraBtn');
         var capturePhotoBtn = document.getElementById('capturePhotoBtn');
-        var cameraActiveRow = document.getElementById('cameraActiveRow');
         var switchCameraBtn = document.getElementById('switchCameraBtn');
         var stopCameraBtn = document.getElementById('stopCameraBtn');
         var uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
@@ -2397,7 +2526,26 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
             return true;
           } catch (err) {
-            showToast('Storage full. Export CSV or remove older entries with photos.', null);
+            // Free space by clearing local base64 copies on oldest entries already saved to Google Drive
+            var freedAny = false;
+            for (var i = entries.length - 1; i >= 0; i--) {
+              if (entries[i].photo && isSafeHttpUrl(entries[i].photoUrl)) {
+                entries[i].photo = '';
+                freedAny = true;
+                try {
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+                  return true;
+                } catch (retryErr) {
+                  // Continue freeing older backed-up photos
+                }
+              }
+            }
+            showToast(
+              freedAny
+                ? 'Storage full even after clearing synced thumbnails. Export CSV or delete old entries.'
+                : 'Storage full. Export CSV or remove older entries with photos.',
+              null
+            );
             return false;
           }
         }
@@ -2585,6 +2733,14 @@
           clearFiltersBtn.hidden = !hasFilters;
         }
 
+        function extractDriveFileId(url) {
+          if (typeof url !== 'string') return '';
+          var match = /\/d\/([a-zA-Z0-9_-]{10,})/.exec(url);
+          if (match) return match[1];
+          var idParam = /[?&]id=([a-zA-Z0-9_-]{10,})/.exec(url);
+          return idParam ? idParam[1] : '';
+        }
+
         function renderThumbnailHtml(entry) {
           if (entry.photo && isSafeImageDataUrl(entry.photo)) {
             return (
@@ -2600,6 +2756,24 @@
               '" />' +
               '</button>'
             );
+          }
+          if (entry.photoUrl && isSafeHttpUrl(entry.photoUrl)) {
+            var fileId = extractDriveFileId(entry.photoUrl);
+            if (fileId) {
+              return (
+                '<a class="thumb-btn has-photo" href="' +
+                escapeHtml(entry.photoUrl) +
+                '" target="_blank" rel="noopener noreferrer" aria-label="Open Drive photo of ' +
+                escapeHtml(entry.name) +
+                '">' +
+                '<img src="https://drive.google.com/thumbnail?id=' +
+                encodeURIComponent(fileId) +
+                '&sz=w160" alt="' +
+                escapeHtml(entry.name) +
+                '" loading="lazy" />' +
+                '</a>'
+              );
+            }
           }
           return (
             '<div class="thumb-btn" aria-hidden="true">' +
@@ -2967,7 +3141,7 @@
           mobileList.innerHTML = cardsHtml;
         }
 
-        // Camera & Photo Helpers
+        // Camera & Photo Helpers (Full-Screen Camera)
         function stopCameraStream() {
           if (mediaStream) {
             mediaStream.getTracks().forEach(function (track) {
@@ -2976,9 +3150,7 @@
             mediaStream = null;
           }
           cameraVideo.srcObject = null;
-          cameraVideo.hidden = true;
-          capturePhotoBtn.hidden = true;
-          cameraActiveRow.hidden = true;
+          cameraOverlay.hidden = true;
           updatePhotoUI();
         }
 
@@ -2995,20 +3167,18 @@
         function updatePhotoUI() {
           var isCameraOn = Boolean(mediaStream);
           if (isCameraOn) {
-            photoPlaceholder.hidden = true;
-            photoPreview.hidden = true;
-            cameraVideo.hidden = false;
-            openCameraBtn.hidden = true;
-            uploadPhotoBtn.hidden = true;
-            photoTakenRow.hidden = true;
-            capturePhotoBtn.hidden = false;
-            cameraActiveRow.hidden = false;
+            var isFront = cameraFacingMode === 'user';
+            cameraVideo.classList.toggle('is-mirror', isFront);
+            if (cameraFacingLabel) {
+              cameraFacingLabel.textContent = isFront ? 'Front Camera' : 'Back Camera';
+            }
+            cameraOverlay.hidden = false;
             return;
           }
 
+          cameraOverlay.hidden = true;
           if (currentPhotoData && isSafeImageDataUrl(currentPhotoData)) {
             photoPlaceholder.hidden = true;
-            cameraVideo.hidden = true;
             photoPreview.src = currentPhotoData;
             photoPreview.hidden = false;
             openCameraBtn.hidden = true;
@@ -3017,7 +3187,6 @@
           } else {
             photoPreview.hidden = true;
             photoPreview.removeAttribute('src');
-            cameraVideo.hidden = true;
             photoPlaceholder.hidden = false;
             openCameraBtn.hidden = false;
             uploadPhotoBtn.hidden = false;
@@ -3039,7 +3208,7 @@
           }
           navigator.mediaDevices
             .getUserMedia({
-              video: { facingMode: cameraFacingMode, width: { ideal: 640 }, height: { ideal: 640 } },
+              video: { facingMode: cameraFacingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
               audio: false,
             })
             .then(function (stream) {
@@ -3053,23 +3222,37 @@
             });
         }
 
-        function compressImageToDataUrl(source, sourceWidth, sourceHeight) {
-          var maxSize = 560;
-          var width = sourceWidth;
-          var height = sourceHeight;
-          if (width > height && width > maxSize) {
-            height = Math.round((height * maxSize) / width);
-            width = maxSize;
-          } else if (height >= width && height > maxSize) {
-            width = Math.round((width * maxSize) / height);
-            height = maxSize;
-          }
+        function estimateDataUrlBytes(dataUrl) {
+          if (typeof dataUrl !== 'string') return 0;
+          var commaIdx = dataUrl.indexOf(',');
+          if (commaIdx === -1) return 0;
+          var b64 = dataUrl.slice(commaIdx + 1);
+          var padding = b64.endsWith('==') ? 2 : b64.endsWith('=') ? 1 : 0;
+          return Math.max(0, Math.floor((b64.length * 3) / 4) - padding);
+        }
+
+        function drawStampedPhoto(source, width, height, stampText) {
           captureCanvas.width = Math.max(1, width);
           captureCanvas.height = Math.max(1, height);
           var ctx = captureCanvas.getContext('2d');
           ctx.drawImage(source, 0, 0, captureCanvas.width, captureCanvas.height);
 
           // Stamp crisp date, time, and Home No (if selected) onto the photo itself
+          var fontSize = Math.max(12, Math.round(captureCanvas.width * 0.032));
+          var barHeight = Math.round(fontSize * 1.9);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+          ctx.fillRect(0, captureCanvas.height - barHeight, captureCanvas.width, barHeight);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '600 ' + fontSize + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'right';
+          ctx.fillText(stampText, captureCanvas.width - Math.round(fontSize * 0.7), captureCanvas.height - Math.round(barHeight / 2));
+        }
+
+        function compressImageToDataUrl(source, sourceWidth, sourceHeight) {
+          var MIN_BYTES = 80 * 1024;
+          var MAX_BYTES = 200 * 1024;
+
           var now = new Date();
           var dateText =
             now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) +
@@ -3079,17 +3262,72 @@
           var homeTag = blockVal && homeVal ? blockVal + '-' + homeVal : (homeVal || blockVal);
           var stampText = homeTag ? homeTag + '  |  ' + dateText : dateText;
 
-          var fontSize = Math.max(12, Math.round(captureCanvas.width * 0.036));
-          var barHeight = Math.round(fontSize * 1.9);
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-          ctx.fillRect(0, captureCanvas.height - barHeight, captureCanvas.width, barHeight);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '600 ' + fontSize + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.textBaseline = 'middle';
-          ctx.textAlign = 'right';
-          ctx.fillText(stampText, captureCanvas.width - Math.round(fontSize * 0.7), captureCanvas.height - Math.round(barHeight / 2));
+          function fitSize(maxDim) {
+            var w = sourceWidth;
+            var h = sourceHeight;
+            if (w > h && w > maxDim) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else if (h >= w && h > maxDim) {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+            return { w: Math.max(1, w), h: Math.max(1, h) };
+          }
 
-          return captureCanvas.toDataURL('image/jpeg', 0.78);
+          var sizeSteps = [1080, 900, 760, 620];
+          var bestDataUrl = '';
+          var bestBytes = 0;
+
+          for (var s = 0; s < sizeSteps.length; s++) {
+            var dims = fitSize(sizeSteps[s]);
+            drawStampedPhoto(source, dims.w, dims.h, stampText);
+
+            var dataUrl = captureCanvas.toDataURL('image/jpeg', 0.85);
+            var bytes = estimateDataUrlBytes(dataUrl);
+            bestDataUrl = dataUrl;
+            bestBytes = bytes;
+
+            // Already inside the 80–200 KB sweet spot
+            if (bytes >= MIN_BYTES && bytes <= MAX_BYTES) {
+              return dataUrl;
+            }
+
+            // Too small on the highest-resolution pass: bump quality up to get sharper detail inside 80–200 KB
+            if (bytes < MIN_BYTES && s === 0) {
+              var upQualities = [0.9, 0.94, 0.97];
+              for (var u = 0; u < upQualities.length; u++) {
+                var upUrl = captureCanvas.toDataURL('image/jpeg', upQualities[u]);
+                var upBytes = estimateDataUrlBytes(upUrl);
+                if (upBytes <= MAX_BYTES) {
+                  bestDataUrl = upUrl;
+                  bestBytes = upBytes;
+                  if (upBytes >= MIN_BYTES) {
+                    return upUrl;
+                  }
+                } else {
+                  break;
+                }
+              }
+              return bestDataUrl;
+            }
+
+            // Too large: step JPEG quality down before shrinking dimensions
+            if (bytes > MAX_BYTES) {
+              var downQualities = [0.78, 0.7, 0.62, 0.54, 0.46];
+              for (var d = 0; d < downQualities.length; d++) {
+                var downUrl = captureCanvas.toDataURL('image/jpeg', downQualities[d]);
+                var downBytes = estimateDataUrlBytes(downUrl);
+                bestDataUrl = downUrl;
+                bestBytes = downBytes;
+                if (downBytes <= MAX_BYTES) {
+                  return downUrl;
+                }
+              }
+            }
+          }
+
+          return bestBytes > 0 ? bestDataUrl : captureCanvas.toDataURL('image/jpeg', 0.55);
         }
 
         function setDriveStatus(state, message) {
@@ -3152,13 +3390,14 @@
             photoUrl: '',
           };
 
-          setDriveStatus('loading', 'Generating Drive link...');
+          var photoKb = Math.max(1, Math.round(estimateDataUrlBytes(currentPhotoData) / 1024));
+          setDriveStatus('loading', 'Generating Drive link (' + photoKb + ' KB)...');
 
           var uploadPromise = syncEntryToAppsScript(draftEntry, true).then(function (data) {
             if (myToken !== driveUploadToken) return null;
             if (data && data.photoUrl && isSafeHttpUrl(data.photoUrl)) {
               photoLinkInput.value = data.photoUrl;
-              setDriveStatus('ready', 'Drive link ready');
+              setDriveStatus('ready', 'Drive link ready (' + photoKb + ' KB)');
               return data;
             }
             lastDriveError = (data && data.error) ? data.error : (lastDriveError || 'Could not generate Drive link');
@@ -3783,6 +4022,7 @@
           }
 
           saveHomes();
+          syncHomeToAppsScript('save_home', item);
           resetHomeForm();
           renderHomesTable();
         }
@@ -3857,6 +4097,8 @@
               notes: entry.notes || '',
               approvalStatus: getApprovalLabel(normalizeApproval(entry.approvalStatus)),
               photoUrl: isSafeHttpUrl(entry.photoUrl) ? entry.photoUrl : '',
+              timeInIso: entry.timeIn || '',
+              timeOutIso: entry.timeOut || '',
             },
             photoDataUrl:
               includePhoto && entry.photo && isSafeImageDataUrl(entry.photo) ? entry.photo : '',
@@ -3919,10 +4161,186 @@
               id: entry.id,
               approvalStatus: getApprovalLabel(normalizeApproval(entry.approvalStatus)),
               timeOut: entry.timeOut ? formatShortDate(entry.timeOut) + ' ' + formatTime(entry.timeOut) : '',
+              timeOutIso: entry.timeOut || '',
             }),
           })
             .then(function (res) { return res.json().catch(function () { return null; }); })
             .catch(function () { return null; });
+        }
+
+        function syncHomeToAppsScript(action, home) {
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url) || !home) return Promise.resolve(null);
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: action,
+              id: home.id,
+              home: home,
+            }),
+          })
+            .then(function (res) { return res.json().catch(function () { return null; }); })
+            .catch(function () { return null; });
+        }
+
+        function syncDeleteEntryToAppsScript(entryId) {
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url) || !entryId) return Promise.resolve(null);
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'delete_entry',
+              id: entryId,
+            }),
+          })
+            .then(function (res) { return res.json().catch(function () { return null; }); })
+            .catch(function () { return null; });
+        }
+
+        function syncAllFromGoogleSheet(showFeedback) {
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url)) {
+            if (showFeedback) showToast('Add Apps Script URL in Homes first', null);
+            return Promise.resolve(null);
+          }
+          var syncBtn = document.getElementById('navSyncBtn');
+          if (syncBtn) {
+            syncBtn.disabled = true;
+            syncBtn.textContent = 'Syncing...';
+          }
+
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'sync_all' }),
+          })
+            .then(function (res) { return res.json().catch(function () { return null; }); })
+            .then(function (data) {
+              if (!data || !data.ok) {
+                if (showFeedback) {
+                  showToast((data && data.error) ? data.error : 'Sync failed — redeploy Apps Script with New version', null);
+                }
+                return null;
+              }
+
+              // Merge entries from Google Sheet (keeps local base64 photo thumbnail if already present)
+              if (Array.isArray(data.entries)) {
+                var entryMap = {};
+                for (var i = 0; i < entries.length; i++) {
+                  entryMap[entries[i].id] = entries[i];
+                }
+                var addedEntries = 0;
+                for (var j = 0; j < data.entries.length; j++) {
+                  var remote = data.entries[j];
+                  if (!remote || !remote.id) continue;
+                  var local = entryMap[remote.id];
+                  if (local) {
+                    entryMap[remote.id] = {
+                      id: remote.id,
+                      name: remote.name || local.name,
+                      type: remote.type || local.type,
+                      phone: remote.phone || local.phone || '',
+                      vehicleKind: remote.vehicleKind || local.vehicleKind || '',
+                      vehicleNo: remote.vehicleNo || local.vehicleNo || '',
+                      block: remote.block || local.block || '',
+                      homeNo: remote.homeNo || local.homeNo || '',
+                      ownerName: remote.ownerName || local.ownerName || '',
+                      ownerPhone: remote.ownerPhone || local.ownerPhone || '',
+                      visiting: remote.visiting || local.visiting || '',
+                      purpose: remote.purpose || local.purpose || '',
+                      notes: remote.notes || local.notes || '',
+                      approvalStatus: normalizeApproval(remote.approvalStatus || local.approvalStatus),
+                      whatsappSentAt: local.whatsappSentAt || '',
+                      timeIn: remote.timeIn || local.timeIn,
+                      timeOut: remote.timeOut !== undefined ? remote.timeOut : (local.timeOut || ''),
+                      photo: local.photo || '',
+                      photoUrl: isSafeHttpUrl(remote.photoUrl) ? remote.photoUrl : (local.photoUrl || ''),
+                    };
+                  } else {
+                    entryMap[remote.id] = {
+                      id: remote.id,
+                      name: remote.name || 'Visitor',
+                      type: remote.type || 'Guest',
+                      phone: remote.phone || '',
+                      vehicleKind: remote.vehicleKind || '',
+                      vehicleNo: remote.vehicleNo || '',
+                      block: remote.block || '',
+                      homeNo: remote.homeNo || '',
+                      ownerName: remote.ownerName || '',
+                      ownerPhone: remote.ownerPhone || '',
+                      visiting: remote.visiting || '',
+                      purpose: remote.purpose || '',
+                      notes: remote.notes || '',
+                      approvalStatus: normalizeApproval(remote.approvalStatus),
+                      whatsappSentAt: '',
+                      timeIn: remote.timeIn || new Date().toISOString(),
+                      timeOut: remote.timeOut || '',
+                      photo: '',
+                      photoUrl: isSafeHttpUrl(remote.photoUrl) ? remote.photoUrl : '',
+                    };
+                    addedEntries++;
+                  }
+                }
+                entries = Object.keys(entryMap)
+                  .map(function (k) { return entryMap[k]; })
+                  .sort(function (a, b) {
+                    return new Date(b.timeIn).getTime() - new Date(a.timeIn).getTime();
+                  });
+                saveEntries();
+              }
+
+              // Merge Homes & Owners directory from Google Sheet (and push any local-only homes up)
+              if (Array.isArray(data.homes)) {
+                var homeMap = {};
+                var remoteHomeIds = {};
+                for (var rIdx = 0; rIdx < data.homes.length; rIdx++) {
+                  var rh = data.homes[rIdx];
+                  if (!rh || !rh.id || !rh.block || !rh.homeNo) continue;
+                  homeMap[rh.id] = rh;
+                  remoteHomeIds[rh.id] = true;
+                }
+                var localOnlyHomes = [];
+                for (var lIdx = 0; lIdx < homes.length; lIdx++) {
+                  var lh = homes[lIdx];
+                  if (!lh || !lh.id) continue;
+                  if (!remoteHomeIds[lh.id]) {
+                    homeMap[lh.id] = lh;
+                    localOnlyHomes.push(lh);
+                  }
+                }
+                homes = Object.keys(homeMap).map(function (k) { return homeMap[k]; });
+                saveHomes();
+                if (localOnlyHomes.length > 0) {
+                  fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'save_homes_bulk', homes: localOnlyHomes }),
+                  }).catch(function () {});
+                }
+              }
+
+              render();
+              if (homesModal.classList.contains('open')) {
+                renderHomesTable();
+              }
+              if (showFeedback) {
+                showToast('Synced ' + entries.length + ' entries & ' + homes.length + ' homes', null);
+              }
+              return data;
+            })
+            .catch(function () {
+              if (showFeedback) showToast('Could not sync from Google Sheet', null);
+              return null;
+            })
+            .then(function (result) {
+              if (syncBtn) {
+                syncBtn.disabled = false;
+                syncBtn.textContent = 'Sync';
+              }
+              return result;
+            });
         }
 
         function saveAppsScriptUrl() {
@@ -4075,6 +4493,12 @@
         document.getElementById('navHomesBtn').addEventListener('click', openHomesModal);
         document.getElementById('mobileHomesBtn').addEventListener('click', openHomesModal);
         document.getElementById('manageHomesInlineBtn').addEventListener('click', openHomesModal);
+        document.getElementById('navSyncBtn').addEventListener('click', function () {
+          syncAllFromGoogleSheet(true);
+        });
+        document.getElementById('mobileSyncBtn').addEventListener('click', function () {
+          syncAllFromGoogleSheet(true);
+        });
 
         document.getElementById('navExportBtn').addEventListener('click', exportCsv);
         document.getElementById('footerExportBtn').addEventListener('click', exportCsv);
@@ -4243,6 +4667,7 @@
             var homeId = pendingDeleteHomeId;
             homes = homes.filter(function (h) { return h.id !== homeId; });
             saveHomes();
+            syncHomeToAppsScript('delete_home', { id: homeId });
             pendingDeleteHomeId = null;
             closeDeleteModal();
             renderHomesTable();
@@ -4255,6 +4680,7 @@
             return x.id !== targetId;
           });
           saveEntries();
+          syncDeleteEntryToAppsScript(targetId);
           closeDeleteModal();
           render();
           showToast('Entry deleted', null);
@@ -4270,7 +4696,9 @@
 
         document.addEventListener('keydown', function (ev) {
           if (ev.key === 'Escape') {
-            if (deleteModal.classList.contains('open')) {
+            if (!cameraOverlay.hidden) {
+              stopCameraStream();
+            } else if (deleteModal.classList.contains('open')) {
               pendingDeleteHomeId = null;
               closeDeleteModal();
             } else if (homesModal.classList.contains('open')) closeHomesModal();
@@ -4286,6 +4714,9 @@
         updateLiveClock();
         setInterval(updateLiveClock, 1000);
         render();
+        if (isSafeAppsScriptUrl(settings.appsScriptUrl)) {
+          syncAllFromGoogleSheet(false);
+        }
       })();
     </script>
   </body>
