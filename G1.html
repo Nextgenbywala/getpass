@@ -5790,8 +5790,7 @@
           <div class="vp-detail-actions">
             <button type="button" class="btn vp-btn-gold" id="vpDetailGenQrBtn">Generate / View QR Pass</button>
             <button type="button" class="btn btn-secondary" id="vpDetailToggleEntryBtn">Mark Entered</button>
-            <button type="button" class="btn btn-secondary" id="vpDetailDownloadPdfBtn">Download QR PDF</button>
-            <a class="btn btn-secondary" id="vpDetailOpenPdfLink" href="#" target="_blank" rel="noopener noreferrer" hidden style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Open Drive PDF</a>
+            <a class="btn btn-secondary" id="vpDetailOpenPdfLink" href="#" target="_blank" rel="noopener noreferrer" hidden style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Open Drive QR</a>
             <button type="button" class="btn btn-secondary" id="vpDetailEditBtn">Edit Pass</button>
             <button type="button" class="btn btn-secondary" id="vpDetailDeleteBtn" style="color:var(--danger); border-color:var(--danger-border);">Delete Pass</button>
           </div>
@@ -5905,7 +5904,7 @@
       </div>
     </div>
 
-    <!-- Special Dark-Emerald & Gold Visitor Pass QR Modal (Download PDF + Save PDF to Drive + WhatsApp) -->
+    <!-- Pre-Approved Visitor Pass QR Modal (Auto-saved to Drive: Open Drive QR + Share WhatsApp only) -->
     <div class="modal-backdrop" id="vpQrModal" role="dialog" aria-modal="true" aria-labelledby="vpQrModalTitle">
       <div class="modal-dialog" style="max-width:440px;">
         <div class="modal-header">
@@ -5922,11 +5921,8 @@
           </div>
           <p id="vpQrDriveStatus" style="margin:10px 0 0; font-size:12.5px; color:var(--text-secondary); text-align:center;"></p>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
-            <button type="button" class="btn vp-btn-gold" id="vpQrDownloadPngBtn">Download PNG</button>
-            <button type="button" class="btn btn-secondary" id="vpQrDownloadPdfBtn">Download PDF</button>
-            <button type="button" class="btn btn-secondary" id="vpQrSaveDriveBtn">Save PDF to Drive</button>
+            <a class="btn vp-btn-gold" id="vpQrOpenDriveLink" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Open Drive QR</a>
             <a class="btn btn-whatsapp" id="vpQrWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Share WhatsApp</a>
-            <a class="btn btn-secondary" id="vpQrOpenDriveLink" href="#" target="_blank" rel="noopener noreferrer" hidden style="grid-column:span 2; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Open Drive PDF</a>
           </div>
         </div>
       </div>
@@ -6130,9 +6126,8 @@
           <p class="qr-card-status" id="qrCardStatus"></p>
           <div class="qr-card-actions">
             <button type="button" class="btn btn-primary" id="qrDownloadBtn">Download PNG</button>
-            <button type="button" class="btn btn-secondary" id="qrSaveDriveBtn">Save to Drive</button>
             <a class="btn btn-secondary" id="qrOpenDriveLink" href="#" target="_blank" rel="noopener noreferrer" hidden style="text-decoration:none;">Open Drive QR</a>
-            <button type="button" class="btn btn-secondary" id="qrCopyLinkBtn" hidden>Copy Drive Link</button>
+            <button type="button" class="btn btn-secondary" id="qrCopyLinkBtn" hidden style="grid-column: 1 / -1;">Copy Drive Link</button>
             <a class="btn btn-wa" id="qrShareWaLink" href="#" target="_blank" rel="noopener noreferrer" style="grid-column: 1 / -1;">Share on WhatsApp</a>
           </div>
         </div>
@@ -9453,7 +9448,6 @@
         var qrCardCanvas = document.getElementById('qrCardCanvas');
         var qrCardStatus = document.getElementById('qrCardStatus');
         var qrDownloadBtn = document.getElementById('qrDownloadBtn');
-        var qrSaveDriveBtn = document.getElementById('qrSaveDriveBtn');
         var qrOpenDriveLink = document.getElementById('qrOpenDriveLink');
         var qrCopyLinkBtn = document.getElementById('qrCopyLinkBtn');
         var qrShareWaLink = document.getElementById('qrShareWaLink');
@@ -9754,27 +9748,25 @@
           }
 
           if (resident.qrUrl && isSafeHttpUrl(resident.qrUrl)) {
-            qrCardStatus.textContent = 'Saved in Google Drive (anyone with link can download).';
+            qrCardStatus.textContent = 'Saved in Google Drive (ready to open or share).';
             qrCardStatus.className = 'qr-card-status is-saved';
             qrOpenDriveLink.href = resident.qrUrl;
             qrOpenDriveLink.hidden = false;
             qrCopyLinkBtn.hidden = false;
-            qrSaveDriveBtn.textContent = 'Re-upload QR';
           } else if (isSafeAppsScriptUrl(settings.appsScriptUrl)) {
-            qrCardStatus.textContent = 'Not uploaded to Google Drive yet.';
+            qrCardStatus.textContent = 'Saving QR pass to Google Drive...';
             qrCardStatus.className = 'qr-card-status';
             qrOpenDriveLink.hidden = true;
             qrCopyLinkBtn.hidden = true;
-            qrSaveDriveBtn.textContent = 'Save to Drive';
           } else {
             qrCardStatus.textContent = 'Sync unavailable right now.';
             qrCardStatus.className = 'qr-card-status';
             qrOpenDriveLink.hidden = true;
             qrCopyLinkBtn.hidden = true;
-            qrSaveDriveBtn.textContent = 'Save to Drive';
           }
-          qrSaveDriveBtn.disabled = !isSafeAppsScriptUrl(settings.appsScriptUrl);
         }
+
+        var residentQrUploadingIds = {};
 
         function openQrCardModal(homeId, residentId) {
           var home = homes.find(function (h) { return h.id === homeId; });
@@ -9787,6 +9779,19 @@
           renderResidentQrCanvas(home, resident, qrCardCanvas);
           refreshQrCardModalUi(home, resident);
           qrCardModal.classList.add('open');
+          if (!resident.qrUrl && isSafeAppsScriptUrl(settings.appsScriptUrl) && !residentQrUploadingIds[resident.id]) {
+            qrCardStatus.textContent = 'Saving QR pass to Google Drive...';
+            qrCardStatus.className = 'qr-card-status';
+            uploadResidentQrToDrive(home.id, resident.id).then(function (res) {
+              if (!activeQrCard || activeQrCard.homeId !== home.id || activeQrCard.residentId !== resident.id) return;
+              if (res && res.ok) {
+                showToast('QR pass saved to Google Drive', null);
+              } else {
+                qrCardStatus.textContent = (res && res.error) ? res.error : 'Could not save QR to Drive. Reopen to retry.';
+                qrCardStatus.className = 'qr-card-status is-error';
+              }
+            });
+          }
           if (gatezyLogoState !== 'loaded' && gatezyLogoState !== 'error') {
             ensureGatezyLogoLoaded().then(function (ok) {
               if (ok && activeQrCard && activeQrCard.homeId === home.id && activeQrCard.residentId === resident.id) {
@@ -9806,6 +9811,9 @@
           if (!isSafeAppsScriptUrl(url)) {
             return Promise.resolve({ ok: false, error: 'Apps Script URL not connected.' });
           }
+          if (residentQrUploadingIds[residentId]) {
+            return residentQrUploadingIds[residentId];
+          }
           var home = homes.find(function (h) { return h.id === homeId; });
           if (!home) return Promise.resolve({ ok: false, error: 'Home not found.' });
           var resList = getHomeResidents(home);
@@ -9815,7 +9823,7 @@
             return Promise.resolve({ ok: false, error: 'QR library not loaded yet. Check internet.' });
           }
 
-          return ensureGatezyLogoLoaded().then(function () {
+          var uploadPromise = ensureGatezyLogoLoaded().then(function () {
             var offCanvas = renderResidentQrCanvas(home, resident, null);
             if (!offCanvas) return { ok: false, error: 'Could not render QR image.' };
             var qrDataUrl = exportQrCanvasPngSafe(home, resident, offCanvas);
@@ -9874,7 +9882,16 @@
             .catch(function () {
               return { ok: false, error: 'Network error uploading QR to Drive.' };
             });
+          }).then(function (res) {
+            delete residentQrUploadingIds[residentId];
+            return res;
+          }, function (err) {
+            delete residentQrUploadingIds[residentId];
+            return { ok: false, error: (err && err.message) ? err.message : 'Upload failed.' };
           });
+
+          residentQrUploadingIds[residentId] = uploadPromise;
+          return uploadPromise;
         }
 
         function uploadAllMissingQrsToDrive() {
@@ -11650,21 +11667,6 @@
             showToast('QR pass downloaded', null);
           });
         });
-        qrSaveDriveBtn.addEventListener('click', function () {
-          if (!activeQrCard) return;
-          qrSaveDriveBtn.disabled = true;
-          qrCardStatus.textContent = 'Uploading QR pass to Google Drive...';
-          qrCardStatus.className = 'qr-card-status';
-          uploadResidentQrToDrive(activeQrCard.homeId, activeQrCard.residentId).then(function (res) {
-            qrSaveDriveBtn.disabled = !isSafeAppsScriptUrl(settings.appsScriptUrl);
-            if (res && res.ok) {
-              showToast('QR pass saved to Google Drive', null);
-            } else {
-              qrCardStatus.textContent = (res && res.error) ? res.error : 'Could not upload QR to Drive.';
-              qrCardStatus.className = 'qr-card-status is-error';
-            }
-          });
-        });
         qrCopyLinkBtn.addEventListener('click', function () {
           if (!activeQrCard) return;
           var home = homes.find(function (h) { return h.id === activeQrCard.homeId; });
@@ -11924,7 +11926,6 @@
         var vpDetailGrid = document.getElementById('vpDetailGrid');
         var vpDetailGenQrBtn = document.getElementById('vpDetailGenQrBtn');
         var vpDetailToggleEntryBtn = document.getElementById('vpDetailToggleEntryBtn');
-        var vpDetailDownloadPdfBtn = document.getElementById('vpDetailDownloadPdfBtn');
         var vpDetailOpenPdfLink = document.getElementById('vpDetailOpenPdfLink');
         var vpDetailEditBtn = document.getElementById('vpDetailEditBtn');
         var vpDetailDeleteBtn = document.getElementById('vpDetailDeleteBtn');
@@ -11956,11 +11957,10 @@
         var vpQrModal = document.getElementById('vpQrModal');
         var vpQrCanvas = document.getElementById('vpQrCanvas');
         var vpQrDriveStatus = document.getElementById('vpQrDriveStatus');
-        var vpQrDownloadPngBtn = document.getElementById('vpQrDownloadPngBtn');
-        var vpQrDownloadPdfBtn = document.getElementById('vpQrDownloadPdfBtn');
-        var vpQrSaveDriveBtn = document.getElementById('vpQrSaveDriveBtn');
         var vpQrOpenDriveLink = document.getElementById('vpQrOpenDriveLink');
         var vpQrWhatsappLink = document.getElementById('vpQrWhatsappLink');
+        var vpUploadingIds = {};
+        var vpUploadErrors = {};
 
         function makeVisitorPassQrPayload(passId) {
           return 'GP:VP:' + String(passId || '').trim();
@@ -12546,6 +12546,8 @@
 
           if (!wasEdit && passObj.status === 'approved') {
             openVpQrModal(passObj.id);
+          } else if (isSafeAppsScriptUrl(settings.appsScriptUrl)) {
+            uploadVisitorPassPdfToDrive(passObj.id);
           }
         }
 
@@ -12864,21 +12866,60 @@
         function refreshVpQrModalUi(pass) {
           var socName = String((settings && settings.societyName) || '').trim();
           var waPhone = normalizeWaPhone(pass.phone || pass.ownerPhone || '');
+          var hasDriveUrl = Boolean(pass.qrPdfUrl && isSafeHttpUrl(pass.qrPdfUrl));
           var msg =
             (socName ? ('Pre-Approved Gatezy Visitor Pass — ' + socName) : 'Pre-Approved Gatezy Visitor Pass') + '\n' +
             'Visitor: ' + pass.name + ' (' + (pass.type || 'Guest') + ')\n' +
             'Home: Block ' + (pass.block || '-') + ' - ' + (pass.homeNo || '-') + (pass.ownerName ? (' (' + pass.ownerName + ')') : '') + '\n' +
             'Pass ID: ' + (pass.qrCode || makeVisitorPassQrPayload(pass.id)) + '\n' +
-            (pass.qrPdfUrl ? ('Download QR Pass PDF: ' + pass.qrPdfUrl + '\n') : '') +
+            (hasDriveUrl ? ('Open QR Pass: ' + pass.qrPdfUrl + '\n') : '') +
             'Show this QR pass at the security gate for instant entry.';
-          vpQrWhatsappLink.href = waPhone ? ('https://wa.me/' + waPhone + '?text=' + encodeURIComponent(msg)) : ('https://wa.me/?text=' + encodeURIComponent(msg));
-          if (pass.qrPdfUrl && isSafeHttpUrl(pass.qrPdfUrl)) {
+          var waUrl = waPhone ? ('https://wa.me/' + waPhone + '?text=' + encodeURIComponent(msg)) : ('https://wa.me/?text=' + encodeURIComponent(msg));
+
+          if (hasDriveUrl) {
             vpQrOpenDriveLink.href = pass.qrPdfUrl;
-            vpQrOpenDriveLink.hidden = false;
-            vpQrDriveStatus.textContent = 'PDF saved in Google Drive (ready to share/download anytime).';
+            vpQrOpenDriveLink.textContent = 'Open Drive QR';
+            vpQrOpenDriveLink.setAttribute('aria-disabled', 'false');
+            vpQrOpenDriveLink.style.pointerEvents = '';
+            vpQrOpenDriveLink.style.opacity = '';
+            vpQrWhatsappLink.href = waUrl;
+            vpQrWhatsappLink.setAttribute('aria-disabled', 'false');
+            vpQrWhatsappLink.style.pointerEvents = '';
+            vpQrWhatsappLink.style.opacity = '';
+            vpQrDriveStatus.textContent = 'Saved in Google Drive. Open or share the Drive link on WhatsApp.';
+          } else if (vpUploadErrors[pass.id] && !vpUploadingIds[pass.id]) {
+            vpQrOpenDriveLink.href = '#';
+            vpQrOpenDriveLink.textContent = 'Open Drive QR';
+            vpQrOpenDriveLink.setAttribute('aria-disabled', 'true');
+            vpQrOpenDriveLink.style.pointerEvents = 'none';
+            vpQrOpenDriveLink.style.opacity = '0.55';
+            vpQrWhatsappLink.href = waUrl;
+            vpQrWhatsappLink.setAttribute('aria-disabled', 'false');
+            vpQrWhatsappLink.style.pointerEvents = '';
+            vpQrWhatsappLink.style.opacity = '';
+            vpQrDriveStatus.textContent = vpUploadErrors[pass.id] + ' Reopen pass to retry.';
+          } else if (!isSafeAppsScriptUrl(settings.appsScriptUrl)) {
+            vpQrOpenDriveLink.href = '#';
+            vpQrOpenDriveLink.textContent = 'Open Drive QR';
+            vpQrOpenDriveLink.setAttribute('aria-disabled', 'true');
+            vpQrOpenDriveLink.style.pointerEvents = 'none';
+            vpQrOpenDriveLink.style.opacity = '0.55';
+            vpQrWhatsappLink.href = waUrl;
+            vpQrWhatsappLink.setAttribute('aria-disabled', 'false');
+            vpQrWhatsappLink.style.pointerEvents = '';
+            vpQrWhatsappLink.style.opacity = '';
+            vpQrDriveStatus.textContent = 'Drive sync unavailable right now.';
           } else {
-            vpQrOpenDriveLink.hidden = true;
-            vpQrDriveStatus.textContent = 'Tap "Save PDF to Drive" to store this pass PDF in Google Drive.';
+            vpQrOpenDriveLink.href = '#';
+            vpQrOpenDriveLink.textContent = 'Saving to Drive...';
+            vpQrOpenDriveLink.setAttribute('aria-disabled', 'true');
+            vpQrOpenDriveLink.style.pointerEvents = 'none';
+            vpQrOpenDriveLink.style.opacity = '0.6';
+            vpQrWhatsappLink.href = '#';
+            vpQrWhatsappLink.setAttribute('aria-disabled', 'true');
+            vpQrWhatsappLink.style.pointerEvents = 'none';
+            vpQrWhatsappLink.style.opacity = '0.6';
+            vpQrDriveStatus.textContent = 'Auto-saving QR pass to Google Drive...';
           }
         }
 
@@ -12895,6 +12936,9 @@
               }
             });
           });
+          if (!vp.qrPdfUrl && isSafeAppsScriptUrl(settings.appsScriptUrl) && !vpUploadingIds[vp.id]) {
+            uploadVisitorPassPdfToDrive(vp.id);
+          }
         }
 
         function closeVpQrModal() {
@@ -12902,65 +12946,19 @@
           vpQrModal.classList.remove('open');
         }
 
-        function exportVpQrPngSafe(pass, canvasEl) {
-          return loadPassPhotoImageForCanvas(pass).then(function (photoImg) {
-            return ensureGatezyLogoLoaded().then(function () {
-              try {
-                renderVisitorPassQrCanvas(pass, canvasEl, photoImg, false);
-                return canvasEl.toDataURL('image/png');
-              } catch (err) {
-                renderVisitorPassQrCanvas(pass, canvasEl, null, true);
-                return canvasEl.toDataURL('image/png');
-              }
-            });
-          });
-        }
-
-        function downloadVisitorPassPng(passId) {
-          var vp = visitorPasses.find(function (x) { return x.id === passId; });
-          if (!vp) return;
-          var tmp = vpQrModal.classList.contains('open') && activeVpQrId === vp.id ? vpQrCanvas : document.createElement('canvas');
-          showToast('Preparing PNG...', null);
-          exportVpQrPngSafe(vp, tmp).then(function (pngDataUrl) {
-            var a = document.createElement('a');
-            a.download = sanitizeQrFileName(vp.name + ' - ' + vp.block + '-' + vp.homeNo + ' Pass') + '.png';
-            a.href = pngDataUrl;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            showToast('Visitor Pass PNG downloaded', null);
-          });
-        }
-
-        function downloadVisitorPassPdf(passId) {
-          var vp = visitorPasses.find(function (x) { return x.id === passId; });
-          if (!vp) return;
-          var tmp = vpQrModal.classList.contains('open') && activeVpQrId === vp.id ? vpQrCanvas : document.createElement('canvas');
-          showToast('Preparing PDF...', null);
-          exportVpQrPdfSafe(vp, tmp).then(function (pdfDataUrl) {
-            var a = document.createElement('a');
-            a.download = sanitizeQrFileName(vp.name + ' - ' + vp.block + '-' + vp.homeNo + ' Pass') + '.pdf';
-            a.href = pdfDataUrl;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            showToast('Visitor Pass PDF downloaded', null);
-          });
-        }
-
         function uploadVisitorPassPdfToDrive(passId) {
           var vp = visitorPasses.find(function (x) { return x.id === passId; });
-          if (!vp) return;
+          if (!vp) return Promise.resolve({ ok: false, error: 'Visitor pass not found.' });
           var url = settings.appsScriptUrl || '';
           if (!isSafeAppsScriptUrl(url)) {
-            showToast('Cloud sync URL not available', null);
-            return;
+            return Promise.resolve({ ok: false, error: 'Cloud sync URL not available.' });
           }
-          vpQrSaveDriveBtn.disabled = true;
-          vpQrSaveDriveBtn.textContent = 'Saving PDF...';
-          vpQrDriveStatus.textContent = 'Generating & uploading PDF to Google Drive...';
+          if (vpUploadingIds[passId]) {
+            return vpUploadingIds[passId];
+          }
+          delete vpUploadErrors[passId];
           var tmp = vpQrModal.classList.contains('open') && activeVpQrId === vp.id ? vpQrCanvas : document.createElement('canvas');
-          exportVpQrPdfSafe(vp, tmp)
+          var promise = exportVpQrPdfSafe(vp, tmp)
             .then(function (pdfDataUrl) {
               return fetch(url, {
                 method: 'POST',
@@ -12986,11 +12984,11 @@
               }).then(function (r) { return r.json().catch(function () { return null; }); });
             })
             .then(function (res) {
-              vpQrSaveDriveBtn.disabled = false;
-              vpQrSaveDriveBtn.textContent = 'Save PDF to Drive';
+              delete vpUploadingIds[passId];
               if (res && res.ok && isSafeHttpUrl(res.qrPdfUrl)) {
                 vp.qrPdfUrl = res.qrPdfUrl;
                 vp.updatedAt = res.updatedAt || new Date().toISOString();
+                delete vpUploadErrors[passId];
                 if (res.folderUrl && isSafeHttpUrl(res.folderUrl)) {
                   settings.vpFolderUrl = res.folderUrl;
                   saveSettings();
@@ -12998,21 +12996,29 @@
                 }
                 lastVpMutationAt = Date.now();
                 saveVisitorPasses();
-                refreshVpQrModalUi(vp);
+                if (activeVpQrId === vp.id) refreshVpQrModalUi(vp);
                 if (!visitorPassOverlay.hidden) renderVisitorPassList();
                 if (!vpDetailOverlay.hidden && activeVpDetailId === vp.id) renderVpDetail(vp.id);
-                showToast('PDF saved in Google Drive!', null);
-              } else {
-                vpQrDriveStatus.textContent = (res && res.error) ? res.error : 'Upload failed — redeploy Apps Script (v2.4-visitor-pass).';
-                showToast('Drive PDF upload failed', null);
+                showToast('QR pass saved in Google Drive!', null);
+                return { ok: true, qrPdfUrl: res.qrPdfUrl };
               }
+              var errMsg = (res && res.error) ? res.error : 'Upload failed — redeploy Apps Script (v2.4-visitor-pass).';
+              vpUploadErrors[passId] = errMsg;
+              if (activeVpQrId === vp.id) refreshVpQrModalUi(vp);
+              showToast('Drive upload failed', null);
+              return { ok: false, error: errMsg };
             })
             .catch(function () {
-              vpQrSaveDriveBtn.disabled = false;
-              vpQrSaveDriveBtn.textContent = 'Save PDF to Drive';
-              vpQrDriveStatus.textContent = 'Network error while uploading PDF.';
-              showToast('Upload failed — check internet', null);
+              delete vpUploadingIds[passId];
+              vpUploadErrors[passId] = 'Network error while saving to Drive.';
+              if (activeVpQrId === vp.id) refreshVpQrModalUi(vp);
+              showToast('Save to Drive failed — check internet', null);
+              return { ok: false, error: 'Network error while saving to Drive.' };
             });
+
+          vpUploadingIds[passId] = promise;
+          if (activeVpQrId === vp.id) refreshVpQrModalUi(vp);
+          return promise;
         }
 
         // Topbar Direct Single QR Scanner Button (Residents + Pre-Approved Visitor Passes)
@@ -13047,9 +13053,6 @@
         });
         vpDetailToggleEntryBtn.addEventListener('click', function () {
           if (activeVpDetailId) toggleVisitorPassEntry(activeVpDetailId, {});
-        });
-        vpDetailDownloadPdfBtn.addEventListener('click', function () {
-          if (activeVpDetailId) downloadVisitorPassPdf(activeVpDetailId);
         });
         vpDetailEditBtn.addEventListener('click', function () {
           var vp = visitorPasses.find(function (x) { return x.id === activeVpDetailId; });
@@ -13123,15 +13126,6 @@
         document.getElementById('closeVpQrModal').addEventListener('click', closeVpQrModal);
         vpQrModal.addEventListener('click', function (ev) {
           if (ev.target === vpQrModal) closeVpQrModal();
-        });
-        vpQrDownloadPngBtn.addEventListener('click', function () {
-          if (activeVpQrId) downloadVisitorPassPng(activeVpQrId);
-        });
-        vpQrDownloadPdfBtn.addEventListener('click', function () {
-          if (activeVpQrId) downloadVisitorPassPdf(activeVpQrId);
-        });
-        vpQrSaveDriveBtn.addEventListener('click', function () {
-          if (activeVpQrId) uploadVisitorPassPdfToDrive(activeVpQrId);
         });
 
         document.getElementById('chooseDirVehiclesBtn').addEventListener('click', openVehiclesOverlay);
