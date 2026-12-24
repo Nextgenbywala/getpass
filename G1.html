@@ -1009,6 +1009,384 @@
         cursor: not-allowed;
       }
 
+      /* Per-Resident Vehicle Sub-Form inside Add/Edit Home Modal */
+      .res-person-card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .res-veh-section {
+        margin-left: 36px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .res-veh-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .res-veh-title {
+        margin: 0;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .res-veh-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .res-veh-row {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1fr) 34px;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .res-veh-row .input,
+      .res-veh-row .select {
+        min-height: 36px;
+        padding: 6px 8px;
+        font-size: 13px;
+      }
+
+      .res-veh-remove-btn {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-muted);
+        cursor: pointer;
+      }
+
+      .res-veh-remove-btn:hover {
+        color: var(--danger);
+        border-color: var(--danger-border);
+        background: var(--danger-bg);
+      }
+
+      .res-veh-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        width: 100%;
+        padding-left: 14px;
+        margin-top: 2px;
+      }
+
+      .res-veh-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+      }
+
+      .res-veh-chip-type {
+        font-family: var(--font-sans);
+        color: var(--text-muted);
+      }
+
+      /* Full-Screen Homes & Vehicles Menu + Overlays */
+      #homesMenuOverlay {
+        z-index: 66;
+      }
+
+      .dir-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 67;
+        height: 100dvh;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dir-overlay[hidden] {
+        display: none;
+      }
+
+      .dir-header-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .dir-filters {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 20px;
+        flex-shrink: 0;
+      }
+
+      .dir-filters-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .dir-toolbar-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .dir-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px 20px calc(98px + env(safe-area-inset-bottom));
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .dir-inner {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .dir-panel-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .dir-panel-card .homes-table-wrap {
+        margin-top: 0;
+        border: none;
+        border-radius: 0;
+      }
+
+      .fab-add-btn {
+        position: fixed;
+        right: 22px;
+        bottom: calc(22px + env(safe-area-inset-bottom));
+        z-index: 2;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: none;
+        background: var(--primary);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
+        cursor: pointer;
+        transition: transform 140ms ease, background-color 150ms ease;
+      }
+
+      .fab-add-btn:hover {
+        background: var(--primary-hover);
+      }
+
+      .fab-add-btn:active {
+        transform: scale(0.94);
+      }
+
+      #homesModal,
+      #vehicleFormModal,
+      #homesSettingsModal {
+        z-index: 69;
+      }
+
+      .chooser-card-icon.is-vehicle {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+      }
+
+      /* Vehicles Log Cards & Type Filter */
+      .veh-type-tabs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .veh-type-tab {
+        min-height: 34px;
+        padding: 5px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text-secondary);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      }
+
+      .veh-type-tab[aria-pressed='true'] {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #ffffff;
+      }
+
+      .veh-list-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .veh-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .veh-row:last-child {
+        border-bottom: none;
+      }
+
+      .veh-row-left {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      .veh-type-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 52px;
+        padding: 4px 8px;
+        border-radius: var(--radius-sm);
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .veh-type-badge.is-car {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+      }
+
+      .veh-type-badge.is-bike {
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+      }
+
+      .veh-type-badge.is-other {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+      }
+
+      .veh-row-info {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      .veh-number {
+        font-family: var(--font-mono);
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: 0.02em;
+      }
+
+      .veh-meta {
+        margin-top: 3px;
+        font-size: 13px;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .veh-note {
+        margin-top: 3px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .veh-row-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .veh-call-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: 36px;
+        padding: 0 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--out-green-border);
+        background: var(--out-green-bg);
+        color: var(--out-green);
+        font-size: 12.5px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .veh-call-btn:hover {
+        background: #dcfce7;
+      }
+
+      .veh-modal-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .veh-modal-row {
+        display: grid;
+        grid-template-columns: 98px minmax(0, 1.15fr) minmax(0, 1fr) 36px;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .veh-modal-row .input,
+      .veh-modal-row .select {
+        min-height: 38px;
+        padding: 7px 9px;
+      }
+
       .home-res-cell-list {
         display: flex;
         flex-direction: column;
@@ -3658,6 +4036,55 @@
           -webkit-overflow-scrolling: touch;
         }
 
+        .dir-filters {
+          padding: 10px 12px;
+        }
+
+        .dir-body {
+          padding: 12px 12px calc(92px + env(safe-area-inset-bottom));
+        }
+
+        .res-veh-section {
+          margin-left: 0;
+        }
+
+        .res-veh-row {
+          grid-template-columns: 88px minmax(0, 1fr) 34px;
+        }
+
+        .res-veh-row .res-veh-note-input {
+          grid-column: 1 / -1;
+        }
+
+        .veh-modal-row {
+          grid-template-columns: 92px minmax(0, 1fr) 36px;
+        }
+
+        .veh-modal-row .veh-modal-note {
+          grid-column: 1 / -1;
+        }
+
+        .veh-row {
+          flex-wrap: wrap;
+          padding: 12px;
+          gap: 10px;
+        }
+
+        .veh-row-actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
+
+        .veh-call-btn {
+          flex: 1;
+          min-height: 40px;
+        }
+
+        .fab-add-btn {
+          right: 16px;
+          bottom: calc(18px + env(safe-area-inset-bottom));
+        }
+
         .btn-qr-xs {
           min-height: 30px;
           padding: 4px 9px;
@@ -3694,6 +4121,9 @@
         .bottom-app-bar,
         .startup-sync-bar,
         .entry-chooser-overlay,
+        .dir-overlay,
+        .vp-detail-overlay,
+        .fab-add-btn,
         .log-overlay,
         .camera-overlay,
         .qr-scan-overlay,
@@ -3766,6 +4196,531 @@
           height: 32px;
         }
       }
+      /* Direct Topbar Single QR Scanner Button */
+      .topbar-scan-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 38px;
+        padding: 0 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid #065f46;
+        background: #ecfdf5;
+        color: #065f46;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+      }
+
+      .topbar-scan-btn:hover {
+        background: #065f46;
+        color: #ffffff;
+      }
+
+      .topbar-scan-btn:active {
+        transform: scale(0.96);
+      }
+
+      /* Menu Card Icon - Visitor Pass */
+      .chooser-card-icon.is-vp {
+        background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+        color: #ffffff;
+        border: none;
+      }
+
+      /* Visitor Pass Full-Screen Overlay */
+      #visitorPassOverlay {
+        z-index: 67;
+      }
+
+      .vp-card-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .vp-row {
+        width: 100%;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+      }
+
+      .vp-row:hover {
+        border-color: #059669;
+        box-shadow: 0 6px 18px rgba(6, 78, 59, 0.08);
+      }
+
+      .vp-row:active {
+        transform: scale(0.99);
+      }
+
+      .vp-thumb {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        overflow: hidden;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #064e3b, #0f172a);
+        color: #fde68a;
+        font-size: 18px;
+        font-weight: 700;
+        border: 2px solid #d1fae5;
+      }
+
+      .vp-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .vp-row-main {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .vp-row-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .vp-row-name {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+
+      .vp-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .vp-badge.is-approved {
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+      }
+
+      .vp-badge.is-pending {
+        background: #fffbeb;
+        color: #92400e;
+        border: 1px solid #fcd34d;
+      }
+
+      .vp-badge.is-inside {
+        background: #dbeafe;
+        color: #1e40af;
+        border: 1px solid #93c5fd;
+      }
+
+      .vp-badge.is-outside {
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+      }
+
+      .vp-badge.is-pdf {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #f59e0b;
+      }
+
+      .vp-row-sub {
+        font-size: 12.5px;
+        color: var(--text-secondary);
+        margin-top: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .vp-row-meta {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* Full-Screen Visitor Pass Detail View */
+      .vp-detail-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 68;
+        display: flex;
+        flex-direction: column;
+        background: #f1f5f9;
+      }
+
+      .vp-detail-overlay[hidden] {
+        display: none;
+      }
+
+      .vp-detail-hero {
+        background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #0ea5e9 100%);
+        color: #ffffff;
+        border-radius: 18px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border: none;
+        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
+      }
+
+      .vp-detail-photo {
+        width: 92px;
+        height: 92px;
+        border-radius: 16px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.18);
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .vp-detail-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .vp-detail-hero-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .vp-detail-kicker {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 4px;
+      }
+
+      .vp-detail-name {
+        font-size: 22px;
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1.2;
+        margin: 0 0 6px;
+        word-break: break-word;
+      }
+
+      .vp-detail-home-box {
+        margin-top: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 4px solid #2563eb;
+        border-radius: var(--radius-lg);
+        padding: 14px 16px;
+      }
+
+      .vp-detail-section-title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #1d4ed8;
+        margin: 0 0 8px;
+      }
+
+      .vp-detail-home-main {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text);
+        margin: 0 0 4px;
+      }
+
+      .vp-detail-grid {
+        margin-top: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 14px 16px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .vp-detail-item.full {
+        grid-column: span 2;
+      }
+
+      .vp-detail-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+      }
+
+      .vp-detail-val {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-top: 2px;
+        word-break: break-word;
+      }
+
+      .vp-detail-actions {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .vp-btn-gold {
+        background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #0284c7 100%);
+        color: #ffffff;
+        border: none;
+        font-weight: 700;
+      }
+
+      .vp-btn-gold:hover {
+        background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 60%, #0369a1 100%);
+        color: #ffffff;
+      }
+
+      /* Visitor Pass Form Modal & Log Picker */
+      #vpFormModal {
+        z-index: 69;
+      }
+
+      #vpQrModal {
+        z-index: 79;
+      }
+
+      .vp-log-picker {
+        background: #f8fafc;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        padding: 10px 12px;
+        margin-bottom: 14px;
+      }
+
+      .vp-log-picker-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .vp-log-picker-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #065f46;
+        margin: 0;
+      }
+
+      .vp-log-results {
+        margin-top: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .vp-log-results[hidden] {
+        display: none;
+      }
+
+      .vp-log-item {
+        width: 100%;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 8px 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+
+      .vp-log-item:hover {
+        border-color: #059669;
+        background: #ecfdf5;
+      }
+
+      .vp-log-item-thumb {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #e2e8f0;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #334155;
+      }
+
+      .vp-log-item-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .vp-photo-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        padding: 10px;
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+      }
+
+      .vp-photo-preview {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #e2e8f0;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+        border: 1px solid var(--border);
+      }
+
+      .vp-photo-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .vp-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .vp-form-grid .full {
+        grid-column: span 2;
+      }
+
+      .vp-approval-toggle {
+        display: flex;
+        gap: 8px;
+      }
+
+      .vp-approval-opt {
+        flex: 1;
+        min-height: 38px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .vp-approval-opt[aria-pressed='true'][data-vp-status='approved'] {
+        background: #065f46;
+        border-color: #065f46;
+        color: #fde68a;
+      }
+
+      .vp-approval-opt[aria-pressed='true'][data-vp-status='pending'] {
+        background: #fef3c7;
+        border-color: #f59e0b;
+        color: #92400e;
+      }
+
+      /* Visitor Pass Modern Blue-Gradient QR Modal */
+      .vp-qr-canvas-wrap {
+        display: flex;
+        justify-content: center;
+        padding: 12px;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #eff6ff 0%, #e0f2fe 100%);
+        border: 1px solid #dbeafe;
+      }
+
+      #vpQrCanvas {
+        width: min(100%, 310px);
+        height: auto;
+        border-radius: 12px;
+        display: block;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+      }
+
+      @media (max-width: 899px) {
+        .topbar-scan-btn {
+          padding: 0 10px;
+          min-height: 36px;
+          font-size: 12.5px;
+        }
+
+        .vp-detail-hero {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .vp-detail-photo {
+          width: 88px;
+          height: 88px;
+        }
+
+        .vp-detail-grid,
+        .vp-detail-actions,
+        .vp-form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .vp-detail-item.full,
+        .vp-form-grid .full {
+          grid-column: span 1;
+        }
+      }
     </style>
   </head>
   <body>
@@ -3778,7 +4733,7 @@
         <button type="button" class="nav-link" data-filter="inside" aria-current="false">Inside Now</button>
         <button type="button" class="nav-link" data-filter="out" aria-current="false">Checked Out</button>
         <button type="button" class="nav-link" id="navLogBtn">Log</button>
-        <button type="button" class="nav-link" id="navHomesBtn">Homes</button>
+        <button type="button" class="nav-link" id="navHomesBtn">Menu</button>
       </nav>
 
       <div class="topbar-actions">
@@ -3790,6 +4745,19 @@
             <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
           </svg>
           <span>Repeat</span>
+        </button>
+        <button type="button" class="topbar-scan-btn" id="topQrScanBtn" aria-label="Scan Resident or Visitor Pass QR code" title="Scan QR (Resident / Visitor Pass)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+            <rect x="7" y="7" width="4" height="4" rx="0.5"></rect>
+            <rect x="13" y="13" width="4" height="4" rx="0.5"></rect>
+            <path d="M13 7h4v4"></path>
+            <path d="M7 13h4v4"></path>
+          </svg>
+          <span>Scan QR</span>
         </button>
         <button type="button" class="btn btn-primary" id="newEntryBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
@@ -3918,7 +4886,7 @@
               <div class="filter-drawer-footer" id="filterDrawerFooter">
                 <div class="filter-drawer-quick">
                   <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileRepeatBtn">Repeat</button>
-                  <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileHomesBtn">Homes</button>
+                  <button type="button" class="btn btn-secondary mobile-homes-btn" id="mobileHomesBtn">Menu</button>
                 </div>
                 <button type="button" class="btn-text" id="clearFiltersBtn" hidden>Reset</button>
               </div>
@@ -3994,13 +4962,13 @@
         </svg>
       </button>
 
-      <button type="button" class="bottom-bar-btn" id="bottomHomesBtn" aria-label="Open Homes">
+      <button type="button" class="bottom-bar-btn" id="bottomHomesBtn" aria-label="Open Menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 10.5 12 3l9 7.5"></path>
-          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
-          <path d="M9 21v-6h6v6"></path>
+          <path d="M4 6h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
         </svg>
-        <span>Homes</span>
+        <span>Menu</span>
       </button>
     </nav>
 
@@ -4565,20 +5533,394 @@
       </div>
     </div>
 
-    <!-- Homes / Owners Directory Modal -->
-    <div class="modal-backdrop" id="homesModal" role="dialog" aria-modal="true" aria-labelledby="homesModalTitle">
+    <!-- Full-Screen Menu (Homes, Vehicles, Visitor Pass) -->
+    <section class="entry-chooser-overlay" id="homesMenuOverlay" role="dialog" aria-modal="true" aria-labelledby="homesMenuTitle" hidden>
+      <div class="log-header">
+        <div class="log-title-wrap">
+          <h2 class="log-title" id="homesMenuTitle">Menu</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" id="closeHomesMenuBtn" aria-label="Close menu">
+          <span>Close</span>
+        </button>
+      </div>
+      <div class="chooser-body">
+        <div class="chooser-grid">
+          <button type="button" class="chooser-card" id="chooseDirHomesBtn">
+            <div class="chooser-card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5 12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                <path d="M9 21v-6h6v6"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="chooser-card-title">Homes</div>
+              <div class="chooser-card-desc">View blocks, flats, residents, live Inside / Outside status, QR passes, and vehicles.</div>
+            </div>
+          </button>
+
+          <button type="button" class="chooser-card" id="chooseDirVehiclesBtn">
+            <div class="chooser-card-icon is-vehicle" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.3-4.6A2 2 0 0 0 13.9 4H10a2 2 0 0 0-1.8 1.1L6 10l-2.5 1.1A2 2 0 0 0 2 13v3c0 .6.4 1 1 1h2"></path>
+                <circle cx="7" cy="17" r="2"></circle>
+                <path d="M9 17h6"></path>
+                <circle cx="17" cy="17" r="2"></circle>
+              </svg>
+            </div>
+            <div>
+              <div class="chooser-card-title">Vehicles</div>
+              <div class="chooser-card-desc">Search car or bike numbers, see which home owns a vehicle, and call instantly.</div>
+            </div>
+          </button>
+
+          <button type="button" class="chooser-card" id="chooseDirVisitorPassBtn">
+            <div class="chooser-card-icon is-vp" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <circle cx="9" cy="11" r="2.2"></circle>
+                <path d="M6.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"></path>
+                <path d="M14 9h4M14 13h4M14 16h2.5"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="chooser-card-title">Visitor Pass</div>
+              <div class="chooser-card-desc">Pre-approved passes from visitor logs with photo, unique QR PDF saved to Drive &amp; instant scan.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Screen Homes Directory Overlay (Log View + Floating + Button) -->
+    <section class="dir-overlay" id="homesOverlay" role="dialog" aria-modal="true" aria-labelledby="homesOverlayTitle" hidden>
+      <div class="log-header">
+        <div class="log-title-wrap">
+          <h2 class="log-title" id="homesOverlayTitle">Homes</h2>
+          <span class="log-count" id="homesOverlayCount">0</span>
+        </div>
+        <div class="dir-header-actions">
+          <button type="button" class="btn btn-secondary" id="openHomesSettingsBtn" style="min-height:36px; padding:6px 12px; font-size:13px;">Settings</button>
+          <button type="button" class="btn btn-secondary" id="closeHomesOverlayBtn" aria-label="Close homes directory">
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+      <div class="dir-filters">
+        <div class="dir-filters-inner">
+          <div class="dir-toolbar-row">
+            <div class="search-wrap" style="min-width:200px; flex:1 1 260px;">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="homesSearchInput" class="input search-input" placeholder="Search block, home no, resident, or vehicle no..." aria-label="Search homes directory" />
+            </div>
+            <div class="homes-qr-actions">
+              <button type="button" class="btn btn-secondary" id="uploadAllQrsBtn" style="min-height:38px; padding:6px 12px; font-size:12.5px;">Upload All QRs to Drive</button>
+              <a class="homes-qr-link" id="openQrFolderLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open QR Folder</a>
+              <span id="homesCountLabel" style="font-size:12px; color:var(--text-muted);">0 homes saved</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dir-body">
+        <div class="dir-inner">
+          <div class="dir-panel-card">
+            <div class="homes-table-wrap">
+              <table class="homes-table">
+                <thead>
+                  <tr>
+                    <th>Block</th>
+                    <th>Home No</th>
+                    <th>Residents &amp; Live Status</th>
+                    <th style="text-align:right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="homesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <p id="homesEmptyNote" style="margin:20px 0 0; font-size:13.5px; color:var(--text-muted); text-align:center;" hidden>
+            No homes added yet. Tap the + button below to add a home.
+          </p>
+        </div>
+      </div>
+      <button type="button" class="fab-add-btn" id="fabAddHomeBtn" aria-label="Add new home" title="Add Home">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </button>
+    </section>
+
+    <!-- Full-Screen Vehicles Directory Overlay (Search by Number + Call + Floating + Button) -->
+    <section class="dir-overlay" id="vehiclesOverlay" role="dialog" aria-modal="true" aria-labelledby="vehiclesOverlayTitle" hidden>
+      <div class="log-header">
+        <div class="log-title-wrap">
+          <h2 class="log-title" id="vehiclesOverlayTitle">Vehicles</h2>
+          <span class="log-count" id="vehiclesOverlayCount">0</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="closeVehiclesOverlayBtn" aria-label="Close vehicles directory">
+          <span>Close</span>
+        </button>
+      </div>
+      <div class="dir-filters">
+        <div class="dir-filters-inner">
+          <div class="search-wrap" style="min-width:0; width:100%;">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="vehiclesSearchInput" class="input search-input" placeholder="Search vehicle number (e.g. 1234 or GJ01AB1234), owner, or flat..." aria-label="Search vehicle number" />
+          </div>
+          <div class="veh-type-tabs" id="vehiclesTypeTabs" role="group" aria-label="Filter vehicles by type">
+            <button type="button" class="veh-type-tab" data-veh-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="veh-type-tab" data-veh-filter="Car" aria-pressed="false">Car</button>
+            <button type="button" class="veh-type-tab" data-veh-filter="Bike" aria-pressed="false">Bike</button>
+            <button type="button" class="veh-type-tab" data-veh-filter="Other" aria-pressed="false">Other</button>
+          </div>
+        </div>
+      </div>
+      <div class="dir-body">
+        <div class="dir-inner">
+          <div class="veh-list-card" id="vehiclesList" hidden></div>
+          <p id="vehiclesEmptyNote" style="margin:20px 0 0; font-size:13.5px; color:var(--text-muted); text-align:center;">
+            No vehicles added yet. Tap the + button below to add a vehicle.
+          </p>
+        </div>
+      </div>
+      <button type="button" class="fab-add-btn" id="fabAddVehicleBtn" aria-label="Add new vehicle" title="Add Vehicle">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </button>
+    </section>
+
+    <!-- Full-Screen Visitor Pass Directory Overlay (Pre-Approved Visitor Passes + Floating + Button) -->
+    <section class="dir-overlay" id="visitorPassOverlay" role="dialog" aria-modal="true" aria-labelledby="visitorPassOverlayTitle" hidden>
+      <div class="log-header">
+        <div class="log-title-wrap">
+          <h2 class="log-title" id="visitorPassOverlayTitle">Visitor Pass</h2>
+          <span class="log-count" id="vpOverlayCount">0</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <a class="btn btn-secondary" id="openVpFolderLink" href="#" target="_blank" rel="noopener noreferrer" hidden style="min-height:36px; padding:6px 12px; font-size:13px; text-decoration:none;">Drive PDFs</a>
+          <button type="button" class="btn btn-secondary" id="closeVisitorPassOverlayBtn" aria-label="Close Visitor Pass list">
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+      <div class="dir-body">
+        <div class="dir-inner">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+            <input type="search" id="vpSearchInput" class="input" placeholder="Search name, phone, block, home no, or purpose..." aria-label="Search visitor passes" style="flex:1; min-width:210px;" />
+            <div class="veh-type-tabs" id="vpStatusTabs" role="group" aria-label="Filter visitor passes">
+              <button type="button" class="veh-type-tab" data-vp-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="veh-type-tab" data-vp-filter="approved" aria-pressed="false">Pre-Approved</button>
+              <button type="button" class="veh-type-tab" data-vp-filter="pending" aria-pressed="false">Pending</button>
+            </div>
+          </div>
+          <div id="vpList" class="vp-card-list"></div>
+          <p class="homes-empty" id="vpEmptyNote" hidden style="padding:28px 16px; text-align:center;">
+            No visitor passes yet. Tap the <strong>+</strong> button to create one from any visitor log by name or fill the form manually.
+          </p>
+        </div>
+      </div>
+      <button type="button" class="fab-add-btn" id="fabAddVisitorPassBtn" aria-label="Create new visitor pass" title="Create Visitor Pass">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </button>
+    </section>
+
+    <!-- Full-Screen Visitor Pass Detail / ID Card View -->
+    <section class="vp-detail-overlay" id="vpDetailOverlay" role="dialog" aria-modal="true" aria-labelledby="vpDetailName" hidden>
+      <div class="log-header">
+        <div class="log-title-wrap">
+          <h2 class="log-title">Visitor ID Pass</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" id="closeVpDetailOverlayBtn" aria-label="Close visitor pass details">
+          <span>Close</span>
+        </button>
+      </div>
+      <div class="dir-body">
+        <div class="dir-inner" style="max-width:680px;">
+          <div class="vp-detail-hero">
+            <div class="vp-detail-photo" id="vpDetailPhoto">V</div>
+            <div class="vp-detail-hero-info">
+              <div class="vp-detail-kicker" id="vpDetailKicker">Pre-Approved Visitor Pass</div>
+              <h3 class="vp-detail-name" id="vpDetailName">Visitor</h3>
+              <div id="vpDetailBadges" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;"></div>
+            </div>
+          </div>
+
+          <div class="vp-detail-home-box">
+            <p class="vp-detail-section-title">Home Details</p>
+            <p class="vp-detail-home-main" id="vpDetailHomeMain">Block -</p>
+            <p id="vpDetailHomeOwner" style="margin:0; font-size:13.5px; color:var(--text-secondary);"></p>
+          </div>
+
+          <div class="vp-detail-grid" id="vpDetailGrid"></div>
+
+          <div class="vp-detail-actions">
+            <button type="button" class="btn vp-btn-gold" id="vpDetailGenQrBtn">Generate / View QR Pass</button>
+            <button type="button" class="btn btn-secondary" id="vpDetailToggleEntryBtn">Mark Entered</button>
+            <button type="button" class="btn btn-secondary" id="vpDetailDownloadPdfBtn">Download QR PDF</button>
+            <a class="btn btn-secondary" id="vpDetailOpenPdfLink" href="#" target="_blank" rel="noopener noreferrer" hidden style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Open Drive PDF</a>
+            <button type="button" class="btn btn-secondary" id="vpDetailEditBtn">Edit Pass</button>
+            <button type="button" class="btn btn-secondary" id="vpDetailDeleteBtn" style="color:var(--danger); border-color:var(--danger-border);">Delete Pass</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Create / Edit Visitor Pass Form Modal (Pick from Visitor Log by name OR full form, no vehicle no needed) -->
+    <div class="modal-backdrop" id="vpFormModal" role="dialog" aria-modal="true" aria-labelledby="vpFormModalTitle">
       <div class="modal-dialog wide">
         <div class="modal-header">
-          <h2 class="modal-title" id="homesModalTitle">Homes &amp; Owners Directory</h2>
-          <button type="button" class="btn-icon" id="closeHomesModal" aria-label="Close homes directory">
+          <h2 class="modal-title" id="vpFormModalTitle">Create Visitor Pass</h2>
+          <button type="button" class="btn-icon" id="closeVpFormModal" aria-label="Close visitor pass form">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <form id="vpForm" novalidate style="display:flex; flex-direction:column; flex:1; min-height:0;">
+          <div class="modal-body">
+            <div class="form-error" id="vpFormError" role="alert"></div>
+
+            <!-- Auto-fill from any Visitor Log by name (with stored photo & details) -->
+            <div class="vp-log-picker" id="vpLogPickerBox">
+              <div class="vp-log-picker-head">
+                <p class="vp-log-picker-title">Auto-Fill from Visitor Log (with Photo)</p>
+                <button type="button" class="btn-text" id="vpLogPickerClearBtn" hidden style="font-size:12px;">Clear</button>
+              </div>
+              <input type="search" id="vpLogSearchInput" class="input" placeholder="Search previous visitor log by name or phone..." autocomplete="off" />
+              <div id="vpLogResults" class="vp-log-results" hidden></div>
+            </div>
+
+            <!-- Stored / Captured Photo -->
+            <div class="vp-photo-row">
+              <div class="vp-photo-preview" id="vpPhotoPreview">No Photo</div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:13px; font-weight:700; color:var(--text);">Visitor Photo</div>
+                <div id="vpPhotoHint" style="font-size:12px; color:var(--text-secondary); margin:2px 0 8px;">Loaded automatically when picked from log, or upload one.</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <label class="btn btn-secondary" style="min-height:34px; padding:5px 12px; font-size:12.5px; cursor:pointer; display:inline-flex; align-items:center;">
+                    <span>Upload / Camera</span>
+                    <input type="file" id="vpPhotoFileInput" accept="image/*" capture="environment" style="display:none;" />
+                  </label>
+                  <button type="button" class="btn-text" id="vpPhotoRemoveBtn" hidden style="color:var(--danger); font-size:12.5px;">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="vp-form-grid">
+              <div class="field">
+                <label for="vpNameInput">Visitor Name <span class="req-mark">*</span></label>
+                <input type="text" id="vpNameInput" class="input" placeholder="Full name" maxlength="60" required autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="vpTypeSelect">Visitor Type</label>
+                <select id="vpTypeSelect" class="select">
+                  <option value="Guest">Guest</option>
+                  <option value="Delivery">Delivery</option>
+                  <option value="Service">Service</option>
+                  <option value="Cab">Cab</option>
+                  <option value="Staff">Staff</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vpPhoneInput">Phone Number</label>
+                <input type="tel" id="vpPhoneInput" class="input mono" placeholder="e.g. 9876543210" maxlength="20" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label>Approval Status</label>
+                <div class="vp-approval-toggle" role="group" aria-label="Pass approval status">
+                  <button type="button" class="vp-approval-opt" data-vp-status="approved" aria-pressed="true">Pre-Approved</button>
+                  <button type="button" class="vp-approval-opt" data-vp-status="pending" aria-pressed="false">Pending</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="vpBlockSelect">Block <span class="req-mark">*</span></label>
+                <select id="vpBlockSelect" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="vpHomeSelect">Home No <span class="req-mark">*</span></label>
+                <select id="vpHomeSelect" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="vpOwnerNameInput">Resident / Owner Name</label>
+                <input type="text" id="vpOwnerNameInput" class="input" placeholder="Auto-filled from Home" maxlength="60" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="vpOwnerPhoneInput">Owner Phone</label>
+                <input type="tel" id="vpOwnerPhoneInput" class="input mono" placeholder="Auto-filled from Home" maxlength="20" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="vpVisitingInput">Visiting (Person)</label>
+                <input type="text" id="vpVisitingInput" class="input" placeholder="Who are they meeting?" maxlength="60" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="vpPurposeInput">Purpose</label>
+                <input type="text" id="vpPurposeInput" class="input" placeholder="e.g. Relative, Plumber, Regular Visit" maxlength="80" autocomplete="off" />
+              </div>
+              <div class="field full">
+                <label for="vpNotesInput">Notes (optional)</label>
+                <input type="text" id="vpNotesInput" class="input" placeholder="Valid days, gate instruction, etc. (Vehicle No not required)" maxlength="180" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="cancelVpFormBtn">Cancel</button>
+            <button type="submit" class="btn vp-btn-gold" id="saveVpFormBtn">Save Visitor Pass</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Special Dark-Emerald & Gold Visitor Pass QR Modal (Download PDF + Save PDF to Drive + WhatsApp) -->
+    <div class="modal-backdrop" id="vpQrModal" role="dialog" aria-modal="true" aria-labelledby="vpQrModalTitle">
+      <div class="modal-dialog" style="max-width:440px;">
+        <div class="modal-header">
+          <h2 class="modal-title" id="vpQrModalTitle">Pre-Approved Visitor QR</h2>
+          <button type="button" class="btn-icon" id="closeVpQrModal" aria-label="Close visitor QR pass">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12"></path>
             </svg>
           </button>
         </div>
         <div class="modal-body">
-          <div class="form-error" id="homeFormError" role="alert"></div>
-          <form id="homeForm" novalidate>
+          <div class="vp-qr-canvas-wrap">
+            <canvas id="vpQrCanvas" width="1080" height="1720"></canvas>
+          </div>
+          <p id="vpQrDriveStatus" style="margin:10px 0 0; font-size:12.5px; color:var(--text-secondary); text-align:center;"></p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+            <button type="button" class="btn vp-btn-gold" id="vpQrDownloadPngBtn">Download PNG</button>
+            <button type="button" class="btn btn-secondary" id="vpQrDownloadPdfBtn">Download PDF</button>
+            <button type="button" class="btn btn-secondary" id="vpQrSaveDriveBtn">Save PDF to Drive</button>
+            <a class="btn btn-whatsapp" id="vpQrWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Share WhatsApp</a>
+            <a class="btn btn-secondary" id="vpQrOpenDriveLink" href="#" target="_blank" rel="noopener noreferrer" hidden style="grid-column:span 2; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Open Drive PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add / Edit Home Form Modal (Opened via + button or Edit in Homes Overlay) -->
+    <div class="modal-backdrop" id="homesModal" role="dialog" aria-modal="true" aria-labelledby="homesModalTitle">
+      <div class="modal-dialog wide">
+        <div class="modal-header">
+          <h2 class="modal-title" id="homesModalTitle">Add Home</h2>
+          <button type="button" class="btn-icon" id="closeHomesModal" aria-label="Close home form">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <form id="homeForm" novalidate style="display:flex; flex-direction:column; flex:1; min-height:0;">
+          <div class="modal-body">
+            <div class="form-error" id="homeFormError" role="alert"></div>
             <div class="home-form-grid">
               <div class="field">
                 <label for="homeBlockInput">Block <span class="req-mark">*</span></label>
@@ -4591,52 +5933,89 @@
             </div>
             <div class="res-form-box">
               <div class="res-form-head">
-                <p class="res-form-title">Residents &amp; WhatsApp Numbers</p>
+                <p class="res-form-title">Residents, WhatsApp Numbers &amp; Vehicles</p>
                 <button type="button" class="btn-mini" id="addHomeResidentBtn">+ Add Person</button>
               </div>
               <div id="homeResidentsRows" class="res-form-rows"></div>
             </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap;">
-              <div class="field-inline">
-                <label for="countryCodeInput" style="font-size:12px; font-weight:600; color:var(--text-secondary); white-space:nowrap;">Default Country Code</label>
-                <input type="text" id="countryCodeInput" class="input mono" style="width:76px; min-height:36px; padding:6px 8px;" value="91" maxlength="5" inputmode="numeric" />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="cancelHomeEditBtn" hidden>Cancel</button>
+            <button type="button" class="btn btn-secondary" id="doneHomesBtn">Close</button>
+            <button type="submit" class="btn btn-primary" id="saveHomeBtn">Add Home</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add / Edit Vehicle Modal (Opened via + button or Edit in Vehicles Overlay) -->
+    <div class="modal-backdrop" id="vehicleFormModal" role="dialog" aria-modal="true" aria-labelledby="vehicleFormModalTitle">
+      <div class="modal-dialog wide">
+        <div class="modal-header">
+          <h2 class="modal-title" id="vehicleFormModalTitle">Add Vehicle</h2>
+          <button type="button" class="btn-icon" id="closeVehicleFormModal" aria-label="Close vehicle form">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <form id="vehicleForm" novalidate style="display:flex; flex-direction:column; flex:1; min-height:0;">
+          <div class="modal-body">
+            <div class="form-error" id="vehicleFormError" role="alert"></div>
+            <div class="res-select-grid">
+              <div class="field">
+                <label for="vehBlockSelect">Block <span class="req-mark">*</span></label>
+                <select id="vehBlockSelect" class="select">
+                  <option value="">Select block</option>
+                </select>
               </div>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn btn-secondary" id="cancelHomeEditBtn" hidden style="min-height:36px;">Cancel Edit</button>
-                <button type="submit" class="btn btn-primary" id="saveHomeBtn" style="min-height:36px;">Add Home</button>
+              <div class="field">
+                <label for="vehHomeSelect">Home / Flat No <span class="req-mark">*</span></label>
+                <select id="vehHomeSelect" class="select" disabled>
+                  <option value="">Select block first</option>
+                </select>
               </div>
             </div>
-          </form>
-
-          <div class="homes-bar">
-            <input type="search" id="homesSearchInput" class="input" style="max-width:260px; min-height:36px;" placeholder="Filter block, home no, or resident..." aria-label="Search homes directory" />
-            <div class="homes-qr-actions">
-              <button type="button" class="btn btn-secondary" id="uploadAllQrsBtn" style="min-height:36px; padding:6px 12px; font-size:12.5px;">Upload All QRs to Drive</button>
-              <a class="homes-qr-link" id="openQrFolderLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open QR Folder</a>
-              <span id="homesCountLabel" style="font-size:12px; color:var(--text-muted);">0 homes saved</span>
+            <div class="field full" style="margin-bottom:14px;">
+              <label for="vehResidentSelect">Owner / Resident <span class="req-mark">*</span></label>
+              <select id="vehResidentSelect" class="select" disabled>
+                <option value="">Select home first</option>
+              </select>
+            </div>
+            <div class="res-form-box">
+              <div class="res-form-head">
+                <p class="res-form-title">Vehicle Details</p>
+                <button type="button" class="btn-mini" id="addVehModalRowBtn">+ Add Vehicle</button>
+              </div>
+              <div id="vehModalRows" class="veh-modal-rows"></div>
             </div>
           </div>
-
-          <div class="homes-table-wrap">
-            <table class="homes-table">
-              <thead>
-                <tr>
-                  <th>Block</th>
-                  <th>Home No</th>
-                  <th>Residents &amp; Live Status</th>
-                  <th style="text-align:right;">Action</th>
-                </tr>
-              </thead>
-              <tbody id="homesTbody"></tbody>
-            </table>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="deleteVehicleBtn" hidden style="color:var(--danger); border-color:var(--danger-border); margin-right:auto;">Delete</button>
+            <button type="button" class="btn btn-secondary" id="cancelVehicleFormBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveVehicleFormBtn">Save Vehicle</button>
           </div>
-          <p id="homesEmptyNote" style="margin:14px 0 0; font-size:13px; color:var(--text-muted); text-align:center;" hidden>
-            No homes added yet. Add Block, Home No, and owner WhatsApp number above.
-          </p>
+        </form>
+      </div>
+    </div>
 
-          <hr class="form-section-divider" style="margin-top:20px;" />
-
+    <!-- Homes & QR Pass Settings Modal -->
+    <div class="modal-backdrop" id="homesSettingsModal" role="dialog" aria-modal="true" aria-labelledby="homesSettingsTitle">
+      <div class="modal-dialog small">
+        <div class="modal-header">
+          <h2 class="modal-title" id="homesSettingsTitle">Settings</h2>
+          <button type="button" class="btn-icon" id="closeHomesSettingsBtn" aria-label="Close settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
           <div class="field full" style="margin-bottom:14px;">
+            <label for="countryCodeInput">Default Country Code (for WhatsApp)</label>
+            <input type="text" id="countryCodeInput" class="input mono" style="max-width:120px; min-height:38px;" value="91" maxlength="5" inputmode="numeric" />
+          </div>
+          <div class="field full">
             <label for="societyNameInput">Society Name (shown on QR Gate Pass below logo)</label>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <input
@@ -4651,29 +6030,9 @@
               <button type="button" class="btn btn-secondary" id="saveSocietyNameBtn" style="min-height:38px;">Save Name</button>
             </div>
           </div>
-
-          <div class="field full">
-            <label for="appsScriptUrlInput">Google Sheet &amp; Drive Apps Script URL (optional)</label>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <input
-                type="url"
-                id="appsScriptUrlInput"
-                class="input mono"
-                style="flex:1; min-width:220px; min-height:38px;"
-                placeholder="https://script.google.com/macros/s/.../exec"
-                maxlength="500"
-                autocomplete="off"
-              />
-              <button type="button" class="btn btn-secondary" id="saveAppsScriptBtn" style="min-height:38px;">Save URL</button>
-              <button type="button" class="btn btn-secondary" id="testAppsScriptBtn" style="min-height:38px;">Test</button>
-            </div>
-            <p id="appsScriptNote" style="margin:6px 0 0; font-size:12px; color:var(--text-muted);">
-              Saves photos to your Drive folder with a public link and logs all rows to your Google Sheet.
-            </p>
-          </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-primary" id="doneHomesBtn">Done</button>
+          <button type="button" class="btn btn-primary" id="doneHomesSettingsBtn">Done</button>
         </div>
       </div>
     </div>
@@ -4818,16 +6177,27 @@
         var STORAGE_KEY = 'gatepass_visitor_register_v1';
         var HOMES_STORAGE_KEY = 'gatepass_homes_v1';
         var RESIDENT_LOGS_STORAGE_KEY = 'gatepass_resident_logs_v1';
+        var VISITOR_PASSES_STORAGE_KEY = 'gatepass_visitor_passes_v1';
         var SETTINGS_STORAGE_KEY = 'gatepass_settings_v1';
         var DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzsHOpGI07e4DbA1M84OmjcGxE0QI1fZpveoxNgWRjJwMPdqw1mz1_PV0lgNTHctPkD/exec';
         var entries = [];
         var homes = [];
         var residentLogs = [];
+        var visitorPasses = [];
+        var deletedVpIds = {};
+        var lastVpMutationAt = 0;
+        var activeVpFilter = 'all';
+        var editingVpId = null;
+        var activeVpDetailId = null;
+        var activeVpQrId = null;
+        var vpFormPhotoData = '';
+        var vpFormPhotoUrl = '';
+        var vpFormStatus = 'approved';
         var selectedOwnerResidentId = '';
         var activeWaPickerEntryId = null;
-        var settings = { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', societyName: '' };
-        var GATEZY_LOGO_URL = 'Gatezy.webp';
-        var GATEZY_LOGO_FALLBACK_URL = 'Gatezy.webp';
+        var settings = { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', vpFolderUrl: '', societyName: '' };
+        var GATEZY_LOGO_URL = '/assets/aistudio/Gatezy_6dd793f8.webp';
+        var GATEZY_LOGO_FALLBACK_URL = 'Gatezy.WEBP';
         var gatezyLogoImg = null;
         var gatezyLogoState = 'idle'; // idle | loading | loaded | error
         var gatezyLogoWaiters = [];
@@ -5002,7 +6372,19 @@
         var logDetailFooter = document.getElementById('logDetailFooter');
         var activeLogDetailId = null;
         var activeResDetailKey = null;
+        var homesMenuOverlay = document.getElementById('homesMenuOverlay');
+        var homesOverlay = document.getElementById('homesOverlay');
+        var homesOverlayCount = document.getElementById('homesOverlayCount');
+        var vehiclesOverlay = document.getElementById('vehiclesOverlay');
+        var vehiclesOverlayCount = document.getElementById('vehiclesOverlayCount');
+        var vehiclesSearchInput = document.getElementById('vehiclesSearchInput');
+        var vehiclesTypeTabs = document.getElementById('vehiclesTypeTabs');
+        var vehiclesList = document.getElementById('vehiclesList');
+        var vehiclesEmptyNote = document.getElementById('vehiclesEmptyNote');
+        var activeVehicleTypeFilter = 'all';
+        var homesSettingsModal = document.getElementById('homesSettingsModal');
         var homesModal = document.getElementById('homesModal');
+        var homesModalTitle = document.getElementById('homesModalTitle');
         var homeForm = document.getElementById('homeForm');
         var homeFormError = document.getElementById('homeFormError');
         var homeBlockInput = document.getElementById('homeBlockInput');
@@ -5016,10 +6398,18 @@
         var homesCountLabel = document.getElementById('homesCountLabel');
         var homesTbody = document.getElementById('homesTbody');
         var homesEmptyNote = document.getElementById('homesEmptyNote');
-        var appsScriptUrlInput = document.getElementById('appsScriptUrlInput');
-        var saveAppsScriptBtn = document.getElementById('saveAppsScriptBtn');
-        var testAppsScriptBtn = document.getElementById('testAppsScriptBtn');
-        var appsScriptNote = document.getElementById('appsScriptNote');
+        var vehicleFormModal = document.getElementById('vehicleFormModal');
+        var vehicleFormModalTitle = document.getElementById('vehicleFormModalTitle');
+        var vehicleForm = document.getElementById('vehicleForm');
+        var vehicleFormError = document.getElementById('vehicleFormError');
+        var vehBlockSelect = document.getElementById('vehBlockSelect');
+        var vehHomeSelect = document.getElementById('vehHomeSelect');
+        var vehResidentSelect = document.getElementById('vehResidentSelect');
+        var addVehModalRowBtn = document.getElementById('addVehModalRowBtn');
+        var vehModalRows = document.getElementById('vehModalRows');
+        var deleteVehicleBtn = document.getElementById('deleteVehicleBtn');
+        var saveVehicleFormBtn = document.getElementById('saveVehicleFormBtn');
+        var editingVehicleContext = null;
 
         var directWaAnchor = document.getElementById('directWaAnchor');
 
@@ -5190,6 +6580,79 @@
           return 'GP:R:' + String(residentId || '').trim();
         }
 
+        function normalizeVehicleType(val) {
+          var s = String(val || '').trim().toLowerCase();
+          if (!s) return 'Bike';
+          if (s === 'car' || s === 'four wheeler') return 'Car';
+          if (s === 'bike' || s === 'two wheeler' || s === 'scooter' || s === 'motorcycle') return 'Bike';
+          return 'Other';
+        }
+
+        function normalizeVehicleNumber(val) {
+          return String(val || '').trim().toUpperCase().replace(/\s+/g, ' ').slice(0, 30);
+        }
+
+        function makeVehicleSearchKey(val) {
+          return String(val || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        }
+
+        function normalizeVehiclesList(rawList, residentId) {
+          if (!Array.isArray(rawList) || rawList.length === 0) return [];
+          var out = [];
+          var seen = {};
+          for (var i = 0; i < rawList.length; i++) {
+            var v = rawList[i];
+            if (!v) continue;
+            var num = normalizeVehicleNumber(v.number || v.vehicleNo || '');
+            if (!num) continue;
+            var key = makeVehicleSearchKey(num);
+            if (key && seen[key]) continue;
+            if (key) seen[key] = true;
+            out.push({
+              id: String(v.id || ('v_' + String(residentId || 'r') + '_' + i)).trim(),
+              type: normalizeVehicleType(v.type || v.kind),
+              number: num,
+              note: String(v.note || '').trim().slice(0, 120),
+            });
+          }
+          return out;
+        }
+
+        function mergeVehiclesList(baseList, incomingList, residentId) {
+          var merged = [];
+          var byId = {};
+          var byKey = {};
+          function add(v) {
+            if (!v) return;
+            var num = normalizeVehicleNumber(v.number || v.vehicleNo || '');
+            if (!num) return;
+            var id = String(v.id || '').trim();
+            var key = makeVehicleSearchKey(num);
+            var idx = (id && byId[id] !== undefined) ? byId[id] : (key && byKey[key] !== undefined ? byKey[key] : undefined);
+            if (idx === undefined) {
+              var pos = merged.length;
+              var newId = id || ('v_' + String(residentId || 'r') + '_' + pos);
+              if (id) byId[id] = pos;
+              if (key) byKey[key] = pos;
+              merged.push({
+                id: newId,
+                type: normalizeVehicleType(v.type || v.kind),
+                number: num,
+                note: String(v.note || '').trim().slice(0, 120),
+              });
+            } else {
+              var prev = merged[idx];
+              if (!prev.note && v.note) prev.note = String(v.note).trim().slice(0, 120);
+              if (v.type) prev.type = normalizeVehicleType(v.type);
+            }
+          }
+          var b = Array.isArray(baseList) ? baseList : [];
+          var inc = Array.isArray(incomingList) ? incomingList : [];
+          for (var i = 0; i < b.length; i++) add(b[i]);
+          for (var j = 0; j < inc.length; j++) add(inc[j]);
+          return merged;
+        }
+
         function getHomeResidents(home) {
           if (!home) return [];
           if (Array.isArray(home.residents) && home.residents.length > 0) {
@@ -5205,6 +6668,7 @@
                   lastMovedAt: r.lastMovedAt || '',
                   qrCode: String(r.qrCode || makeResidentQrPayload(rId)).trim(),
                   qrUrl: isSafeHttpUrl(r.qrUrl) ? String(r.qrUrl).trim() : '',
+                  vehicles: normalizeVehiclesList(r.vehicles, rId),
                 };
               });
           }
@@ -5219,6 +6683,7 @@
                 lastMovedAt: '',
                 qrCode: makeResidentQrPayload(fallbackId),
                 qrUrl: '',
+                vehicles: [],
               },
             ];
           }
@@ -5307,6 +6772,7 @@
                   if (!prev.qrUrl && isSafeHttpUrl(r.qrUrl)) {
                     prev.qrUrl = String(r.qrUrl).trim();
                   }
+                  prev.vehicles = mergeVehiclesList(prev.vehicles, r.vehicles, prev.id);
                 }
               });
               if (group.residents.length > 0) {
@@ -5371,19 +6837,20 @@
         function loadSettings() {
           try {
             var raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
-            if (!raw) return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', societyName: '' };
+            if (!raw) return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', vpFolderUrl: '', societyName: '' };
             var parsed = JSON.parse(raw);
-            var url = parsed && typeof parsed.appsScriptUrl === 'string' ? parsed.appsScriptUrl.trim() : '';
             var folderUrl = parsed && typeof parsed.qrFolderUrl === 'string' ? parsed.qrFolderUrl.trim() : '';
+            var vpFolder = parsed && typeof parsed.vpFolderUrl === 'string' ? parsed.vpFolderUrl.trim() : '';
             var socName = parsed && typeof parsed.societyName === 'string' ? parsed.societyName.trim().slice(0, 60) : '';
             return {
               countryCode: String((parsed && parsed.countryCode) || '91').replace(/\D/g, '') || '91',
-              appsScriptUrl: isSafeAppsScriptUrl(url) ? url : DEFAULT_APPS_SCRIPT_URL,
+              appsScriptUrl: DEFAULT_APPS_SCRIPT_URL,
               qrFolderUrl: isSafeHttpUrl(folderUrl) ? folderUrl : '',
+              vpFolderUrl: isSafeHttpUrl(vpFolder) ? vpFolder : '',
               societyName: socName,
             };
           } catch (err) {
-            return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', societyName: '' };
+            return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', vpFolderUrl: '', societyName: '' };
           }
         }
 
@@ -7946,7 +9413,7 @@
           if (!logOverlay.hidden && activeLogTab === 'residents') {
             renderResidentLogOverlay();
           }
-          if (homesModal.classList.contains('open')) {
+          if (!homesOverlay.hidden) {
             renderHomesTable();
           }
           render();
@@ -8275,7 +9742,7 @@
             qrCopyLinkBtn.hidden = true;
             qrSaveDriveBtn.textContent = 'Save to Drive';
           } else {
-            qrCardStatus.textContent = 'Connect Apps Script URL in Homes to save QRs in Drive.';
+            qrCardStatus.textContent = 'Sync unavailable right now.';
             qrCardStatus.className = 'qr-card-status';
             qrOpenDriveLink.hidden = true;
             qrCopyLinkBtn.hidden = true;
@@ -8375,7 +9842,7 @@
                 saveSettings();
               }
               updateQrFolderUi();
-              if (homesModal.classList.contains('open')) renderHomesTable();
+              if (!homesOverlay.hidden) renderHomesTable();
               if (residentEntryModal.classList.contains('open')) renderResidentEntryPersons();
               return { ok: true, qrUrl: data.qrUrl, folderUrl: data.folderUrl || '' };
             })
@@ -8553,10 +10020,40 @@
           }
           qrLastScanMap[payload] = nowMs;
 
+          // 1. Check if this is a Pre-Approved Visitor Pass QR (GP:VP:<id>)
+          if (payload.indexOf('GP:VP:') === 0) {
+            var vpMatch = findVisitorPassByQrPayload(payload);
+            if (!vpMatch) {
+              triggerScanVibrate(true);
+              showQrScanResult('error', 'Unknown Visitor Pass', 'Not found in Visitor Passes', 'Check pass list & sync', null);
+              return;
+            }
+            if (vpMatch.status !== 'approved') {
+              triggerScanVibrate(true);
+              showQrScanResult('error', vpMatch.name, 'Block ' + vpMatch.block + ' · Home ' + vpMatch.homeNo, 'Pass is PENDING approval', null);
+              return;
+            }
+            var vpOutcome = toggleVisitorPassEntry(vpMatch.id, { silentToast: true });
+            if (!vpOutcome) return;
+            var isEntered = vpOutcome.action === 'inside';
+            triggerScanVibrate(false);
+            playScanBeep(isEntered);
+            showQrScanResult(
+              isEntered ? 'inside' : 'outside',
+              vpOutcome.pass.name,
+              'Visitor Pass · Block ' + vpOutcome.pass.block + ' - ' + vpOutcome.pass.homeNo + ' · ' + formatTime(vpOutcome.time).toUpperCase(),
+              isEntered ? 'Visitor ENTERED (Pre-Approved)' : 'Visitor CHECKED OUT',
+              { kind: 'vp', passId: vpOutcome.pass.id, flipTo: isEntered ? 'outside' : 'inside', entryId: vpOutcome.entry.id }
+            );
+            qrScanHint.textContent = 'Ready for next QR code';
+            return;
+          }
+
+          // 2. Otherwise check Resident QR (GP:R:<id>)
           var match = findResidentByQrPayload(payload);
           if (!match) {
             triggerScanVibrate(true);
-            showQrScanResult('error', 'Unknown QR Code', 'Not found in Homes directory', 'Please scan a Gatezy Resident QR', null);
+            showQrScanResult('error', 'Unknown QR Code', 'Not found in Homes or Visitor Passes', 'Scan a valid Gatezy QR pass', null);
             return;
           }
 
@@ -8573,7 +10070,7 @@
             result.resident.name,
             'Block ' + result.home.block + ' · Home ' + result.home.homeNo + ' · ' + formatTime(result.time).toUpperCase(),
             'Counted as ' + (isIn ? 'INSIDE' : 'OUTSIDE'),
-            { homeId: result.home.id, residentId: result.resident.id, flipTo: prevStatus }
+            { kind: 'res', homeId: result.home.id, residentId: result.resident.id, flipTo: prevStatus }
           );
           qrScanHint.textContent = 'Ready for next QR code';
         }
@@ -8736,46 +10233,121 @@
           waPickerModal.classList.remove('open');
         }
 
-        // Homes Directory Modal Logic (Multiple Residents per Home)
+        // Homes Menu, Full-Screen Homes Log, Full-Screen Vehicles Log & Multiple Vehicles per Resident
+        function appendResidentVehicleRow(container, vData) {
+          if (!container) return;
+          var d = vData || {};
+          var typeVal = normalizeVehicleType(d.type);
+          var row = document.createElement('div');
+          row.className = 'res-veh-row';
+          row.setAttribute('data-veh-id', d.id || '');
+          row.innerHTML =
+            '<select class="select res-veh-type-input" aria-label="Vehicle type">' +
+            '<option value="Bike"' + (typeVal === 'Bike' ? ' selected' : '') + '>Bike</option>' +
+            '<option value="Car"' + (typeVal === 'Car' ? ' selected' : '') + '>Car</option>' +
+            '<option value="Other"' + (typeVal === 'Other' ? ' selected' : '') + '>Other</option>' +
+            '</select>' +
+            '<input type="text" class="input mono res-veh-num-input" placeholder="Vehicle no (e.g. GJ01AB1234)" maxlength="30" autocomplete="off" value="' + escapeHtml(d.number || '') + '" />' +
+            '<input type="text" class="input res-veh-note-input" placeholder="Note (optional)" maxlength="120" autocomplete="off" value="' + escapeHtml(d.note || '') + '" />' +
+            '<button type="button" class="res-veh-remove-btn" title="Remove vehicle" aria-label="Remove vehicle">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>' +
+            '</button>';
+          container.appendChild(row);
+        }
+
         function appendHomeResidentRow(data) {
           var rowData = data || {};
-          var row = document.createElement('div');
-          row.className = 'res-form-row';
-          row.setAttribute('data-res-id', rowData.id || '');
-          row.setAttribute('data-status', normalizeResidentStatus(rowData.status));
-          row.setAttribute('data-last-moved', rowData.lastMovedAt || '');
-          row.setAttribute('data-qr-code', rowData.qrCode || '');
-          row.setAttribute('data-qr-url', rowData.qrUrl || '');
+          var card = document.createElement('div');
+          card.className = 'res-person-card';
+          card.setAttribute('data-res-id', rowData.id || '');
+          card.setAttribute('data-status', normalizeResidentStatus(rowData.status));
+          card.setAttribute('data-last-moved', rowData.lastMovedAt || '');
+          card.setAttribute('data-qr-code', rowData.qrCode || '');
+          card.setAttribute('data-qr-url', rowData.qrUrl || '');
 
-          row.innerHTML =
+          card.innerHTML =
+            '<div class="res-form-row">' +
             '<span class="res-row-index"></span>' +
             '<input type="text" class="input res-name-input" placeholder="Person name (e.g. Mr. Patel)" maxlength="80" autocomplete="off" value="' + escapeHtml(rowData.name || '') + '" />' +
             '<input type="tel" class="input mono res-phone-input" placeholder="WhatsApp no" maxlength="20" inputmode="tel" autocomplete="off" value="' + escapeHtml(rowData.phone || '') + '" />' +
             '<button type="button" class="res-remove-btn" title="Remove person" aria-label="Remove person">' +
             '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>' +
-            '</button>';
+            '</button>' +
+            '</div>' +
+            '<div class="res-veh-section">' +
+            '<div class="res-veh-head">' +
+            '<p class="res-veh-title">Vehicles (Car / Bike / Other)</p>' +
+            '<button type="button" class="btn-mini res-add-veh-btn">+ Add Vehicle</button>' +
+            '</div>' +
+            '<div class="res-veh-rows"></div>' +
+            '</div>';
 
-          homeResidentsRows.appendChild(row);
+          var vehContainer = card.querySelector('.res-veh-rows');
+          var existingVehicles = normalizeVehiclesList(rowData.vehicles, rowData.id || 'r');
+          existingVehicles.forEach(function (v) {
+            appendResidentVehicleRow(vehContainer, v);
+          });
+
+          homeResidentsRows.appendChild(card);
           syncHomeResidentRowNumbers();
         }
 
         function syncHomeResidentRowNumbers() {
-          var rows = homeResidentsRows.querySelectorAll('.res-form-row');
-          for (var i = 0; i < rows.length; i++) {
-            var idxEl = rows[i].querySelector('.res-row-index');
-            var remBtn = rows[i].querySelector('.res-remove-btn');
+          var cards = homeResidentsRows.querySelectorAll('.res-person-card');
+          for (var i = 0; i < cards.length; i++) {
+            var idxEl = cards[i].querySelector('.res-row-index');
+            var remBtn = cards[i].querySelector('.res-remove-btn');
             if (idxEl) idxEl.textContent = String(i + 1) + '.';
-            if (remBtn) remBtn.disabled = rows.length <= 1;
+            if (remBtn) remBtn.disabled = cards.length <= 1;
           }
+        }
+
+        function getAllVehicles() {
+          var list = [];
+          homes.forEach(function (h) {
+            var resList = getHomeResidents(h);
+            resList.forEach(function (r) {
+              var vList = normalizeVehiclesList(r.vehicles, r.id);
+              vList.forEach(function (v) {
+                list.push({
+                  homeId: h.id,
+                  block: h.block,
+                  homeNo: h.homeNo,
+                  residentId: r.id,
+                  residentName: r.name,
+                  phone: r.phone,
+                  vehicleId: v.id,
+                  type: normalizeVehicleType(v.type),
+                  number: v.number,
+                  note: v.note || '',
+                });
+              });
+            });
+          });
+          return list.sort(function (a, b) {
+            var bc = String(a.block || '').localeCompare(String(b.block || ''), undefined, { numeric: true });
+            if (bc !== 0) return bc;
+            var hc = String(a.homeNo || '').localeCompare(String(b.homeNo || ''), undefined, { numeric: true });
+            if (hc !== 0) return hc;
+            return String(a.number || '').localeCompare(String(b.number || ''), undefined, { numeric: true });
+          });
         }
 
         function renderHomesTable() {
           var q = homesSearchInput.value.trim().toLowerCase();
+          var qVeh = makeVehicleSearchKey(q);
           var filtered = homes
             .filter(function (h) {
               if (!q) return true;
-              var resText = getHomeResidents(h).map(function (r) { return r.name + ' ' + r.phone; }).join(' ');
-              return [h.block, h.homeNo, h.ownerName, h.phone, resText].join(' ').toLowerCase().indexOf(q) !== -1;
+              var resList = getHomeResidents(h);
+              var resText = resList.map(function (r) {
+                var vehText = (r.vehicles || []).map(function (v) {
+                  return v.number + ' ' + makeVehicleSearchKey(v.number) + ' ' + v.type + ' ' + (v.note || '');
+                }).join(' ');
+                return r.name + ' ' + r.phone + ' ' + vehText;
+              }).join(' ');
+              var hay = [h.block, h.homeNo, h.ownerName, h.phone, resText].join(' ').toLowerCase();
+              return hay.indexOf(q) !== -1 || (qVeh.length >= 2 && makeVehicleSearchKey(resText).indexOf(qVeh) !== -1);
             })
             .sort(function (a, b) {
               var bc = a.block.localeCompare(b.block, undefined, { numeric: true });
@@ -8784,9 +10356,13 @@
             });
 
           homesCountLabel.textContent = homes.length + (homes.length === 1 ? ' home saved' : ' homes saved');
+          if (homesOverlayCount) homesOverlayCount.textContent = String(homes.length);
           if (filtered.length === 0) {
             homesTbody.innerHTML = '';
             homesEmptyNote.hidden = false;
+            homesEmptyNote.textContent = homes.length === 0
+              ? 'No homes added yet. Tap the + button below to add a home.'
+              : 'No matching homes found.';
             return;
           }
           homesEmptyNote.hidden = true;
@@ -8798,6 +10374,15 @@
               resHtml += '<span class="sub-note">—</span>';
             } else {
               resList.forEach(function (r, idx) {
+                var vList = Array.isArray(r.vehicles) ? r.vehicles : [];
+                var vehChips = '';
+                if (vList.length > 0) {
+                  vehChips = '<div class="res-veh-chips">';
+                  vList.forEach(function (v) {
+                    vehChips += '<span class="res-veh-chip"><span class="res-veh-chip-type">' + escapeHtml(v.type) + '</span>' + escapeHtml(v.number) + '</span>';
+                  });
+                  vehChips += '</div>';
+                }
                 resHtml +=
                   '<div class="home-res-cell-item">' +
                   '<strong>' + escapeHtml((idx + 1) + '. ' + r.name) + '</strong>' +
@@ -8806,6 +10391,7 @@
                   (r.status === 'inside' ? 'Inside' : 'Outside') +
                   '</span>' +
                   '<button type="button" class="btn-qr-xs' + (r.qrUrl ? ' is-saved' : '') + '" data-home-action="qr" data-home-id="' + escapeHtml(h.id) + '" data-res-id="' + escapeHtml(r.id) + '" title="' + (r.qrUrl ? 'View QR (Saved in Drive)' : 'View / Upload QR') + '">QR</button>' +
+                  vehChips +
                   '</div>';
               });
             }
@@ -8830,37 +10416,98 @@
           updateQrFolderUi();
         }
 
+        function renderVehiclesList() {
+          if (!vehiclesList || !vehiclesEmptyNote) return;
+          var all = getAllVehicles();
+          if (vehiclesOverlayCount) vehiclesOverlayCount.textContent = String(all.length);
+          var rawQ = vehiclesSearchInput ? vehiclesSearchInput.value.trim().toLowerCase() : '';
+          var cleanQ = makeVehicleSearchKey(rawQ);
+          var filtered = all.filter(function (v) {
+            if (activeVehicleTypeFilter !== 'all' && v.type !== activeVehicleTypeFilter) return false;
+            if (!rawQ) return true;
+            var numKey = makeVehicleSearchKey(v.number);
+            if (cleanQ && numKey.indexOf(cleanQ) !== -1) return true;
+            var hay = [v.number, v.type, v.note, v.residentName, v.phone, v.block, v.homeNo, 'block ' + v.block, v.block + '-' + v.homeNo].join(' ').toLowerCase();
+            return hay.indexOf(rawQ) !== -1;
+          });
+
+          if (filtered.length === 0) {
+            vehiclesList.hidden = true;
+            vehiclesList.innerHTML = '';
+            vehiclesEmptyNote.hidden = false;
+            vehiclesEmptyNote.textContent = all.length === 0
+              ? 'No vehicles added yet. Tap the + button below to add a vehicle.'
+              : 'No matching vehicles found.';
+            return;
+          }
+
+          vehiclesEmptyNote.hidden = true;
+          vehiclesList.hidden = false;
+          var html = '';
+          filtered.forEach(function (v) {
+            var typeCls = v.type === 'Car' ? 'is-car' : (v.type === 'Bike' ? 'is-bike' : 'is-other');
+            var phoneClean = String(v.phone || '').replace(/[^\d+]/g, '');
+            html +=
+              '<div class="veh-row">' +
+              '<div class="veh-row-left">' +
+              '<span class="veh-type-badge ' + typeCls + '">' + escapeHtml(v.type) + '</span>' +
+              '<div class="veh-row-info">' +
+              '<div class="veh-number">' + escapeHtml(v.number) + '</div>' +
+              '<div class="veh-meta">' +
+              '<strong style="color:var(--text);">' + escapeHtml(v.residentName) + '</strong>' +
+              '<span aria-hidden="true">·</span>' +
+              '<span class="mono">Block ' + escapeHtml(v.block) + ' - ' + escapeHtml(v.homeNo) + '</span>' +
+              (v.phone ? '<span aria-hidden="true">·</span><span class="mono">' + escapeHtml(v.phone) + '</span>' : '') +
+              '</div>' +
+              (v.note ? '<div class="veh-note">' + escapeHtml(v.note) + '</div>' : '') +
+              '</div>' +
+              '</div>' +
+              '<div class="veh-row-actions">' +
+              (phoneClean
+                ? '<a class="veh-call-btn" href="tel:' + escapeHtml(phoneClean) + '" aria-label="Call ' + escapeHtml(v.residentName) + '">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>' +
+                  '<span>Call</span>' +
+                  '</a>'
+                : '') +
+              '<button type="button" class="btn-icon" data-veh-edit="1" data-home-id="' + escapeHtml(v.homeId) + '" data-res-id="' + escapeHtml(v.residentId) + '" data-veh-id="' + escapeHtml(v.vehicleId) + '" title="Edit vehicle" aria-label="Edit vehicle ' + escapeHtml(v.number) + '">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>' +
+              '</button>' +
+              '</div>' +
+              '</div>';
+          });
+          vehiclesList.innerHTML = html;
+        }
+
         function resetHomeForm() {
           editingHomeId = null;
           homeForm.reset();
           homeResidentsRows.innerHTML = '';
-          appendHomeResidentRow({ name: '', phone: '', status: 'inside' });
-          countryCodeInput.value = settings.countryCode || '91';
+          appendHomeResidentRow({ name: '', phone: '', status: 'inside', vehicles: [] });
+          if (countryCodeInput) countryCodeInput.value = settings.countryCode || '91';
+          if (homesModalTitle) homesModalTitle.textContent = 'Add Home';
           saveHomeBtn.textContent = 'Add Home';
           cancelHomeEditBtn.hidden = true;
           homeFormError.classList.remove('visible');
           homeFormError.textContent = '';
         }
 
-        function openHomesModal() {
-          resetHomeForm();
-          countryCodeInput.value = settings.countryCode || '91';
-          societyNameInput.value = settings.societyName || '';
-          appsScriptUrlInput.value = settings.appsScriptUrl || '';
-          appsScriptNote.textContent = settings.appsScriptUrl
-            ? 'Connected: photos save to Drive & rows sync to Google Sheet.'
-            : 'Saves photos to your Drive folder with a public link and logs all rows to your Google Sheet.';
-          appsScriptNote.style.color = settings.appsScriptUrl ? 'var(--wa-green-hover)' : 'var(--text-muted)';
-          updateQrFolderUi();
-          renderHomesTable();
-          homesModal.classList.add('open');
-          setTimeout(function () {
-            homeBlockInput.focus();
-          }, 40);
+        function openHomesMenu() {
+          homesMenuOverlay.hidden = false;
         }
 
-        function closeHomesModal() {
-          homesModal.classList.remove('open');
+        function closeHomesMenu() {
+          homesMenuOverlay.hidden = true;
+        }
+
+        function openHomesOverlay() {
+          closeHomesMenu();
+          updateQrFolderUi();
+          renderHomesTable();
+          homesOverlay.hidden = false;
+        }
+
+        function closeHomesOverlay() {
+          homesOverlay.hidden = true;
           if (entryModal.classList.contains('open')) {
             var prevBlock = blockSelect.value;
             var prevHome = homeSelect.value;
@@ -8875,35 +10522,355 @@
           }
         }
 
+        function openVehiclesOverlay() {
+          closeHomesMenu();
+          renderVehiclesList();
+          vehiclesOverlay.hidden = false;
+          setTimeout(function () {
+            if (vehiclesSearchInput) vehiclesSearchInput.focus();
+          }, 50);
+        }
+
+        function closeVehiclesOverlay() {
+          vehiclesOverlay.hidden = true;
+        }
+
+        function openHomesSettingsModal() {
+          if (countryCodeInput) countryCodeInput.value = settings.countryCode || '91';
+          if (societyNameInput) societyNameInput.value = settings.societyName || '';
+          homesSettingsModal.classList.add('open');
+        }
+
+        function closeHomesSettingsModal() {
+          if (countryCodeInput) {
+            settings.countryCode = countryCodeInput.value.replace(/\D/g, '') || '91';
+            saveSettings();
+          }
+          homesSettingsModal.classList.remove('open');
+        }
+
+        function openHomeFormModal(homeToEdit) {
+          resetHomeForm();
+          if (homeToEdit) {
+            editingHomeId = homeToEdit.id;
+            if (homesModalTitle) homesModalTitle.textContent = 'Edit Block ' + homeToEdit.block + ' · ' + homeToEdit.homeNo;
+            homeBlockInput.value = homeToEdit.block;
+            homeNoInput.value = homeToEdit.homeNo;
+            homeResidentsRows.innerHTML = '';
+            var resList = getHomeResidents(homeToEdit);
+            if (resList.length === 0) {
+              appendHomeResidentRow({ name: '', phone: '', status: 'inside', vehicles: [] });
+            } else {
+              resList.forEach(function (r) { appendHomeResidentRow(r); });
+            }
+            saveHomeBtn.textContent = 'Update Home';
+            cancelHomeEditBtn.hidden = false;
+          }
+          homesModal.classList.add('open');
+          setTimeout(function () {
+            homeBlockInput.focus();
+          }, 40);
+        }
+
+        function openHomesModal() {
+          openHomesMenu();
+        }
+
+        function closeHomesModal() {
+          homesModal.classList.remove('open');
+          resetHomeForm();
+          if (entryModal.classList.contains('open')) {
+            var prevBlock = blockSelect.value;
+            var prevHome = homeSelect.value;
+            populateBlockDropdown(prevBlock);
+            populateHomeDropdown(prevBlock, prevHome);
+          }
+          if (residentEntryModal.classList.contains('open')) {
+            var rPrevBlock = resBlockSelect.value;
+            var rPrevHome = resHomeSelect.value;
+            populateResBlockDropdown(rPrevBlock);
+            populateResHomeDropdown(resBlockSelect.value, rPrevHome);
+          }
+        }
+
+        // Vehicle Form Modal Logic (Add 1 or Multiple Vehicles to any Home / Resident)
+        function populateVehBlockDropdown(selectedBlock) {
+          var blocks = getUniqueBlocks();
+          var html = '<option value="">Select block</option>';
+          blocks.forEach(function (b) {
+            html += '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>';
+          });
+          vehBlockSelect.innerHTML = html;
+          vehBlockSelect.disabled = blocks.length === 0;
+          if (selectedBlock && blocks.indexOf(selectedBlock) !== -1) {
+            vehBlockSelect.value = selectedBlock;
+          } else {
+            vehBlockSelect.value = '';
+          }
+        }
+
+        function populateVehHomeDropdown(blockVal, selectedHomeNo) {
+          if (!blockVal) {
+            vehHomeSelect.innerHTML = '<option value="">Select block first</option>';
+            vehHomeSelect.disabled = true;
+            populateVehResidentDropdown('', '', '');
+            return;
+          }
+          var matching = consolidateHomesList(
+            homes.filter(function (h) { return h.block.trim().toLowerCase() === blockVal.trim().toLowerCase(); })
+          ).sort(function (a, b) {
+            return a.homeNo.localeCompare(b.homeNo, undefined, { numeric: true });
+          });
+          var html = '<option value="">Select home no</option>';
+          matching.forEach(function (h) {
+            html += '<option value="' + escapeHtml(h.homeNo) + '">' + escapeHtml(h.homeNo) + '</option>';
+          });
+          vehHomeSelect.innerHTML = html;
+          vehHomeSelect.disabled = matching.length === 0;
+          if (selectedHomeNo && matching.some(function (h) { return h.homeNo === selectedHomeNo; })) {
+            vehHomeSelect.value = selectedHomeNo;
+          } else {
+            vehHomeSelect.value = '';
+          }
+          populateVehResidentDropdown(blockVal, vehHomeSelect.value, '');
+        }
+
+        function populateVehResidentDropdown(blockVal, homeNoVal, selectedResId) {
+          var home = blockVal && homeNoVal ? findHomeByBlockAndNo(blockVal, homeNoVal) : null;
+          if (!home) {
+            vehResidentSelect.innerHTML = '<option value="">Select home first</option>';
+            vehResidentSelect.disabled = true;
+            return;
+          }
+          var resList = getHomeResidents(home);
+          var html = '<option value="">Select resident</option>';
+          resList.forEach(function (r) {
+            html += '<option value="' + escapeHtml(r.id) + '">' + escapeHtml(r.name + (r.phone ? ' (' + r.phone + ')' : '')) + '</option>';
+          });
+          vehResidentSelect.innerHTML = html;
+          vehResidentSelect.disabled = resList.length === 0;
+          if (selectedResId && resList.some(function (r) { return r.id === selectedResId; })) {
+            vehResidentSelect.value = selectedResId;
+          } else if (resList.length === 1) {
+            vehResidentSelect.value = resList[0].id;
+          } else {
+            vehResidentSelect.value = '';
+          }
+        }
+
+        function appendVehModalRow(vData) {
+          var d = vData || {};
+          var typeVal = normalizeVehicleType(d.type);
+          var row = document.createElement('div');
+          row.className = 'veh-modal-row';
+          row.setAttribute('data-veh-id', d.id || '');
+          row.innerHTML =
+            '<select class="select veh-modal-type" aria-label="Vehicle type">' +
+            '<option value="Bike"' + (typeVal === 'Bike' ? ' selected' : '') + '>Bike</option>' +
+            '<option value="Car"' + (typeVal === 'Car' ? ' selected' : '') + '>Car</option>' +
+            '<option value="Other"' + (typeVal === 'Other' ? ' selected' : '') + '>Other</option>' +
+            '</select>' +
+            '<input type="text" class="input mono veh-modal-num" placeholder="Vehicle no (e.g. GJ01AB1234)" maxlength="30" autocomplete="off" value="' + escapeHtml(d.number || '') + '" />' +
+            '<input type="text" class="input veh-modal-note" placeholder="Note (optional)" maxlength="120" autocomplete="off" value="' + escapeHtml(d.note || '') + '" />' +
+            '<button type="button" class="res-veh-remove-btn veh-modal-remove" title="Remove row" aria-label="Remove row">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>' +
+            '</button>';
+          vehModalRows.appendChild(row);
+          syncVehModalRemoveButtons();
+        }
+
+        function syncVehModalRemoveButtons() {
+          var rows = vehModalRows.querySelectorAll('.veh-modal-row');
+          for (var i = 0; i < rows.length; i++) {
+            var btn = rows[i].querySelector('.veh-modal-remove');
+            if (btn) btn.disabled = rows.length <= 1;
+          }
+        }
+
+        function openVehicleFormModal(editCtx) {
+          editingVehicleContext = editCtx || null;
+          vehicleFormError.classList.remove('visible');
+          vehicleFormError.textContent = '';
+          vehModalRows.innerHTML = '';
+
+          if (editingVehicleContext) {
+            var home = homes.find(function (h) { return h.id === editingVehicleContext.homeId; });
+            var res = home ? getHomeResidents(home).find(function (r) { return r.id === editingVehicleContext.residentId; }) : null;
+            var veh = res ? (res.vehicles || []).find(function (v) { return v.id === editingVehicleContext.vehicleId; }) : null;
+            if (!home || !res || !veh) return;
+            vehicleFormModalTitle.textContent = 'Edit Vehicle';
+            saveVehicleFormBtn.textContent = 'Update Vehicle';
+            deleteVehicleBtn.hidden = false;
+            addVehModalRowBtn.hidden = true;
+            populateVehBlockDropdown(home.block);
+            populateVehHomeDropdown(home.block, home.homeNo);
+            populateVehResidentDropdown(home.block, home.homeNo, res.id);
+            appendVehModalRow(veh);
+          } else {
+            vehicleFormModalTitle.textContent = 'Add Vehicle';
+            saveVehicleFormBtn.textContent = 'Save Vehicle';
+            deleteVehicleBtn.hidden = true;
+            addVehModalRowBtn.hidden = false;
+            populateVehBlockDropdown('');
+            populateVehHomeDropdown('', '');
+            appendVehModalRow({ type: 'Bike', number: '', note: '' });
+          }
+
+          vehicleFormModal.classList.add('open');
+        }
+
+        function closeVehicleFormModal() {
+          editingVehicleContext = null;
+          vehicleFormModal.classList.remove('open');
+        }
+
+        function handleVehicleFormSubmit(ev) {
+          ev.preventDefault();
+          vehicleFormError.classList.remove('visible');
+          var blockVal = vehBlockSelect.value;
+          var homeNoVal = vehHomeSelect.value;
+          var resId = vehResidentSelect.value;
+          if (!blockVal || !homeNoVal || !resId) {
+            vehicleFormError.textContent = 'Please select Block, Home No, and Owner / Resident.';
+            vehicleFormError.classList.add('visible');
+            return;
+          }
+          var targetHome = findHomeByBlockAndNo(blockVal, homeNoVal);
+          if (!targetHome) {
+            vehicleFormError.textContent = 'Selected home not found.';
+            vehicleFormError.classList.add('visible');
+            return;
+          }
+          var rowEls = vehModalRows.querySelectorAll('.veh-modal-row');
+          var entered = [];
+          for (var i = 0; i < rowEls.length; i++) {
+            var num = normalizeVehicleNumber(rowEls[i].querySelector('.veh-modal-num').value);
+            if (!num) continue;
+            entered.push({
+              id: rowEls[i].getAttribute('data-veh-id') || ('v_' + generateId()),
+              type: normalizeVehicleType(rowEls[i].querySelector('.veh-modal-type').value),
+              number: num,
+              note: rowEls[i].querySelector('.veh-modal-note').value.trim().slice(0, 120),
+            });
+          }
+          if (entered.length === 0) {
+            vehicleFormError.textContent = 'Please enter at least one vehicle number.';
+            vehicleFormError.classList.add('visible');
+            return;
+          }
+
+          var nowIso = new Date().toISOString();
+          var homesToSync = [];
+
+          if (editingVehicleContext) {
+            // Remove old vehicle from previous home/resident if moved or edited
+            var oldHome = homes.find(function (h) { return h.id === editingVehicleContext.homeId; });
+            if (oldHome) {
+              var oldResList = getHomeResidents(oldHome);
+              oldResList.forEach(function (r) {
+                if (r.id === editingVehicleContext.residentId) {
+                  r.vehicles = (r.vehicles || []).filter(function (v) { return v.id !== editingVehicleContext.vehicleId; });
+                }
+              });
+              oldHome.residents = oldResList;
+              oldHome.updatedAt = nowIso;
+              if (oldHome.id !== targetHome.id) homesToSync.push(oldHome);
+            }
+          }
+
+          var nextResList = getHomeResidents(targetHome);
+          var matchedRes = nextResList.find(function (r) { return r.id === resId; });
+          if (!matchedRes) {
+            vehicleFormError.textContent = 'Selected resident not found.';
+            vehicleFormError.classList.add('visible');
+            return;
+          }
+          matchedRes.vehicles = mergeVehiclesList(matchedRes.vehicles || [], entered, matchedRes.id);
+          targetHome.residents = nextResList;
+          targetHome.ownerName = nextResList[0].name;
+          targetHome.phone = nextResList[0].phone;
+          targetHome.updatedAt = nowIso;
+          homesToSync.push(targetHome);
+
+          lastHomeMutationAt = Date.now();
+          saveHomes();
+          homesToSync.forEach(function (hItem) {
+            syncHomeToAppsScript('save_home', hItem).then(function () {
+              scheduleAutoSync(1200);
+            });
+          });
+
+          var wasEdit = Boolean(editingVehicleContext);
+          closeVehicleFormModal();
+          renderVehiclesList();
+          if (!homesOverlay.hidden) renderHomesTable();
+          showToast(wasEdit ? 'Vehicle updated' : ('Saved ' + entered.length + (entered.length === 1 ? ' vehicle' : ' vehicles')), null);
+        }
+
+        function handleDeleteEditingVehicle() {
+          if (!editingVehicleContext) return;
+          var home = homes.find(function (h) { return h.id === editingVehicleContext.homeId; });
+          if (!home) return;
+          var resList = getHomeResidents(home);
+          resList.forEach(function (r) {
+            if (r.id === editingVehicleContext.residentId) {
+              r.vehicles = (r.vehicles || []).filter(function (v) { return v.id !== editingVehicleContext.vehicleId; });
+            }
+          });
+          home.residents = resList;
+          home.updatedAt = new Date().toISOString();
+          lastHomeMutationAt = Date.now();
+          saveHomes();
+          syncHomeToAppsScript('save_home', home).then(function () {
+            scheduleAutoSync(1200);
+          });
+          closeVehicleFormModal();
+          renderVehiclesList();
+          if (!homesOverlay.hidden) renderHomesTable();
+          showToast('Vehicle deleted', null);
+        }
+
         function handleHomeFormSubmit(ev) {
           ev.preventDefault();
           homeFormError.classList.remove('visible');
           var blockVal = homeBlockInput.value.trim();
           var noVal = homeNoInput.value.trim();
-          var ccVal = countryCodeInput.value.replace(/\D/g, '') || '91';
 
-          var rowEls = homeResidentsRows.querySelectorAll('.res-form-row');
+          var cardEls = homeResidentsRows.querySelectorAll('.res-person-card');
           var parsedResidents = [];
-          for (var i = 0; i < rowEls.length; i++) {
-            var rName = rowEls[i].querySelector('.res-name-input').value.trim();
-            var rPhone = rowEls[i].querySelector('.res-phone-input').value.trim();
+          for (var i = 0; i < cardEls.length; i++) {
+            var rName = cardEls[i].querySelector('.res-name-input').value.trim();
+            var rPhone = cardEls[i].querySelector('.res-phone-input').value.trim();
             if (!rName && !rPhone) continue;
             if (!rPhone) {
               homeFormError.textContent = 'Enter a WhatsApp number for ' + (rName || ('Person ' + (i + 1))) + '.';
               homeFormError.classList.add('visible');
               return;
             }
-            var resId = rowEls[i].getAttribute('data-res-id') || ('r_' + generateId());
-            var existingQrCode = rowEls[i].getAttribute('data-qr-code') || makeResidentQrPayload(resId);
-            var existingQrUrl = rowEls[i].getAttribute('data-qr-url') || '';
+            var resId = cardEls[i].getAttribute('data-res-id') || ('r_' + generateId());
+            var existingQrCode = cardEls[i].getAttribute('data-qr-code') || makeResidentQrPayload(resId);
+            var existingQrUrl = cardEls[i].getAttribute('data-qr-url') || '';
+            var vehRowEls = cardEls[i].querySelectorAll('.res-veh-row');
+            var parsedVehicles = [];
+            for (var vi = 0; vi < vehRowEls.length; vi++) {
+              var vNum = normalizeVehicleNumber(vehRowEls[vi].querySelector('.res-veh-num-input').value);
+              if (!vNum) continue;
+              parsedVehicles.push({
+                id: vehRowEls[vi].getAttribute('data-veh-id') || ('v_' + generateId()),
+                type: normalizeVehicleType(vehRowEls[vi].querySelector('.res-veh-type-input').value),
+                number: vNum,
+                note: vehRowEls[vi].querySelector('.res-veh-note-input').value.trim().slice(0, 120),
+              });
+            }
             parsedResidents.push({
               id: resId,
               name: rName || ('Person ' + (parsedResidents.length + 1)),
               phone: rPhone,
-              status: normalizeResidentStatus(rowEls[i].getAttribute('data-status')),
-              lastMovedAt: rowEls[i].getAttribute('data-last-moved') || '',
+              status: normalizeResidentStatus(cardEls[i].getAttribute('data-status')),
+              lastMovedAt: cardEls[i].getAttribute('data-last-moved') || '',
               qrCode: existingQrCode,
               qrUrl: isSafeHttpUrl(existingQrUrl) ? existingQrUrl : '',
+              vehicles: normalizeVehiclesList(parsedVehicles, resId),
             });
           }
 
@@ -8925,9 +10892,6 @@
             homeFormError.classList.add('visible');
             return;
           }
-
-          settings.countryCode = ccVal;
-          saveSettings();
 
           var nowIso = new Date().toISOString();
           var item = {
@@ -8971,8 +10935,9 @@
             autoUploadMissingQrsForHome(item);
             scheduleAutoSync(1600);
           });
-          resetHomeForm();
+          closeHomesModal();
           renderHomesTable();
+          if (!vehiclesOverlay.hidden) renderVehiclesList();
           if (entryModal.classList.contains('open')) {
             populateBlockDropdown(blockSelect.value || blockVal);
             populateHomeDropdown(blockSelect.value || blockVal, homeSelect.value || noVal);
@@ -9276,7 +11241,7 @@
               setStartupSyncUi('hide');
               render();
             } else if (showFeedback) {
-              showToast('Add Apps Script URL in Homes first', null);
+              showToast('Cloud sync not available', null);
             }
             return Promise.resolve(null);
           }
@@ -9472,11 +11437,53 @@
                 settings.qrFolderUrl = data.qrFolderUrl;
                 saveSettings();
               }
+              if (data.visitorPassFolderUrl && isSafeHttpUrl(data.visitorPassFolderUrl)) {
+                settings.vpFolderUrl = data.visitorPassFolderUrl;
+                saveSettings();
+              }
+              if (Array.isArray(data.visitorPasses) && lastVpMutationAt <= syncStartedAt) {
+                var vpMap = {};
+                var nowVpMs = Date.now();
+                Object.keys(deletedVpIds).forEach(function (dv) {
+                  if (nowVpMs - deletedVpIds[dv] > 30000) delete deletedVpIds[dv];
+                });
+                visitorPasses.forEach(function (lp) {
+                  if (lp && lp.id && !deletedVpIds[lp.id]) vpMap[lp.id] = lp;
+                });
+                data.visitorPasses.forEach(function (rp) {
+                  if (!rp || !rp.id || deletedVpIds[rp.id]) return;
+                  var prevLocal = vpMap[rp.id];
+                  if (!prevLocal) {
+                    vpMap[rp.id] = normalizeVisitorPass(rp);
+                  } else {
+                    var rMs = rp.updatedAt ? new Date(rp.updatedAt).getTime() : 0;
+                    var lMs = prevLocal.updatedAt ? new Date(prevLocal.updatedAt).getTime() : 0;
+                    if (rMs >= lMs) {
+                      var merged = normalizeVisitorPass(rp);
+                      if (!merged.photo && prevLocal.photo) merged.photo = prevLocal.photo;
+                      if (!merged.qrPdfUrl && prevLocal.qrPdfUrl) merged.qrPdfUrl = prevLocal.qrPdfUrl;
+                      vpMap[rp.id] = merged;
+                    }
+                  }
+                });
+                visitorPasses = Object.keys(vpMap)
+                  .map(function (k) { return vpMap[k]; })
+                  .sort(function (a, b) {
+                    return (new Date(b.updatedAt || 0).getTime()) - (new Date(a.updatedAt || 0).getTime());
+                  });
+                saveVisitorPasses();
+                if (!visitorPassOverlay.hidden) renderVisitorPassList();
+                if (!vpDetailOverlay.hidden && activeVpDetailId) renderVpDetail(activeVpDetailId);
+              }
               updateQrFolderUi();
+              updateVpFolderUi();
 
               render();
-              if (homesModal.classList.contains('open')) {
+              if (!homesOverlay.hidden) {
                 renderHomesTable();
+              }
+              if (!vehiclesOverlay.hidden) {
+                renderVehiclesList();
               }
               if (entryModal.classList.contains('open')) {
                 populateBlockDropdown(blockSelect.value);
@@ -9514,66 +11521,6 @@
                 render();
               }
               return result;
-            });
-        }
-
-        function saveAppsScriptUrl() {
-          var val = appsScriptUrlInput.value.trim();
-          if (val && !isSafeAppsScriptUrl(val)) {
-            appsScriptNote.textContent = 'Enter a valid Google Apps Script Web App URL starting with https://script.google.com/';
-            appsScriptNote.style.color = '#b91c1c';
-            return;
-          }
-          settings.appsScriptUrl = val;
-          saveSettings();
-          updateQrFolderUi();
-          if (val) {
-            appsScriptNote.textContent = 'Saved. Photos will upload to Drive and rows will save to Google Sheet.';
-            appsScriptNote.style.color = 'var(--wa-green-hover)';
-            showToast('Apps Script URL saved · Syncing...', null);
-            syncAllFromGoogleSheet(false, false);
-          } else {
-            appsScriptNote.textContent = 'Apps Script URL cleared.';
-            appsScriptNote.style.color = 'var(--text-muted)';
-          }
-        }
-
-        function testAppsScriptUrl() {
-          var val = appsScriptUrlInput.value.trim();
-          if (!isSafeAppsScriptUrl(val)) {
-            appsScriptNote.textContent = 'Paste a valid Apps Script Web App URL (https://script.google.com/...) first.';
-            appsScriptNote.style.color = '#b91c1c';
-            return;
-          }
-          testAppsScriptBtn.disabled = true;
-          testAppsScriptBtn.textContent = 'Testing...';
-          appsScriptNote.textContent = 'Connecting to Google Apps Script...';
-          appsScriptNote.style.color = 'var(--text-muted)';
-          fetch(val, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'ping' }),
-          })
-            .then(function (res) { return res.json().catch(function () { return null; }); })
-            .then(function (data) {
-              if (data && data.ok) {
-                settings.appsScriptUrl = val;
-                saveSettings();
-                appsScriptNote.textContent = 'Connected! Folder: ' + (data.folderName || 'Drive') + ' · Sheet: ' + (data.sheetName || 'Sheet');
-                appsScriptNote.style.color = 'var(--wa-green-hover)';
-                showToast('Google Sheet & Drive connected', null);
-              } else {
-                appsScriptNote.textContent = (data && data.error) ? data.error : 'Could not verify Apps Script. Check deployment access is set to "Anyone".';
-                appsScriptNote.style.color = '#b91c1c';
-              }
-            })
-            .catch(function () {
-              appsScriptNote.textContent = 'Connection failed. Make sure the Web App is deployed with access set to "Anyone".';
-              appsScriptNote.style.color = '#b91c1c';
-            })
-            .then(function () {
-              testAppsScriptBtn.disabled = false;
-              testAppsScriptBtn.textContent = 'Test';
             });
         }
 
@@ -9625,6 +11572,22 @@
         qrResultUndoBtn.addEventListener('click', function () {
           if (!lastQrScanUndo) return;
           var u = lastQrScanUndo;
+          if (u.kind === 'vp') {
+            var vpUndo = toggleVisitorPassEntry(u.passId, { silentToast: true, forceAction: u.flipTo });
+            if (vpUndo) {
+              qrLastScanMap[vpUndo.pass.qrCode || makeVisitorPassQrPayload(vpUndo.pass.id)] = Date.now();
+              triggerScanVibrate(false);
+              var vIn = vpUndo.action === 'inside';
+              showQrScanResult(
+                vpUndo.action,
+                vpUndo.pass.name,
+                'Visitor Pass · Block ' + vpUndo.pass.block + ' - ' + vpUndo.pass.homeNo + ' · Updated',
+                vIn ? 'Visitor ENTERED (Pre-Approved)' : 'Visitor CHECKED OUT',
+                { kind: 'vp', passId: vpUndo.pass.id, flipTo: vIn ? 'outside' : 'inside', entryId: vpUndo.entry.id }
+              );
+            }
+            return;
+          }
           var res = markResidentStatus(u.homeId, u.residentId, u.flipTo, { silentToast: true });
           if (res) {
             // Refresh cooldown so the camera doesn't immediately flip it back while still pointed at the QR
@@ -9637,7 +11600,7 @@
               res.resident.name,
               'Block ' + res.home.block + ' · Home ' + res.home.homeNo + ' · Updated',
               'Counted as ' + (isIn ? 'INSIDE' : 'OUTSIDE'),
-              { homeId: u.homeId, residentId: u.residentId, flipTo: isIn ? 'outside' : 'inside' }
+              { kind: 'res', homeId: u.homeId, residentId: u.residentId, flipTo: isIn ? 'outside' : 'inside' }
             );
           }
         });
@@ -9911,14 +11874,1310 @@
           timeOutInput.value = '';
         });
 
-        // Homes directory events
+        // Homes menu, full-screen Homes & Vehicles overlays, and form modal events
+        document.getElementById('closeHomesMenuBtn').addEventListener('click', closeHomesMenu);
+        document.getElementById('chooseDirHomesBtn').addEventListener('click', openHomesOverlay);
+        // ============================================================
+        // PRE-APPROVED VISITOR PASS MODULE (Pure HTML / Vanilla JS)
+        // Unique Dark-Emerald & Gold QR + Pure-JS PDF 1.4 + Drive Sync
+        // ============================================================
+        var visitorPassOverlay = document.getElementById('visitorPassOverlay');
+        var vpOverlayCount = document.getElementById('vpOverlayCount');
+        var openVpFolderLink = document.getElementById('openVpFolderLink');
+        var vpSearchInput = document.getElementById('vpSearchInput');
+        var vpStatusTabs = document.getElementById('vpStatusTabs');
+        var vpList = document.getElementById('vpList');
+        var vpEmptyNote = document.getElementById('vpEmptyNote');
+
+        var vpDetailOverlay = document.getElementById('vpDetailOverlay');
+        var vpDetailPhoto = document.getElementById('vpDetailPhoto');
+        var vpDetailKicker = document.getElementById('vpDetailKicker');
+        var vpDetailName = document.getElementById('vpDetailName');
+        var vpDetailBadges = document.getElementById('vpDetailBadges');
+        var vpDetailHomeMain = document.getElementById('vpDetailHomeMain');
+        var vpDetailHomeOwner = document.getElementById('vpDetailHomeOwner');
+        var vpDetailGrid = document.getElementById('vpDetailGrid');
+        var vpDetailGenQrBtn = document.getElementById('vpDetailGenQrBtn');
+        var vpDetailToggleEntryBtn = document.getElementById('vpDetailToggleEntryBtn');
+        var vpDetailDownloadPdfBtn = document.getElementById('vpDetailDownloadPdfBtn');
+        var vpDetailOpenPdfLink = document.getElementById('vpDetailOpenPdfLink');
+        var vpDetailEditBtn = document.getElementById('vpDetailEditBtn');
+        var vpDetailDeleteBtn = document.getElementById('vpDetailDeleteBtn');
+
+        var vpFormModal = document.getElementById('vpFormModal');
+        var vpFormModalTitle = document.getElementById('vpFormModalTitle');
+        var vpForm = document.getElementById('vpForm');
+        var vpFormError = document.getElementById('vpFormError');
+        var vpLogPickerBox = document.getElementById('vpLogPickerBox');
+        var vpLogSearchInput = document.getElementById('vpLogSearchInput');
+        var vpLogPickerClearBtn = document.getElementById('vpLogPickerClearBtn');
+        var vpLogResults = document.getElementById('vpLogResults');
+        var vpPhotoPreview = document.getElementById('vpPhotoPreview');
+        var vpPhotoHint = document.getElementById('vpPhotoHint');
+        var vpPhotoFileInput = document.getElementById('vpPhotoFileInput');
+        var vpPhotoRemoveBtn = document.getElementById('vpPhotoRemoveBtn');
+        var vpNameInput = document.getElementById('vpNameInput');
+        var vpTypeSelect = document.getElementById('vpTypeSelect');
+        var vpPhoneInput = document.getElementById('vpPhoneInput');
+        var vpBlockSelect = document.getElementById('vpBlockSelect');
+        var vpHomeSelect = document.getElementById('vpHomeSelect');
+        var vpOwnerNameInput = document.getElementById('vpOwnerNameInput');
+        var vpOwnerPhoneInput = document.getElementById('vpOwnerPhoneInput');
+        var vpVisitingInput = document.getElementById('vpVisitingInput');
+        var vpPurposeInput = document.getElementById('vpPurposeInput');
+        var vpNotesInput = document.getElementById('vpNotesInput');
+        var saveVpFormBtn = document.getElementById('saveVpFormBtn');
+
+        var vpQrModal = document.getElementById('vpQrModal');
+        var vpQrCanvas = document.getElementById('vpQrCanvas');
+        var vpQrDriveStatus = document.getElementById('vpQrDriveStatus');
+        var vpQrDownloadPngBtn = document.getElementById('vpQrDownloadPngBtn');
+        var vpQrDownloadPdfBtn = document.getElementById('vpQrDownloadPdfBtn');
+        var vpQrSaveDriveBtn = document.getElementById('vpQrSaveDriveBtn');
+        var vpQrOpenDriveLink = document.getElementById('vpQrOpenDriveLink');
+        var vpQrWhatsappLink = document.getElementById('vpQrWhatsappLink');
+
+        function makeVisitorPassQrPayload(passId) {
+          return 'GP:VP:' + String(passId || '').trim();
+        }
+
+        function normalizeVisitorPass(raw) {
+          var p = raw || {};
+          var id = String(p.id || ('vp_' + generateId())).trim();
+          var st = String(p.status || 'approved').toLowerCase() === 'pending' ? 'pending' : 'approved';
+          var lastSt = String(p.lastEntryStatus || '').toLowerCase();
+          if (lastSt !== 'inside' && lastSt !== 'outside') lastSt = '';
+          return {
+            id: id,
+            name: String(p.name || 'Visitor').trim().slice(0, 60),
+            type: String(p.type || 'Guest').trim() || 'Guest',
+            phone: String(p.phone || '').trim().slice(0, 20),
+            block: String(p.block || '').trim().slice(0, 20),
+            homeNo: String(p.homeNo || '').trim().slice(0, 20),
+            ownerName: String(p.ownerName || '').trim().slice(0, 60),
+            ownerPhone: String(p.ownerPhone || '').trim().slice(0, 20),
+            visiting: String(p.visiting || '').trim().slice(0, 60),
+            purpose: String(p.purpose || '').trim().slice(0, 80),
+            notes: String(p.notes || '').trim().slice(0, 180),
+            photo: (typeof p.photo === 'string' && isSafeImageDataUrl(p.photo)) ? p.photo : '',
+            photoUrl: isSafeHttpUrl(p.photoUrl) ? String(p.photoUrl).trim() : '',
+            status: st,
+            qrCode: String(p.qrCode || makeVisitorPassQrPayload(id)).trim(),
+            qrPdfUrl: isSafeHttpUrl(p.qrPdfUrl) ? String(p.qrPdfUrl).trim() : '',
+            lastEntryStatus: lastSt,
+            lastEntryTime: String(p.lastEntryTime || '').trim(),
+            updatedAt: String(p.updatedAt || new Date().toISOString()).trim(),
+          };
+        }
+
+        function loadVisitorPasses() {
+          try {
+            var raw = localStorage.getItem(VISITOR_PASSES_STORAGE_KEY);
+            if (!raw) return [];
+            var arr = JSON.parse(raw);
+            if (!Array.isArray(arr)) return [];
+            return arr.map(normalizeVisitorPass);
+          } catch (err) {
+            return [];
+          }
+        }
+
+        function saveVisitorPasses() {
+          try {
+            localStorage.setItem(VISITOR_PASSES_STORAGE_KEY, JSON.stringify(visitorPasses));
+          } catch (err) {
+            // If localStorage is full, drop inline base64 photos for passes that already have Drive photoUrl
+            try {
+              var trimmed = visitorPasses.map(function (vp) {
+                var c = Object.assign({}, vp);
+                if (c.photo && c.photoUrl) c.photo = '';
+                return c;
+              });
+              localStorage.setItem(VISITOR_PASSES_STORAGE_KEY, JSON.stringify(trimmed));
+            } catch (e2) {}
+          }
+        }
+
+        function updateVpFolderUi() {
+          if (settings.vpFolderUrl && isSafeHttpUrl(settings.vpFolderUrl)) {
+            openVpFolderLink.href = settings.vpFolderUrl;
+            openVpFolderLink.hidden = false;
+          } else {
+            openVpFolderLink.hidden = true;
+          }
+        }
+
+        function getVpThumbHtml(pass, imgClass) {
+          var initial = String((pass && pass.name) || 'V').trim().charAt(0).toUpperCase() || 'V';
+          if (pass && pass.photo && isSafeImageDataUrl(pass.photo)) {
+            return '<img src="' + pass.photo + '" alt="' + escapeHtml(pass.name) + '"' + (imgClass ? ' class="' + imgClass + '"' : '') + ' />';
+          }
+          if (pass && pass.photoUrl && isSafeHttpUrl(pass.photoUrl)) {
+            var fid = extractDriveFileId(pass.photoUrl);
+            var src = fid ? ('https://drive.google.com/thumbnail?id=' + encodeURIComponent(fid) + '&sz=w320') : pass.photoUrl;
+            return '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(pass.name) + '" loading="lazy"' + (imgClass ? ' class="' + imgClass + '"' : '') + ' />';
+          }
+          return escapeHtml(initial);
+        }
+
+        function findVisitorPassByQrPayload(rawText) {
+          var val = String(rawText || '').trim();
+          if (!val) return null;
+          for (var i = 0; i < visitorPasses.length; i++) {
+            var vp = visitorPasses[i];
+            if (vp.qrCode === val || makeVisitorPassQrPayload(vp.id) === val || ('GP:VP:' + vp.id) === val) {
+              return vp;
+            }
+          }
+          return null;
+        }
+
+        function syncVisitorPassToSheet(action, passObj) {
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url) || !passObj) return Promise.resolve(null);
+          var payload =
+            action === 'delete_visitor_pass'
+              ? { action: 'delete_visitor_pass', id: passObj.id, qrPdfUrl: passObj.qrPdfUrl || '' }
+              : {
+                  action: 'save_visitor_pass',
+                  pass: {
+                    id: passObj.id,
+                    name: passObj.name,
+                    type: passObj.type,
+                    phone: passObj.phone,
+                    block: passObj.block,
+                    homeNo: passObj.homeNo,
+                    ownerName: passObj.ownerName,
+                    ownerPhone: passObj.ownerPhone,
+                    visiting: passObj.visiting,
+                    purpose: passObj.purpose,
+                    notes: passObj.notes,
+                    photoUrl: isSafeHttpUrl(passObj.photoUrl) ? passObj.photoUrl : '',
+                    status: passObj.status,
+                    qrCode: passObj.qrCode || makeVisitorPassQrPayload(passObj.id),
+                    qrPdfUrl: isSafeHttpUrl(passObj.qrPdfUrl) ? passObj.qrPdfUrl : '',
+                    lastEntryStatus: passObj.lastEntryStatus || '',
+                    lastEntryTime: passObj.lastEntryTime || '',
+                    updatedAt: passObj.updatedAt || new Date().toISOString(),
+                  },
+                };
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          })
+            .then(function (r) { return r.json().catch(function () { return null; }); })
+            .catch(function () { return null; });
+        }
+
+        function openVisitorPassOverlay() {
+          closeHomesMenu();
+          updateVpFolderUi();
+          renderVisitorPassList();
+          visitorPassOverlay.hidden = false;
+        }
+
+        function closeVisitorPassOverlay() {
+          visitorPassOverlay.hidden = true;
+        }
+
+        function renderVisitorPassList() {
+          var q = String(vpSearchInput.value || '').trim().toLowerCase();
+          var filtered = visitorPasses.filter(function (vp) {
+            if (activeVpFilter !== 'all' && vp.status !== activeVpFilter) return false;
+            if (!q) return true;
+            var hay = [vp.name, vp.phone, vp.block, vp.homeNo, vp.ownerName, vp.type, vp.purpose, vp.visiting, vp.notes].join(' ').toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
+          vpOverlayCount.textContent = String(filtered.length);
+          if (filtered.length === 0) {
+            vpList.innerHTML = '';
+            vpEmptyNote.hidden = false;
+            return;
+          }
+          vpEmptyNote.hidden = true;
+          vpList.innerHTML = filtered.map(function (vp) {
+            var approvalBadge = vp.status === 'approved'
+              ? '<span class="vp-badge is-approved">Pre-Approved</span>'
+              : '<span class="vp-badge is-pending">Pending</span>';
+            var scanBadge = vp.lastEntryStatus === 'inside'
+              ? '<span class="vp-badge is-inside">Inside</span>'
+              : (vp.lastEntryStatus === 'outside' ? '<span class="vp-badge is-outside">Out</span>' : '');
+            var pdfBadge = vp.qrPdfUrl ? '<span class="vp-badge is-pdf">PDF Saved</span>' : '';
+            var homeLine = 'Block ' + escapeHtml(vp.block || '-') + ' · Home ' + escapeHtml(vp.homeNo || '-') + (vp.ownerName ? ' (' + escapeHtml(vp.ownerName) + ')' : '');
+            return (
+              '<button type="button" class="vp-row" data-vp-open="' + escapeHtml(vp.id) + '">' +
+              '<div class="vp-thumb">' + getVpThumbHtml(vp) + '</div>' +
+              '<div class="vp-row-main">' +
+              '<div class="vp-row-top">' +
+              '<span class="vp-row-name">' + escapeHtml(vp.name) + '</span>' +
+              approvalBadge + scanBadge + pdfBadge +
+              '</div>' +
+              '<div class="vp-row-sub">' + homeLine + '</div>' +
+              '<div class="vp-row-meta">' +
+              '<span>' + escapeHtml(vp.type || 'Guest') + '</span>' +
+              (vp.phone ? '<span class="mono">' + escapeHtml(vp.phone) + '</span>' : '') +
+              (vp.purpose ? '<span>' + escapeHtml(vp.purpose) + '</span>' : '') +
+              '</div>' +
+              '</div>' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        function findActiveInsideEntryForPass(pass) {
+          if (!pass) return null;
+          for (var i = 0; i < entries.length; i++) {
+            var e = entries[i];
+            if (e.timeOut) continue;
+            if (e.visitorPassId && e.visitorPassId === pass.id) return e;
+            if (
+              e.name && pass.name &&
+              e.name.trim().toLowerCase() === pass.name.trim().toLowerCase() &&
+              String(e.block || '').trim().toLowerCase() === String(pass.block || '').trim().toLowerCase() &&
+              String(e.homeNo || '').trim().toLowerCase() === String(pass.homeNo || '').trim().toLowerCase() &&
+              String(e.notes || '').indexOf('[Pre-Approved Pass]') !== -1
+            ) {
+              return e;
+            }
+          }
+          return null;
+        }
+
+        function toggleVisitorPassEntry(passId, opts) {
+          var vp = visitorPasses.find(function (x) { return x.id === passId; });
+          if (!vp) return null;
+          var options = opts || {};
+          var nowIso = new Date().toISOString();
+          var activeEntry = findActiveInsideEntryForPass(vp);
+          var shouldGoOut = options.forceAction ? options.forceAction === 'outside' : Boolean(activeEntry);
+
+          var targetEntry;
+          var actionLabel;
+          if (shouldGoOut) {
+            actionLabel = 'outside';
+            if (activeEntry) {
+              activeEntry.timeOut = nowIso;
+              targetEntry = activeEntry;
+              saveEntries();
+              syncStatusToAppsScript(activeEntry);
+            } else {
+              // Create quick reference object for undo consistency
+              targetEntry = { id: '', name: vp.name };
+            }
+          } else {
+            actionLabel = 'inside';
+            var passNote = vp.notes ? (vp.notes + ' [Pre-Approved Pass]') : '[Pre-Approved Pass]';
+            targetEntry = {
+              id: generateId(),
+              name: vp.name,
+              type: vp.type || 'Guest',
+              phone: vp.phone || '',
+              vehicleKind: '',
+              vehicleNo: '',
+              block: vp.block || '',
+              homeNo: vp.homeNo || '',
+              ownerName: vp.ownerName || '',
+              ownerPhone: vp.ownerPhone || '',
+              visiting: vp.visiting || '',
+              purpose: vp.purpose || '',
+              notes: passNote,
+              approvalStatus: 'approved',
+              whatsappSentAt: '',
+              timeIn: nowIso,
+              timeOut: '',
+              photo: vp.photo || '',
+              photoUrl: isSafeHttpUrl(vp.photoUrl) ? vp.photoUrl : '',
+              visitorPassId: vp.id,
+            };
+            entries.unshift(targetEntry);
+            saveEntries();
+            syncEntryToAppsScript(targetEntry, Boolean(targetEntry.photo && !targetEntry.photoUrl));
+          }
+
+          vp.lastEntryStatus = actionLabel;
+          vp.lastEntryTime = nowIso;
+          vp.updatedAt = nowIso;
+          lastVpMutationAt = Date.now();
+          saveVisitorPasses();
+          syncVisitorPassToSheet('save_visitor_pass', vp).then(function () {
+            scheduleAutoSync(1200);
+          });
+
+          render();
+          if (!visitorPassOverlay.hidden) renderVisitorPassList();
+          if (!vpDetailOverlay.hidden && activeVpDetailId === vp.id) renderVpDetail(vp.id);
+          if (!options.silentToast) {
+            showToast(vp.name + (actionLabel === 'inside' ? ' marked ENTERED (Pre-Approved)' : ' marked CHECKED OUT'), null);
+          }
+          return { pass: vp, entry: targetEntry, action: actionLabel, time: nowIso };
+        }
+
+        function renderVpDetail(passId) {
+          var vp = visitorPasses.find(function (x) { return x.id === passId; });
+          if (!vp) return;
+          activeVpDetailId = vp.id;
+          vpDetailPhoto.innerHTML = getVpThumbHtml(vp);
+          vpDetailKicker.textContent = vp.status === 'approved' ? 'Pre-Approved Visitor Pass' : 'Pending Visitor Pass';
+          vpDetailName.textContent = vp.name;
+
+          var bHtml = vp.status === 'approved'
+            ? '<span class="vp-badge is-approved">Pre-Approved</span>'
+            : '<span class="vp-badge is-pending">Pending Approval</span>';
+          bHtml += '<span class="vp-badge" style="background:rgba(255,255,255,0.14); color:#fde68a; border:1px solid rgba(251,191,36,0.35);">' + escapeHtml(vp.type || 'Guest') + '</span>';
+          if (vp.lastEntryStatus === 'inside') bHtml += '<span class="vp-badge is-inside">Currently Inside</span>';
+          else if (vp.lastEntryStatus === 'outside') bHtml += '<span class="vp-badge is-outside">Checked Out</span>';
+          vpDetailBadges.innerHTML = bHtml;
+
+          vpDetailHomeMain.textContent = 'Block ' + (vp.block || '-') + ' · Home ' + (vp.homeNo || '-');
+          vpDetailHomeOwner.textContent = [vp.ownerName, vp.ownerPhone].filter(Boolean).join(' · ') || 'No owner contact added';
+
+          var fields = [
+            { label: 'Phone', val: vp.phone || '—' },
+            { label: 'Visitor Type', val: vp.type || 'Guest' },
+            { label: 'Visiting', val: vp.visiting || '—' },
+            { label: 'Purpose', val: vp.purpose || '—' },
+            { label: 'Pass ID', val: vp.qrCode || makeVisitorPassQrPayload(vp.id), mono: true },
+            { label: 'Last Scan', val: vp.lastEntryTime ? ((vp.lastEntryStatus === 'inside' ? 'Entered · ' : 'Out · ') + formatShortDate(vp.lastEntryTime) + ' ' + formatTime(vp.lastEntryTime)) : 'Not scanned yet' },
+          ];
+          if (vp.notes) fields.push({ label: 'Notes', val: vp.notes, full: true });
+          vpDetailGrid.innerHTML = fields.map(function (f) {
+            return (
+              '<div class="vp-detail-item' + (f.full ? ' full' : '') + '">' +
+              '<div class="vp-detail-label">' + escapeHtml(f.label) + '</div>' +
+              '<div class="vp-detail-val' + (f.mono ? ' mono' : '') + '">' + escapeHtml(f.val) + '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          var isInsideNow = Boolean(findActiveInsideEntryForPass(vp)) || vp.lastEntryStatus === 'inside';
+          vpDetailToggleEntryBtn.textContent = isInsideNow ? 'Check Out Visitor' : 'Mark Entered';
+          vpDetailGenQrBtn.disabled = false;
+
+          if (vp.qrPdfUrl && isSafeHttpUrl(vp.qrPdfUrl)) {
+            vpDetailOpenPdfLink.href = vp.qrPdfUrl;
+            vpDetailOpenPdfLink.hidden = false;
+          } else {
+            vpDetailOpenPdfLink.hidden = true;
+          }
+        }
+
+        function openVpDetailOverlay(passId) {
+          renderVpDetail(passId);
+          vpDetailOverlay.hidden = false;
+        }
+
+        function closeVpDetailOverlay() {
+          activeVpDetailId = null;
+          vpDetailOverlay.hidden = true;
+        }
+
+        function setVpFormStatusUi(st) {
+          vpFormStatus = st === 'pending' ? 'pending' : 'approved';
+          document.querySelectorAll('.vp-approval-opt').forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-vp-status') === vpFormStatus ? 'true' : 'false');
+          });
+        }
+
+        function refreshVpFormPhotoUi() {
+          if (vpFormPhotoData && isSafeImageDataUrl(vpFormPhotoData)) {
+            vpPhotoPreview.innerHTML = '<img src="' + vpFormPhotoData + '" alt="Visitor photo" />';
+            vpPhotoHint.textContent = 'Photo attached and ready for pass & QR card.';
+            vpPhotoRemoveBtn.hidden = false;
+          } else if (vpFormPhotoUrl && isSafeHttpUrl(vpFormPhotoUrl)) {
+            var fid = extractDriveFileId(vpFormPhotoUrl);
+            var src = fid ? ('https://drive.google.com/thumbnail?id=' + encodeURIComponent(fid) + '&sz=w320') : vpFormPhotoUrl;
+            vpPhotoPreview.innerHTML = '<img src="' + escapeHtml(src) + '" alt="Visitor photo" />';
+            vpPhotoHint.textContent = 'Stored Drive photo loaded from Visitor Log.';
+            vpPhotoRemoveBtn.hidden = false;
+          } else {
+            vpPhotoPreview.innerHTML = 'No Photo';
+            vpPhotoHint.textContent = 'Loaded automatically when picked from log, or upload one.';
+            vpPhotoRemoveBtn.hidden = true;
+          }
+        }
+
+        function populateVpBlockDropdown(selectedBlock) {
+          var blocks = getUniqueBlocks();
+          var html = '<option value="">Select block</option>';
+          blocks.forEach(function (b) {
+            html += '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>';
+          });
+          vpBlockSelect.innerHTML = html;
+          vpBlockSelect.disabled = blocks.length === 0;
+          vpBlockSelect.value = (selectedBlock && blocks.indexOf(selectedBlock) !== -1) ? selectedBlock : '';
+        }
+
+        function populateVpHomeDropdown(blockVal, selectedHomeNo) {
+          if (!blockVal) {
+            vpHomeSelect.innerHTML = '<option value="">Select block first</option>';
+            vpHomeSelect.disabled = true;
+            return;
+          }
+          var matching = consolidateHomesList(
+            homes.filter(function (h) { return h.block.trim().toLowerCase() === blockVal.trim().toLowerCase(); })
+          ).sort(function (a, b) {
+            return a.homeNo.localeCompare(b.homeNo, undefined, { numeric: true });
+          });
+          var html = '<option value="">Select home no</option>';
+          matching.forEach(function (h) {
+            html += '<option value="' + escapeHtml(h.homeNo) + '">' + escapeHtml(h.homeNo) + '</option>';
+          });
+          vpHomeSelect.innerHTML = html;
+          vpHomeSelect.disabled = matching.length === 0;
+          vpHomeSelect.value = (selectedHomeNo && matching.some(function (h) { return h.homeNo === selectedHomeNo; })) ? selectedHomeNo : '';
+        }
+
+        function autoFillVpOwnerFromHome() {
+          var home = findHomeByBlockAndNo(vpBlockSelect.value, vpHomeSelect.value);
+          if (!home) return;
+          var list = getHomeResidents(home);
+          if (list.length > 0) {
+            vpOwnerNameInput.value = list[0].name || '';
+            vpOwnerPhoneInput.value = list[0].phone || '';
+          }
+        }
+
+        function renderVpLogPickerResults() {
+          var q = String(vpLogSearchInput.value || '').trim().toLowerCase();
+          vpLogPickerClearBtn.hidden = !q;
+          var matches = entries.filter(function (e) {
+            if (!q) return true;
+            var hay = [e.name, e.phone, e.block, e.homeNo, e.type, e.purpose].join(' ').toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
+          // Dedupe by name + phone + block + homeNo so picker stays clean
+          var seen = {};
+          var unique = [];
+          for (var i = 0; i < matches.length && unique.length < 15; i++) {
+            var m = matches[i];
+            var k = [m.name, m.phone, m.block, m.homeNo].join('|').toLowerCase();
+            if (seen[k]) continue;
+            seen[k] = true;
+            unique.push(m);
+          }
+          if (unique.length === 0) {
+            vpLogResults.hidden = true;
+            vpLogResults.innerHTML = '';
+            return;
+          }
+          vpLogResults.hidden = false;
+          vpLogResults.innerHTML = unique.map(function (e) {
+            var thumb = (e.photo && isSafeImageDataUrl(e.photo))
+              ? '<img src="' + e.photo + '" alt="" />'
+              : (isSafeHttpUrl(e.photoUrl)
+                  ? '<img src="' + escapeHtml(extractDriveFileId(e.photoUrl) ? ('https://drive.google.com/thumbnail?id=' + encodeURIComponent(extractDriveFileId(e.photoUrl)) + '&sz=w160') : e.photoUrl) + '" alt="" loading="lazy" />'
+                  : escapeHtml(String(e.name || 'V').charAt(0).toUpperCase()));
+            return (
+              '<button type="button" class="vp-log-item" data-vp-pick-entry="' + escapeHtml(e.id) + '">' +
+              '<span class="vp-log-item-thumb">' + thumb + '</span>' +
+              '<span style="flex:1; min-width:0;">' +
+              '<strong style="display:block; font-size:13.5px; color:var(--text);">' + escapeHtml(e.name) + '</strong>' +
+              '<span style="display:block; font-size:11.5px; color:var(--text-secondary);">' + escapeHtml([e.type, e.phone, (e.block && e.homeNo ? ('Block ' + e.block + '-' + e.homeNo) : '')].filter(Boolean).join(' · ')) + '</span>' +
+              '</span>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        function applyLogEntryToVpForm(entryId) {
+          var src = entries.find(function (e) { return e.id === entryId; });
+          if (!src) return;
+          vpNameInput.value = src.name || '';
+          vpTypeSelect.value = src.type || 'Guest';
+          vpPhoneInput.value = src.phone || '';
+          populateVpBlockDropdown(src.block || '');
+          populateVpHomeDropdown(src.block || '', src.homeNo || '');
+          vpOwnerNameInput.value = src.ownerName || '';
+          vpOwnerPhoneInput.value = src.ownerPhone || '';
+          if (!vpOwnerNameInput.value && src.block && src.homeNo) autoFillVpOwnerFromHome();
+          vpVisitingInput.value = src.visiting || '';
+          vpPurposeInput.value = src.purpose || '';
+          vpNotesInput.value = src.notes || '';
+          vpFormPhotoData = (src.photo && isSafeImageDataUrl(src.photo)) ? src.photo : '';
+          vpFormPhotoUrl = isSafeHttpUrl(src.photoUrl) ? src.photoUrl : '';
+          refreshVpFormPhotoUi();
+          vpLogResults.hidden = true;
+          vpLogSearchInput.value = src.name || '';
+          vpLogPickerClearBtn.hidden = false;
+          showToast('Details & photo loaded from log', null);
+        }
+
+        function openVpFormModal(passToEdit) {
+          vpFormError.classList.remove('visible');
+          vpFormError.textContent = '';
+          vpLogSearchInput.value = '';
+          vpLogResults.hidden = true;
+          vpLogPickerClearBtn.hidden = true;
+          vpPhotoFileInput.value = '';
+
+          if (passToEdit) {
+            editingVpId = passToEdit.id;
+            vpFormModalTitle.textContent = 'Edit Visitor Pass';
+            saveVpFormBtn.textContent = 'Update Pass';
+            vpLogPickerBox.hidden = true;
+            vpNameInput.value = passToEdit.name || '';
+            vpTypeSelect.value = passToEdit.type || 'Guest';
+            vpPhoneInput.value = passToEdit.phone || '';
+            populateVpBlockDropdown(passToEdit.block || '');
+            populateVpHomeDropdown(passToEdit.block || '', passToEdit.homeNo || '');
+            vpOwnerNameInput.value = passToEdit.ownerName || '';
+            vpOwnerPhoneInput.value = passToEdit.ownerPhone || '';
+            vpVisitingInput.value = passToEdit.visiting || '';
+            vpPurposeInput.value = passToEdit.purpose || '';
+            vpNotesInput.value = passToEdit.notes || '';
+            vpFormPhotoData = passToEdit.photo || '';
+            vpFormPhotoUrl = passToEdit.photoUrl || '';
+            setVpFormStatusUi(passToEdit.status || 'approved');
+          } else {
+            editingVpId = null;
+            vpFormModalTitle.textContent = 'Create Visitor Pass';
+            saveVpFormBtn.textContent = 'Save & Generate Pass';
+            vpLogPickerBox.hidden = false;
+            vpNameInput.value = '';
+            vpTypeSelect.value = 'Guest';
+            vpPhoneInput.value = '';
+            populateVpBlockDropdown('');
+            populateVpHomeDropdown('', '');
+            vpOwnerNameInput.value = '';
+            vpOwnerPhoneInput.value = '';
+            vpVisitingInput.value = '';
+            vpPurposeInput.value = '';
+            vpNotesInput.value = '';
+            vpFormPhotoData = '';
+            vpFormPhotoUrl = '';
+            setVpFormStatusUi('approved');
+          }
+          refreshVpFormPhotoUi();
+          vpFormModal.classList.add('open');
+        }
+
+        function closeVpFormModal() {
+          editingVpId = null;
+          vpFormModal.classList.remove('open');
+        }
+
+        function handleVpFormSubmit(ev) {
+          ev.preventDefault();
+          vpFormError.classList.remove('visible');
+          var nameVal = vpNameInput.value.trim();
+          var blockVal = vpBlockSelect.value;
+          var homeNoVal = vpHomeSelect.value;
+          if (!nameVal) {
+            vpFormError.textContent = 'Please enter visitor name.';
+            vpFormError.classList.add('visible');
+            return;
+          }
+          if (!blockVal || !homeNoVal) {
+            vpFormError.textContent = 'Please select Block and Home No for this pass.';
+            vpFormError.classList.add('visible');
+            return;
+          }
+
+          var nowIso = new Date().toISOString();
+          var existing = editingVpId ? visitorPasses.find(function (x) { return x.id === editingVpId; }) : null;
+          var id = existing ? existing.id : ('vp_' + generateId());
+          var passObj = normalizeVisitorPass({
+            id: id,
+            name: nameVal,
+            type: vpTypeSelect.value || 'Guest',
+            phone: vpPhoneInput.value.trim(),
+            block: blockVal,
+            homeNo: homeNoVal,
+            ownerName: vpOwnerNameInput.value.trim(),
+            ownerPhone: vpOwnerPhoneInput.value.trim(),
+            visiting: vpVisitingInput.value.trim(),
+            purpose: vpPurposeInput.value.trim(),
+            notes: vpNotesInput.value.trim(),
+            photo: vpFormPhotoData,
+            photoUrl: vpFormPhotoUrl,
+            status: vpFormStatus,
+            qrCode: existing && existing.qrCode ? existing.qrCode : makeVisitorPassQrPayload(id),
+            qrPdfUrl: existing ? existing.qrPdfUrl : '',
+            lastEntryStatus: existing ? existing.lastEntryStatus : '',
+            lastEntryTime: existing ? existing.lastEntryTime : '',
+            updatedAt: nowIso,
+          });
+
+          delete deletedVpIds[id];
+          if (existing) {
+            var idx = visitorPasses.findIndex(function (x) { return x.id === id; });
+            if (idx !== -1) visitorPasses[idx] = passObj;
+          } else {
+            visitorPasses.unshift(passObj);
+          }
+          lastVpMutationAt = Date.now();
+          saveVisitorPasses();
+          syncVisitorPassToSheet('save_visitor_pass', passObj).then(function () {
+            scheduleAutoSync(1200);
+          });
+
+          var wasEdit = Boolean(existing);
+          closeVpFormModal();
+          renderVisitorPassList();
+          if (!vpDetailOverlay.hidden && activeVpDetailId === passObj.id) renderVpDetail(passObj.id);
+          showToast(wasEdit ? 'Visitor pass updated' : 'Visitor pass created', null);
+
+          if (!wasEdit && passObj.status === 'approved') {
+            openVpQrModal(passObj.id);
+          }
+        }
+
+        // Load visitor photo safely for canvas (only inline dataUrl or CORS-friendly Drive thumbnail)
+        function loadPassPhotoImageForCanvas(pass) {
+          return new Promise(function (resolve) {
+            var src = '';
+            if (pass && pass.photo && isSafeImageDataUrl(pass.photo)) {
+              src = pass.photo;
+            } else if (pass && pass.photoUrl && isSafeHttpUrl(pass.photoUrl)) {
+              var fid = extractDriveFileId(pass.photoUrl);
+              src = fid ? ('https://drive.google.com/thumbnail?id=' + encodeURIComponent(fid) + '&sz=w400') : pass.photoUrl;
+            }
+            if (!src) { resolve(null); return; }
+            var img = new Image();
+            if (src.indexOf('data:') !== 0) img.crossOrigin = 'anonymous';
+            var done = false;
+            var timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 3500);
+            img.onload = function () { if (!done) { done = true; clearTimeout(timer); resolve(img); } };
+            img.onerror = function () { if (!done) { done = true; clearTimeout(timer); resolve(null); } };
+            img.src = src;
+          });
+        }
+
+        // MODERN SIMPLE BLUE-GRADIENT & WHITE VISITOR PASS QR CARD (Clean, minimal, no gold / no heavy borders)
+        function renderVisitorPassQrCanvas(pass, targetCanvas, photoImg, skipLogo) {
+          var canvas = targetCanvas || document.createElement('canvas');
+          var SCALE = 2; // Crisp HD 1080 x 1720
+          var W = 540;
+          var H = 860;
+          canvas.width = W * SCALE;
+          canvas.height = H * SCALE;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) return null;
+
+          ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+
+          var qrPayload = pass.qrCode || makeVisitorPassQrPayload(pass.id);
+          var societyText = String((settings && settings.societyName) || '').trim();
+
+          // 1. Clean crisp white card background
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          // 2. Modern Royal-to-Sky Blue Gradient Top Header
+          var headerH = 166;
+          var headGrad = ctx.createLinearGradient(0, 0, W, headerH);
+          headGrad.addColorStop(0, '#1e40af');
+          headGrad.addColorStop(0.55, '#2563eb');
+          headGrad.addColorStop(1, '#0ea5e9');
+          ctx.fillStyle = headGrad;
+          ctx.fillRect(0, 0, W, headerH);
+
+          // Soft subtle circle highlight inside blue header
+          var headGlow = ctx.createRadialGradient(W - 40, 20, 10, W - 40, 20, 170);
+          headGlow.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+          headGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = headGlow;
+          ctx.fillRect(0, 0, W, headerH);
+
+          // Clean white logo strip so the wide HD Gatezy logo renders razor-sharp
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+          drawRoundedRectPath(ctx, 36, 24, W - 72, 76, 14);
+          ctx.fill();
+
+          ctx.textAlign = 'center';
+          var hasLogo = !skipLogo && gatezyLogoState === 'loaded' && gatezyLogoImg && gatezyLogoImg.naturalWidth > 0;
+          if (hasLogo) {
+            var maxLW = W - 120;
+            var maxLH = 50;
+            var ratio = gatezyLogoImg.naturalWidth / gatezyLogoImg.naturalHeight;
+            var dw = maxLW;
+            var dh = dw / ratio;
+            if (dh > maxLH) { dh = maxLH; dw = dh * ratio; }
+            ctx.drawImage(gatezyLogoImg, (W - dw) / 2, 37 + (maxLH - dh) / 2, dw, dh);
+          } else {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '800 30px "Plus Jakarta Sans", -apple-system, sans-serif';
+            ctx.fillText('Gatezy', W / 2, 72);
+          }
+
+          // Society name + clean pass badge inside blue header
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.font = '600 13px "Plus Jakarta Sans", -apple-system, sans-serif';
+          ctx.fillText((societyText ? ('VISITOR PASS · ' + societyText.toUpperCase()) : 'SECURITY VISITOR PASS').slice(0, 44), W / 2, 121);
+
+          ctx.fillStyle = pass.status === 'approved' ? 'rgba(255, 255, 255, 0.22)' : 'rgba(15, 23, 42, 0.22)';
+          drawRoundedRectPath(ctx, W / 2 - 110, 130, 220, 24, 12);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 11px "Plus Jakarta Sans", -apple-system, sans-serif';
+          ctx.fillText(pass.status === 'approved' ? 'PRE-APPROVED VISITOR' : 'PENDING APPROVAL', W / 2, 146);
+
+          // 3. Visitor Photo Circle + Name / Type / Phone (on crisp white)
+          var photoX = 40;
+          var photoY = 194;
+          var photoR = 44;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(photoX + photoR, photoY + photoR, photoR, 0, Math.PI * 2);
+          ctx.closePath();
+          var avGrad = ctx.createLinearGradient(photoX, photoY, photoX + photoR * 2, photoY + photoR * 2);
+          avGrad.addColorStop(0, '#2563eb');
+          avGrad.addColorStop(1, '#0ea5e9');
+          ctx.fillStyle = avGrad;
+          ctx.fill();
+          ctx.clip();
+          if (photoImg && photoImg.naturalWidth > 0) {
+            var iw = photoImg.naturalWidth;
+            var ih = photoImg.naturalHeight;
+            var sc = Math.max((photoR * 2) / iw, (photoR * 2) / ih);
+            ctx.drawImage(photoImg, photoX + photoR - (iw * sc) / 2, photoY + photoR - (ih * sc) / 2, iw * sc, ih * sc);
+          } else {
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(String(pass.name || 'V').trim().charAt(0).toUpperCase(), photoX + photoR, photoY + photoR + 12);
+          }
+          ctx.restore();
+
+          // Soft single blue hairline ring around photo
+          ctx.strokeStyle = '#bfdbfe';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(photoX + photoR, photoY + photoR, photoR + 1, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#0f172a';
+          var vName = String(pass.name || 'Visitor').trim();
+          ctx.font = '700 ' + (vName.length > 18 ? 22 : 25) + 'px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(vName.slice(0, 24), 148, 224);
+
+          ctx.fillStyle = '#2563eb';
+          ctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText([pass.type || 'Guest', pass.purpose].filter(Boolean).join(' · ').slice(0, 34), 148, 247);
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '500 14.5px "JetBrains Mono", monospace';
+          ctx.fillText(pass.phone || 'No phone provided', 148, 270);
+
+          // 4. Clean Light-Blue Home Details Strip (no heavy border)
+          ctx.fillStyle = '#f0f7ff';
+          drawRoundedRectPath(ctx, 36, 306, W - 72, 84, 14);
+          ctx.fill();
+          ctx.fillStyle = '#2563eb';
+          drawRoundedRectPath(ctx, 36, 306, 6, 84, 3);
+          ctx.fill();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#1d4ed8';
+          ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('HOME DETAILS', 56, 329);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 23px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(('Block ' + (pass.block || '-') + '  ·  Home ' + (pass.homeNo || '-')).slice(0, 26), 56, 357);
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '500 13px "Plus Jakarta Sans", sans-serif';
+          var hostLine = [pass.ownerName ? ('Host: ' + pass.ownerName) : '', pass.ownerPhone || ''].filter(Boolean).join(' · ') || 'Registered Society Residence';
+          ctx.fillText(hostLine.slice(0, 46), 56, 378);
+
+          // 5. Simple Clean QR Frame on White Background (subtle hairline border only)
+          var qrBoxSize = 332;
+          var qrBoxX = (W - qrBoxSize) / 2;
+          var qrBoxY = 416;
+          ctx.fillStyle = '#ffffff';
+          drawRoundedRectPath(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 18);
+          ctx.fill();
+          ctx.strokeStyle = '#dbeafe';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          if (typeof window.qrcode === 'function') {
+            var qr = window.qrcode(0, 'M');
+            qr.addData(qrPayload);
+            qr.make();
+            var count = qr.getModuleCount();
+            var quiet = 3;
+            var total = count + quiet * 2;
+            var drawArea = qrBoxSize - 24;
+            var cell = drawArea / total;
+            var sx = qrBoxX + 12;
+            var sy = qrBoxY + 12;
+            // Subtle modern deep-blue gradient QR modules (high contrast for instant scanning)
+            var qrGrad = ctx.createLinearGradient(sx, sy, sx + drawArea, sy + drawArea);
+            qrGrad.addColorStop(0, '#0f172a');
+            qrGrad.addColorStop(1, '#1d4ed8');
+            ctx.fillStyle = qrGrad;
+            for (var r = 0; r < count; r++) {
+              for (var c = 0; c < count; c++) {
+                if (!qr.isDark(r, c)) continue;
+                var mx = sx + (c + quiet) * cell;
+                var my = sy + (r + quiet) * cell;
+                var rad = Math.max(0.8, cell * 0.24);
+                drawRoundedRectPath(ctx, mx, my, cell + 0.25, cell + 0.25, rad);
+                ctx.fill();
+              }
+            }
+          }
+
+          // 6. Clean Minimal Footer
+          ctx.textAlign = 'center';
+          if (pass.visiting) {
+            ctx.fillStyle = '#334155';
+            ctx.font = '600 13.5px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(('Visiting: ' + pass.visiting).slice(0, 42), W / 2, 778);
+          }
+          ctx.fillStyle = '#1d4ed8';
+          ctx.font = '600 14.5px "JetBrains Mono", monospace';
+          ctx.fillText(qrPayload, W / 2, 804);
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Show at security gate for instant scan entry', W / 2, 828);
+
+          // Single subtle outer edge line
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
+
+          return canvas;
+        }
+
+        // Pure Vanilla JS PDF 1.4 Generator (wraps high-res JPEG canvas into a valid downloadable PDF — zero libraries!)
+        function canvasToPdfDataUrl(canvas) {
+          var jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+          var base64Str = jpegDataUrl.split(',')[1];
+          var binStr = atob(base64Str);
+          var imgBytes = new Uint8Array(binStr.length);
+          for (var i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+          // Page size in PDF points preserving exact pass aspect ratio (360pt wide)
+          var pageW = 360;
+          var pageH = Math.round((canvas.height / canvas.width) * pageW);
+
+          var encoder = new TextEncoder();
+          var parts = [];
+          var offset = 0;
+          var offsets = [0];
+
+          function pushStr(s) {
+            var b = encoder.encode(s);
+            parts.push(b);
+            offset += b.length;
+          }
+          function pushBytes(b) {
+            parts.push(b);
+            offset += b.length;
+          }
+
+          pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+          offsets.push(offset);
+          pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+          offsets.push(offset);
+          pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+          offsets.push(offset);
+          pushStr('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW + ' ' + pageH + '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+
+          offsets.push(offset);
+          pushStr('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + canvas.width + ' /Height ' + canvas.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + imgBytes.length + ' >>\nstream\n');
+          pushBytes(imgBytes);
+          pushStr('\nendstream\nendobj\n');
+
+          var contentStream = 'q\n' + pageW + ' 0 0 ' + pageH + ' 0 0 cm\n/Im0 Do\nQ\n';
+          offsets.push(offset);
+          pushStr('5 0 obj\n<< /Length ' + contentStream.length + ' >>\nstream\n' + contentStream + 'endstream\nendobj\n');
+
+          var xrefStart = offset;
+          pushStr('xref\n0 6\n0000000000 65535 f \n');
+          for (var j = 1; j <= 5; j++) {
+            var numStr = String(offsets[j]);
+            while (numStr.length < 10) numStr = '0' + numStr;
+            pushStr(numStr + ' 00000 n \n');
+          }
+          pushStr('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xrefStart + '\n%%EOF');
+
+          // Merge byte arrays and encode to base64
+          var totalLen = 0;
+          for (var p = 0; p < parts.length; p++) totalLen += parts[p].length;
+          var pdfBytes = new Uint8Array(totalLen);
+          var pos = 0;
+          for (var q = 0; q < parts.length; q++) {
+            pdfBytes.set(parts[q], pos);
+            pos += parts[q].length;
+          }
+          var chunks = [];
+          var CHUNK = 0x8000;
+          for (var k = 0; k < pdfBytes.length; k += CHUNK) {
+            chunks.push(String.fromCharCode.apply(null, pdfBytes.subarray(k, k + CHUNK)));
+          }
+          return 'data:application/pdf;base64,' + btoa(chunks.join(''));
+        }
+
+        function exportVpQrPdfSafe(pass, canvasEl) {
+          return loadPassPhotoImageForCanvas(pass).then(function (photoImg) {
+            return ensureGatezyLogoLoaded().then(function () {
+              try {
+                renderVisitorPassQrCanvas(pass, canvasEl, photoImg, false);
+                return canvasToPdfDataUrl(canvasEl);
+              } catch (err) {
+                // Retry cleanly without external cross-origin images if tainted canvas occurs
+                renderVisitorPassQrCanvas(pass, canvasEl, null, true);
+                return canvasToPdfDataUrl(canvasEl);
+              }
+            });
+          });
+        }
+
+        function refreshVpQrModalUi(pass) {
+          var socName = String((settings && settings.societyName) || '').trim();
+          var waPhone = normalizeWaPhone(pass.phone || pass.ownerPhone || '');
+          var msg =
+            (socName ? ('Pre-Approved Gatezy Visitor Pass — ' + socName) : 'Pre-Approved Gatezy Visitor Pass') + '\n' +
+            'Visitor: ' + pass.name + ' (' + (pass.type || 'Guest') + ')\n' +
+            'Home: Block ' + (pass.block || '-') + ' - ' + (pass.homeNo || '-') + (pass.ownerName ? (' (' + pass.ownerName + ')') : '') + '\n' +
+            'Pass ID: ' + (pass.qrCode || makeVisitorPassQrPayload(pass.id)) + '\n' +
+            (pass.qrPdfUrl ? ('Download QR Pass PDF: ' + pass.qrPdfUrl + '\n') : '') +
+            'Show this QR pass at the security gate for instant entry.';
+          vpQrWhatsappLink.href = waPhone ? ('https://wa.me/' + waPhone + '?text=' + encodeURIComponent(msg)) : ('https://wa.me/?text=' + encodeURIComponent(msg));
+          if (pass.qrPdfUrl && isSafeHttpUrl(pass.qrPdfUrl)) {
+            vpQrOpenDriveLink.href = pass.qrPdfUrl;
+            vpQrOpenDriveLink.hidden = false;
+            vpQrDriveStatus.textContent = 'PDF saved in Google Drive (ready to share/download anytime).';
+          } else {
+            vpQrOpenDriveLink.hidden = true;
+            vpQrDriveStatus.textContent = 'Tap "Save PDF to Drive" to store this pass PDF in Google Drive.';
+          }
+        }
+
+        function openVpQrModal(passId) {
+          var vp = visitorPasses.find(function (x) { return x.id === passId; });
+          if (!vp) return;
+          activeVpQrId = vp.id;
+          refreshVpQrModalUi(vp);
+          vpQrModal.classList.add('open');
+          loadPassPhotoImageForCanvas(vp).then(function (photoImg) {
+            ensureGatezyLogoLoaded().then(function () {
+              if (activeVpQrId === vp.id) {
+                renderVisitorPassQrCanvas(vp, vpQrCanvas, photoImg, false);
+              }
+            });
+          });
+        }
+
+        function closeVpQrModal() {
+          activeVpQrId = null;
+          vpQrModal.classList.remove('open');
+        }
+
+        function exportVpQrPngSafe(pass, canvasEl) {
+          return loadPassPhotoImageForCanvas(pass).then(function (photoImg) {
+            return ensureGatezyLogoLoaded().then(function () {
+              try {
+                renderVisitorPassQrCanvas(pass, canvasEl, photoImg, false);
+                return canvasEl.toDataURL('image/png');
+              } catch (err) {
+                renderVisitorPassQrCanvas(pass, canvasEl, null, true);
+                return canvasEl.toDataURL('image/png');
+              }
+            });
+          });
+        }
+
+        function downloadVisitorPassPng(passId) {
+          var vp = visitorPasses.find(function (x) { return x.id === passId; });
+          if (!vp) return;
+          var tmp = vpQrModal.classList.contains('open') && activeVpQrId === vp.id ? vpQrCanvas : document.createElement('canvas');
+          showToast('Preparing PNG...', null);
+          exportVpQrPngSafe(vp, tmp).then(function (pngDataUrl) {
+            var a = document.createElement('a');
+            a.download = sanitizeQrFileName(vp.name + ' - ' + vp.block + '-' + vp.homeNo + ' Pass') + '.png';
+            a.href = pngDataUrl;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('Visitor Pass PNG downloaded', null);
+          });
+        }
+
+        function downloadVisitorPassPdf(passId) {
+          var vp = visitorPasses.find(function (x) { return x.id === passId; });
+          if (!vp) return;
+          var tmp = vpQrModal.classList.contains('open') && activeVpQrId === vp.id ? vpQrCanvas : document.createElement('canvas');
+          showToast('Preparing PDF...', null);
+          exportVpQrPdfSafe(vp, tmp).then(function (pdfDataUrl) {
+            var a = document.createElement('a');
+            a.download = sanitizeQrFileName(vp.name + ' - ' + vp.block + '-' + vp.homeNo + ' Pass') + '.pdf';
+            a.href = pdfDataUrl;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('Visitor Pass PDF downloaded', null);
+          });
+        }
+
+        function uploadVisitorPassPdfToDrive(passId) {
+          var vp = visitorPasses.find(function (x) { return x.id === passId; });
+          if (!vp) return;
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url)) {
+            showToast('Cloud sync URL not available', null);
+            return;
+          }
+          vpQrSaveDriveBtn.disabled = true;
+          vpQrSaveDriveBtn.textContent = 'Saving PDF...';
+          vpQrDriveStatus.textContent = 'Generating & uploading PDF to Google Drive...';
+          var tmp = vpQrModal.classList.contains('open') && activeVpQrId === vp.id ? vpQrCanvas : document.createElement('canvas');
+          exportVpQrPdfSafe(vp, tmp)
+            .then(function (pdfDataUrl) {
+              return fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                  action: 'upload_visitor_pass_pdf',
+                  passId: vp.id,
+                  visitorName: vp.name,
+                  block: vp.block,
+                  homeNo: vp.homeNo,
+                  qrCode: vp.qrCode || makeVisitorPassQrPayload(vp.id),
+                  existingPdfUrl: vp.qrPdfUrl || '',
+                  pdfDataUrl: pdfDataUrl,
+                  pass: {
+                    id: vp.id, name: vp.name, type: vp.type, phone: vp.phone,
+                    block: vp.block, homeNo: vp.homeNo, ownerName: vp.ownerName,
+                    ownerPhone: vp.ownerPhone, visiting: vp.visiting, purpose: vp.purpose,
+                    notes: vp.notes, photoUrl: vp.photoUrl, status: vp.status,
+                    qrCode: vp.qrCode || makeVisitorPassQrPayload(vp.id),
+                    lastEntryStatus: vp.lastEntryStatus, lastEntryTime: vp.lastEntryTime,
+                  },
+                }),
+              }).then(function (r) { return r.json().catch(function () { return null; }); });
+            })
+            .then(function (res) {
+              vpQrSaveDriveBtn.disabled = false;
+              vpQrSaveDriveBtn.textContent = 'Save PDF to Drive';
+              if (res && res.ok && isSafeHttpUrl(res.qrPdfUrl)) {
+                vp.qrPdfUrl = res.qrPdfUrl;
+                vp.updatedAt = res.updatedAt || new Date().toISOString();
+                if (res.folderUrl && isSafeHttpUrl(res.folderUrl)) {
+                  settings.vpFolderUrl = res.folderUrl;
+                  saveSettings();
+                  updateVpFolderUi();
+                }
+                lastVpMutationAt = Date.now();
+                saveVisitorPasses();
+                refreshVpQrModalUi(vp);
+                if (!visitorPassOverlay.hidden) renderVisitorPassList();
+                if (!vpDetailOverlay.hidden && activeVpDetailId === vp.id) renderVpDetail(vp.id);
+                showToast('PDF saved in Google Drive!', null);
+              } else {
+                vpQrDriveStatus.textContent = (res && res.error) ? res.error : 'Upload failed — redeploy Apps Script (v2.4-visitor-pass).';
+                showToast('Drive PDF upload failed', null);
+              }
+            })
+            .catch(function () {
+              vpQrSaveDriveBtn.disabled = false;
+              vpQrSaveDriveBtn.textContent = 'Save PDF to Drive';
+              vpQrDriveStatus.textContent = 'Network error while uploading PDF.';
+              showToast('Upload failed — check internet', null);
+            });
+        }
+
+        // Topbar Direct Single QR Scanner Button (Residents + Pre-Approved Visitor Passes)
+        document.getElementById('topQrScanBtn').addEventListener('click', startQrScanner);
+
+        // Visitor Pass Menu & Overlay Events
+        document.getElementById('chooseDirVisitorPassBtn').addEventListener('click', openVisitorPassOverlay);
+        document.getElementById('closeVisitorPassOverlayBtn').addEventListener('click', closeVisitorPassOverlay);
+        document.getElementById('fabAddVisitorPassBtn').addEventListener('click', function () {
+          openVpFormModal(null);
+        });
+        vpSearchInput.addEventListener('input', renderVisitorPassList);
+        vpStatusTabs.addEventListener('click', function (ev) {
+          var tab = ev.target.closest('[data-vp-filter]');
+          if (!tab) return;
+          activeVpFilter = tab.getAttribute('data-vp-filter') || 'all';
+          vpStatusTabs.querySelectorAll('[data-vp-filter]').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === tab ? 'true' : 'false');
+          });
+          renderVisitorPassList();
+        });
+        vpList.addEventListener('click', function (ev) {
+          var row = ev.target.closest('[data-vp-open]');
+          if (!row) return;
+          openVpDetailOverlay(row.getAttribute('data-vp-open'));
+        });
+
+        // Full-Screen Detail Events
+        document.getElementById('closeVpDetailOverlayBtn').addEventListener('click', closeVpDetailOverlay);
+        vpDetailGenQrBtn.addEventListener('click', function () {
+          if (activeVpDetailId) openVpQrModal(activeVpDetailId);
+        });
+        vpDetailToggleEntryBtn.addEventListener('click', function () {
+          if (activeVpDetailId) toggleVisitorPassEntry(activeVpDetailId, {});
+        });
+        vpDetailDownloadPdfBtn.addEventListener('click', function () {
+          if (activeVpDetailId) downloadVisitorPassPdf(activeVpDetailId);
+        });
+        vpDetailEditBtn.addEventListener('click', function () {
+          var vp = visitorPasses.find(function (x) { return x.id === activeVpDetailId; });
+          if (vp) openVpFormModal(vp);
+        });
+        vpDetailDeleteBtn.addEventListener('click', function () {
+          var vp = visitorPasses.find(function (x) { return x.id === activeVpDetailId; });
+          if (!vp) return;
+          deletedVpIds[vp.id] = Date.now();
+          visitorPasses = visitorPasses.filter(function (x) { return x.id !== vp.id; });
+          lastVpMutationAt = Date.now();
+          saveVisitorPasses();
+          syncVisitorPassToSheet('delete_visitor_pass', vp).then(function () {
+            scheduleAutoSync(800);
+          });
+          closeVpDetailOverlay();
+          renderVisitorPassList();
+          showToast('Visitor pass deleted', null);
+        });
+
+        // Form Modal & Log Picker Events
+        document.getElementById('closeVpFormModal').addEventListener('click', closeVpFormModal);
+        document.getElementById('cancelVpFormBtn').addEventListener('click', closeVpFormModal);
+        vpFormModal.addEventListener('click', function (ev) {
+          if (ev.target === vpFormModal) closeVpFormModal();
+        });
+        vpLogSearchInput.addEventListener('input', renderVpLogPickerResults);
+        vpLogSearchInput.addEventListener('focus', renderVpLogPickerResults);
+        vpLogPickerClearBtn.addEventListener('click', function () {
+          vpLogSearchInput.value = '';
+          vpLogPickerClearBtn.hidden = true;
+          vpLogResults.hidden = true;
+        });
+        vpLogResults.addEventListener('click', function (ev) {
+          var item = ev.target.closest('[data-vp-pick-entry]');
+          if (!item) return;
+          applyLogEntryToVpForm(item.getAttribute('data-vp-pick-entry'));
+        });
+        vpBlockSelect.addEventListener('change', function () {
+          populateVpHomeDropdown(vpBlockSelect.value, '');
+          autoFillVpOwnerFromHome();
+        });
+        vpHomeSelect.addEventListener('change', autoFillVpOwnerFromHome);
+        document.querySelectorAll('.vp-approval-opt').forEach(function (b) {
+          b.addEventListener('click', function () {
+            setVpFormStatusUi(b.getAttribute('data-vp-status'));
+          });
+        });
+        vpPhotoFileInput.addEventListener('change', function () {
+          var f = vpPhotoFileInput.files && vpPhotoFileInput.files[0];
+          if (!f) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            if (typeof reader.result === 'string' && isSafeImageDataUrl(reader.result)) {
+              vpFormPhotoData = reader.result;
+              vpFormPhotoUrl = '';
+              refreshVpFormPhotoUi();
+            }
+          };
+          reader.readAsDataURL(f);
+        });
+        vpPhotoRemoveBtn.addEventListener('click', function () {
+          vpFormPhotoData = '';
+          vpFormPhotoUrl = '';
+          vpPhotoFileInput.value = '';
+          refreshVpFormPhotoUi();
+        });
+        vpForm.addEventListener('submit', handleVpFormSubmit);
+
+        // QR Modal Events
+        document.getElementById('closeVpQrModal').addEventListener('click', closeVpQrModal);
+        vpQrModal.addEventListener('click', function (ev) {
+          if (ev.target === vpQrModal) closeVpQrModal();
+        });
+        vpQrDownloadPngBtn.addEventListener('click', function () {
+          if (activeVpQrId) downloadVisitorPassPng(activeVpQrId);
+        });
+        vpQrDownloadPdfBtn.addEventListener('click', function () {
+          if (activeVpQrId) downloadVisitorPassPdf(activeVpQrId);
+        });
+        vpQrSaveDriveBtn.addEventListener('click', function () {
+          if (activeVpQrId) uploadVisitorPassPdfToDrive(activeVpQrId);
+        });
+
+        document.getElementById('chooseDirVehiclesBtn').addEventListener('click', openVehiclesOverlay);
+        document.getElementById('closeHomesOverlayBtn').addEventListener('click', closeHomesOverlay);
+        document.getElementById('openHomesSettingsBtn').addEventListener('click', openHomesSettingsModal);
+        document.getElementById('closeHomesSettingsBtn').addEventListener('click', closeHomesSettingsModal);
+        document.getElementById('doneHomesSettingsBtn').addEventListener('click', closeHomesSettingsModal);
+        homesSettingsModal.addEventListener('click', function (ev) {
+          if (ev.target === homesSettingsModal) closeHomesSettingsModal();
+        });
+        document.getElementById('fabAddHomeBtn').addEventListener('click', function () {
+          openHomeFormModal(null);
+        });
+        document.getElementById('closeVehiclesOverlayBtn').addEventListener('click', closeVehiclesOverlay);
+        document.getElementById('fabAddVehicleBtn').addEventListener('click', function () {
+          openVehicleFormModal(null);
+        });
+        vehiclesSearchInput.addEventListener('input', renderVehiclesList);
+        vehiclesTypeTabs.addEventListener('click', function (ev) {
+          var tab = ev.target.closest('[data-veh-filter]');
+          if (!tab) return;
+          activeVehicleTypeFilter = tab.getAttribute('data-veh-filter') || 'all';
+          vehiclesTypeTabs.querySelectorAll('[data-veh-filter]').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === tab ? 'true' : 'false');
+          });
+          renderVehiclesList();
+        });
+        vehiclesList.addEventListener('click', function (ev) {
+          var editBtn = ev.target.closest('[data-veh-edit]');
+          if (!editBtn) return;
+          openVehicleFormModal({
+            homeId: editBtn.getAttribute('data-home-id'),
+            residentId: editBtn.getAttribute('data-res-id'),
+            vehicleId: editBtn.getAttribute('data-veh-id'),
+          });
+        });
+        document.getElementById('closeVehicleFormModal').addEventListener('click', closeVehicleFormModal);
+        document.getElementById('cancelVehicleFormBtn').addEventListener('click', closeVehicleFormModal);
+        vehicleFormModal.addEventListener('click', function (ev) {
+          if (ev.target === vehicleFormModal) closeVehicleFormModal();
+        });
+        vehBlockSelect.addEventListener('change', function () {
+          populateVehHomeDropdown(vehBlockSelect.value, '');
+        });
+        vehHomeSelect.addEventListener('change', function () {
+          populateVehResidentDropdown(vehBlockSelect.value, vehHomeSelect.value, '');
+        });
+        addVehModalRowBtn.addEventListener('click', function () {
+          appendVehModalRow({ type: 'Bike', number: '', note: '' });
+          var nums = vehModalRows.querySelectorAll('.veh-modal-num');
+          if (nums.length > 0) nums[nums.length - 1].focus();
+        });
+        vehModalRows.addEventListener('click', function (ev) {
+          var rem = ev.target.closest('.veh-modal-remove');
+          if (!rem || rem.disabled) return;
+          var row = rem.closest('.veh-modal-row');
+          if (row && vehModalRows.querySelectorAll('.veh-modal-row').length > 1) {
+            row.remove();
+            syncVehModalRemoveButtons();
+          }
+        });
+        vehicleForm.addEventListener('submit', handleVehicleFormSubmit);
+        deleteVehicleBtn.addEventListener('click', handleDeleteEditingVehicle);
+
         document.getElementById('closeHomesModal').addEventListener('click', closeHomesModal);
         document.getElementById('doneHomesBtn').addEventListener('click', closeHomesModal);
         homesModal.addEventListener('click', function (ev) {
           if (ev.target === homesModal) closeHomesModal();
         });
         homeForm.addEventListener('submit', handleHomeFormSubmit);
-        cancelHomeEditBtn.addEventListener('click', resetHomeForm);
+        cancelHomeEditBtn.addEventListener('click', closeHomesModal);
         saveSocietyNameBtn.addEventListener('click', function () {
           settings.societyName = societyNameInput.value.trim().slice(0, 60);
           saveSettings();
@@ -9927,20 +13186,35 @@
             null
           );
         });
-        saveAppsScriptBtn.addEventListener('click', saveAppsScriptUrl);
-        testAppsScriptBtn.addEventListener('click', testAppsScriptUrl);
         homesSearchInput.addEventListener('input', renderHomesTable);
         addHomeResidentBtn.addEventListener('click', function () {
-          appendHomeResidentRow({ name: '', phone: '', status: 'inside' });
+          appendHomeResidentRow({ name: '', phone: '', status: 'inside', vehicles: [] });
           var rows = homeResidentsRows.querySelectorAll('.res-name-input');
           if (rows.length > 0) rows[rows.length - 1].focus();
         });
         homeResidentsRows.addEventListener('click', function (ev) {
+          var addVehBtn = ev.target.closest('.res-add-veh-btn');
+          if (addVehBtn) {
+            var pCard = addVehBtn.closest('.res-person-card');
+            var vehBox = pCard ? pCard.querySelector('.res-veh-rows') : null;
+            if (vehBox) {
+              appendResidentVehicleRow(vehBox, { type: 'Bike', number: '', note: '' });
+              var inputs = vehBox.querySelectorAll('.res-veh-num-input');
+              if (inputs.length > 0) inputs[inputs.length - 1].focus();
+            }
+            return;
+          }
+          var remVeh = ev.target.closest('.res-veh-remove-btn');
+          if (remVeh) {
+            var vRow = remVeh.closest('.res-veh-row');
+            if (vRow) vRow.remove();
+            return;
+          }
           var rem = ev.target.closest('.res-remove-btn');
           if (!rem || rem.disabled) return;
-          var row = rem.closest('.res-form-row');
-          if (row && homeResidentsRows.querySelectorAll('.res-form-row').length > 1) {
-            row.remove();
+          var card = rem.closest('.res-person-card');
+          if (card && homeResidentsRows.querySelectorAll('.res-person-card').length > 1) {
+            card.remove();
             syncHomeResidentRowNumbers();
           }
         });
@@ -9956,23 +13230,7 @@
             return;
           }
           if (action === 'edit') {
-            editingHomeId = found.id;
-            homeBlockInput.value = found.block;
-            homeNoInput.value = found.homeNo;
-            homeResidentsRows.innerHTML = '';
-            var resList = getHomeResidents(found);
-            if (resList.length === 0) {
-              appendHomeResidentRow({ name: '', phone: '', status: 'inside' });
-            } else {
-              resList.forEach(function (r) { appendHomeResidentRow(r); });
-            }
-            saveHomeBtn.textContent = 'Update Home';
-            cancelHomeEditBtn.hidden = false;
-            var homesBody = homesModal.querySelector('.modal-body');
-            if (homesBody && typeof homesBody.scrollTo === 'function') {
-              homesBody.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-            homeBlockInput.focus();
+            openHomeFormModal(found);
           } else if (action === 'delete') {
             pendingDeleteId = null;
             pendingDeleteHomeId = found.id;
@@ -10056,6 +13314,7 @@
             pendingDeleteHomeId = null;
             closeDeleteModal();
             renderHomesTable();
+            if (!vehiclesOverlay.hidden) renderVehiclesList();
             if (entryModal.classList.contains('open')) {
               populateBlockDropdown(blockSelect.value);
               populateHomeDropdown(blockSelect.value, homeSelect.value);
@@ -10104,8 +13363,17 @@
               pendingDeleteHomeId = null;
               closeDeleteModal();
             } else if (repeatModal.classList.contains('open')) closeRepeatModal();
-            else if (residentEntryModal.classList.contains('open')) closeResidentEntryModal();
+            else if (homesSettingsModal.classList.contains('open')) closeHomesSettingsModal();
+            else if (vehicleFormModal.classList.contains('open')) closeVehicleFormModal();
             else if (homesModal.classList.contains('open')) closeHomesModal();
+            else if (vpQrModal.classList.contains('open')) closeVpQrModal();
+            else if (vpFormModal.classList.contains('open')) closeVpFormModal();
+            else if (!vpDetailOverlay.hidden) closeVpDetailOverlay();
+            else if (!visitorPassOverlay.hidden) closeVisitorPassOverlay();
+            else if (!vehiclesOverlay.hidden) closeVehiclesOverlay();
+            else if (!homesOverlay.hidden) closeHomesOverlay();
+            else if (!homesMenuOverlay.hidden) closeHomesMenu();
+            else if (residentEntryModal.classList.contains('open')) closeResidentEntryModal();
             else if (photoModal.classList.contains('open')) photoModal.classList.remove('open');
             else if (entryModal.classList.contains('open')) closeEntryModal();
             else if (logDetailModal.classList.contains('open')) closeLogDetailModal();
@@ -10128,6 +13396,7 @@
         settings = loadSettings();
         homes = loadHomes();
         residentLogs = loadResidentLogs();
+        visitorPasses = loadVisitorPasses();
         entries = loadEntries();
         setFilterDrawerOpen(false);
         resetHomeForm();
