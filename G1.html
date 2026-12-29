@@ -3521,6 +3521,406 @@
         max-width: 780px;
       }
 
+      /* Full-screen New Entry Modals (Visitor Wizard & Resident Entry) */
+      #entryModal.modal-backdrop,
+      #residentEntryModal.modal-backdrop {
+        padding: 0;
+        background: var(--bg);
+        align-items: stretch;
+        justify-content: stretch;
+      }
+
+      #entryModal .modal-dialog,
+      #residentEntryModal .modal-dialog {
+        max-width: 100%;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        max-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+        background: var(--bg);
+      }
+
+      #entryModal .modal-header,
+      #residentEntryModal .modal-header {
+        background: var(--surface);
+        padding: 14px 20px;
+      }
+
+      #entryModal .modal-body,
+      #residentEntryModal .modal-body {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 20px 18px 28px;
+      }
+
+      #residentEntryModal .modal-body {
+        max-width: 680px;
+      }
+
+      #entryModal .modal-footer,
+      #residentEntryModal .modal-footer {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 14px 20px;
+      }
+
+      .wiz-progress-wrap {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 20px 12px;
+        flex-shrink: 0;
+      }
+
+      .wiz-progress-inner {
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      .wiz-progress-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-size: 12.5px;
+      }
+
+      .wiz-step-label {
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .wiz-step-meta {
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .wiz-segs {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+      }
+
+      .wiz-seg {
+        height: 6px;
+        border: none;
+        border-radius: 999px;
+        background: var(--border);
+        padding: 0;
+        cursor: pointer;
+        transition: background 0.18s ease, transform 0.12s ease;
+      }
+
+      .wiz-seg:hover {
+        background: var(--border-strong);
+      }
+
+      .wiz-seg.is-done {
+        background: #64748b;
+      }
+
+      .wiz-seg.is-active {
+        background: var(--primary);
+      }
+
+      .wiz-step {
+        display: none;
+      }
+
+      .wiz-step.is-active {
+        display: block;
+        animation: wizSlideIn 0.2s ease;
+      }
+
+      @keyframes wizSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .wiz-step-head {
+        margin-bottom: 14px;
+      }
+
+      .wiz-step-title {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        line-height: 1.25;
+      }
+
+      .wiz-step-sub {
+        margin: 4px 0 0;
+        font-size: 13.5px;
+        color: var(--text-muted);
+      }
+
+      .wiz-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .wiz-card + .wiz-card {
+        margin-top: 12px;
+      }
+
+      .wiz-photo-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .wiz-photo-stage .photo-frame {
+        width: 100%;
+        max-width: 260px;
+        aspect-ratio: 4 / 4.2;
+        border-radius: 14px;
+      }
+
+      .wiz-photo-stage .photo-controls {
+        width: 100%;
+        max-width: 280px;
+        gap: 10px;
+      }
+
+      .wiz-photo-stage .photo-controls > .btn {
+        min-height: 46px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 10px;
+      }
+
+      .wiz-photo-stage #openCameraBtn {
+        background: var(--primary);
+        color: var(--primary-ink);
+        border-color: var(--primary);
+      }
+
+      .wiz-photo-stage #openCameraBtn:hover {
+        background: var(--primary-hover);
+      }
+
+      .wiz-input-lg {
+        min-height: 50px;
+        font-size: 16px;
+        padding: 10px 14px;
+        border-radius: 10px;
+      }
+
+      .wiz-purpose-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .wiz-purpose-chip {
+        min-height: 38px;
+        padding: 6px 13px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-muted);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.14s ease;
+      }
+
+      .wiz-purpose-chip:hover {
+        background: var(--surface-hover);
+        border-color: var(--text-muted);
+      }
+
+      .wiz-purpose-chip.is-selected {
+        background: var(--primary);
+        color: var(--primary-ink);
+        border-color: var(--primary);
+      }
+
+      .wiz-home-hint {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--out-green-bg);
+        border: 1px solid var(--out-green-border);
+        color: var(--out-green);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .wiz-summary-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 12px;
+      }
+
+      .wiz-summary-thumb {
+        width: 54px;
+        height: 54px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        cursor: pointer;
+      }
+
+      .wiz-summary-thumb-empty {
+        width: 54px;
+        height: 54px;
+        border-radius: 10px;
+        flex-shrink: 0;
+        background: var(--surface-muted);
+        border: 1px dashed var(--border-strong);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .wiz-summary-info {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .wiz-summary-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .wiz-summary-meta {
+        font-size: 12.5px;
+        color: var(--text-secondary);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 3px;
+      }
+
+      .wiz-summary-chip {
+        background: var(--surface-hover);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 2px 7px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+      }
+
+      .wiz-summary-chip:hover {
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+
+      .wiz-no-owner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px dashed var(--border-strong);
+        background: var(--surface-muted);
+      }
+
+      .wiz-card-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      .wiz-footer-inner {
+        max-width: 560px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .wiz-footer-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .wiz-footer-inner .btn {
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: 14.5px;
+        font-weight: 600;
+        border-radius: 10px;
+      }
+
+      @media (max-width: 520px) {
+        #entryModal .modal-header,
+        #residentEntryModal .modal-header {
+          padding: 12px 14px;
+        }
+        .wiz-progress-wrap {
+          padding: 8px 14px 10px;
+        }
+        #entryModal .modal-body,
+        #residentEntryModal .modal-body {
+          padding: 14px 14px 24px;
+        }
+        #entryModal .modal-footer,
+        #residentEntryModal .modal-footer {
+          padding: 12px 14px;
+        }
+        .wiz-card {
+          padding: 16px;
+        }
+        .wiz-step-title {
+          font-size: 20px;
+        }
+        .wiz-footer-inner .btn {
+          min-height: 42px;
+          padding: 0 14px;
+          font-size: 13.5px;
+        }
+      }
+
       .home-form-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5322,7 +5722,7 @@
       </div>
     </div>
 
-    <!-- New / Edit Visitor Modal -->
+    <!-- New / Edit Visitor Full-Screen Step Wizard -->
     <div class="modal-backdrop" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
       <div class="modal-dialog">
         <div class="modal-header">
@@ -5337,51 +5737,95 @@
           </div>
         </div>
 
+        <div class="wiz-progress-wrap" id="wizProgressWrap">
+          <div class="wiz-progress-inner">
+            <div class="wiz-progress-top">
+              <span class="wiz-step-label" id="wizStepLabel">Step 1 of 7 · Photo</span>
+              <span class="wiz-step-meta" id="wizStepMeta">Optional</span>
+            </div>
+            <div class="wiz-segs" id="wizSegs" role="tablist" aria-label="Entry steps">
+              <button type="button" class="wiz-seg is-active" data-wiz-goto="0" aria-label="Step 1: Photo"></button>
+              <button type="button" class="wiz-seg" data-wiz-goto="1" aria-label="Step 2: Name"></button>
+              <button type="button" class="wiz-seg" data-wiz-goto="2" aria-label="Step 3: Type and Phone"></button>
+              <button type="button" class="wiz-seg" data-wiz-goto="3" aria-label="Step 4: Vehicle"></button>
+              <button type="button" class="wiz-seg" data-wiz-goto="4" aria-label="Step 5: Block and Home"></button>
+              <button type="button" class="wiz-seg" data-wiz-goto="5" aria-label="Step 6: Visiting Purpose"></button>
+              <button type="button" class="wiz-seg" data-wiz-goto="6" aria-label="Step 7: Send and Save"></button>
+            </div>
+          </div>
+        </div>
+
         <form id="entryForm" novalidate style="display:flex; flex-direction:column; flex:1; min-height:0;">
+          <!-- Hidden fields preserved for auto-capture & backward compatibility (removed from UI) -->
+          <input type="hidden" id="timeInInput" />
+          <input type="hidden" id="timeOutInput" />
+          <input type="hidden" id="notesInput" value="" />
+
           <div class="modal-body">
             <div class="form-error" id="formError" role="alert"></div>
 
-            <div class="form-top-grid">
-              <!-- Photo Capture -->
-              <div class="photo-box">
-                <div class="photo-frame" id="photoFrame">
-                  <div class="photo-placeholder" id="photoPlaceholder">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
-                      <circle cx="12" cy="13" r="3"></circle>
-                    </svg>
-                    <span>No photo</span>
+            <!-- STEP 1: Photo -->
+            <section class="wiz-step is-active" data-wiz-step="0">
+              <div class="wiz-step-head">
+                <h3 class="wiz-step-title">Click Visitor Photo</h3>
+                <p class="wiz-step-sub">Take a quick photo first — automatically moves to the next step once done.</p>
+              </div>
+              <div class="wiz-card">
+                <div class="wiz-photo-stage">
+                  <div class="photo-frame" id="photoFrame">
+                    <div class="photo-placeholder" id="photoPlaceholder">
+                      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                        <circle cx="12" cy="13" r="3"></circle>
+                      </svg>
+                      <span>No photo yet</span>
+                    </div>
+                    <img id="photoPreview" alt="Captured visitor photo" hidden />
                   </div>
-                  <img id="photoPreview" alt="Captured visitor photo" hidden />
-                </div>
 
-                <div class="photo-controls">
-                  <button type="button" class="btn btn-secondary" id="openCameraBtn">Click Photo</button>
-                  <button type="button" class="btn btn-secondary" id="uploadPhotoBtn">Upload Photo</button>
-                  <div class="photo-controls-row" id="photoTakenRow" hidden>
-                    <button type="button" class="btn btn-secondary" id="retakePhotoBtn">Retake</button>
-                    <button type="button" class="btn btn-secondary" id="removePhotoBtn">Remove</button>
+                  <div class="photo-controls">
+                    <button type="button" class="btn btn-secondary" id="openCameraBtn">Click Photo</button>
+                    <button type="button" class="btn btn-secondary" id="uploadPhotoBtn">Upload Photo</button>
+                    <div class="photo-controls-row" id="photoTakenRow" hidden>
+                      <button type="button" class="btn btn-secondary" id="retakePhotoBtn">Retake</button>
+                      <button type="button" class="btn btn-secondary" id="removePhotoBtn">Remove</button>
+                    </div>
+                    <input type="file" id="photoFileInput" accept="image/*" capture="user" hidden />
+                    <p class="photo-error" id="photoError" hidden></p>
+                    <p class="drive-status" id="driveStatus" hidden>
+                      <span class="drive-spinner" id="driveSpinner" hidden></span>
+                      <span id="driveStatusText"></span>
+                      <button type="button" class="drive-retry-btn" id="driveRetryBtn" hidden>Retry</button>
+                    </p>
                   </div>
-                  <input type="file" id="photoFileInput" accept="image/*" capture="user" hidden />
-                  <p class="photo-error" id="photoError" hidden></p>
-                  <p class="drive-status" id="driveStatus" hidden>
-                    <span class="drive-spinner" id="driveSpinner" hidden></span>
-                    <span id="driveStatusText"></span>
-                    <button type="button" class="drive-retry-btn" id="driveRetryBtn" hidden>Retry</button>
-                  </p>
                 </div>
               </div>
+            </section>
 
-              <!-- Core Details -->
-              <div class="form-fields">
-                <div class="field full">
+            <!-- STEP 2: Name -->
+            <section class="wiz-step" data-wiz-step="1">
+              <div class="wiz-step-head">
+                <h3 class="wiz-step-title">Visitor Name</h3>
+                <p class="wiz-step-sub">Enter the full name of the visitor.</p>
+              </div>
+              <div class="wiz-card">
+                <div class="field">
                   <label for="visitorName">Name <span class="req-mark">*</span></label>
-                  <input type="text" id="visitorName" class="input" placeholder="Full name" required maxlength="100" autocomplete="off" />
+                  <input type="text" id="visitorName" class="input wiz-input-lg" placeholder="Enter full name" required maxlength="100" autocomplete="off" />
                 </div>
+              </div>
+            </section>
 
+            <!-- STEP 3: Type & Phone -->
+            <section class="wiz-step" data-wiz-step="2">
+              <div class="wiz-step-head">
+                <h3 class="wiz-step-title">Type &amp; Phone</h3>
+                <p class="wiz-step-sub">Choose visitor category and optional phone number.</p>
+              </div>
+              <div class="wiz-card">
                 <div class="field">
                   <label for="visitorType">Type</label>
-                  <select id="visitorType" class="select">
+                  <select id="visitorType" class="select wiz-input-lg">
                     <option value="Guest">Guest</option>
                     <option value="Delivery">Delivery</option>
                     <option value="Staff">Staff</option>
@@ -5394,19 +5838,28 @@
                   </select>
                 </div>
 
-                <div class="field">
-                  <label for="visitorPhone">Phone No</label>
-                  <input type="tel" id="visitorPhone" class="input mono" placeholder="e.g. 9876543210" maxlength="20" inputmode="tel" autocomplete="off" />
-                </div>
-
-                <div class="field full" id="customTypeField" hidden>
+                <div class="field" id="customTypeField" hidden>
                   <label for="customTypeInput">Specify Type</label>
-                  <input type="text" id="customTypeInput" class="input" placeholder="Write visitor type" maxlength="40" autocomplete="off" />
+                  <input type="text" id="customTypeInput" class="input wiz-input-lg" placeholder="Write visitor type" maxlength="40" autocomplete="off" />
                 </div>
 
+                <div class="field">
+                  <label for="visitorPhone">Phone No (optional)</label>
+                  <input type="tel" id="visitorPhone" class="input mono wiz-input-lg" placeholder="e.g. 9876543210" maxlength="20" inputmode="tel" autocomplete="off" />
+                </div>
+              </div>
+            </section>
+
+            <!-- STEP 4: Vehicle -->
+            <section class="wiz-step" data-wiz-step="3">
+              <div class="wiz-step-head">
+                <h3 class="wiz-step-title">Vehicle Details</h3>
+                <p class="wiz-step-sub">Add bike or car number, or skip if walk-in.</p>
+              </div>
+              <div class="wiz-card">
                 <div class="field">
                   <label for="vehicleKind">Vehicle Type</label>
-                  <select id="vehicleKind" class="select">
+                  <select id="vehicleKind" class="select wiz-input-lg">
                     <option value="">None (Walk-in)</option>
                     <option value="Bike">Bike / Scooter</option>
                     <option value="Car">Car</option>
@@ -5417,124 +5870,163 @@
 
                 <div class="field">
                   <label for="vehicleNo">Bike / Vehicle No</label>
-                  <input type="text" id="vehicleNo" class="input plate-input" placeholder="e.g. MH 12 AB 1234" maxlength="24" autocomplete="off" />
+                  <input type="text" id="vehicleNo" class="input plate-input wiz-input-lg" placeholder="e.g. MH 12 AB 1234" maxlength="24" autocomplete="off" />
                 </div>
               </div>
-            </div>
+            </section>
 
-            <hr class="form-section-divider" />
+            <!-- STEP 5: Block & Home No -->
+            <section class="wiz-step" data-wiz-step="4">
+              <div class="wiz-step-head">
+                <h3 class="wiz-step-title">Block &amp; Home No</h3>
+                <p class="wiz-step-sub">Select which home or flat the visitor is going to.</p>
+              </div>
+              <div class="wiz-card">
+                <div class="section-heading-row" style="margin-bottom:0;">
+                  <p class="wiz-card-label">Destination Home</p>
+                  <button type="button" class="btn-text" id="manageHomesInlineBtn">Manage Homes</button>
+                </div>
 
-            <!-- Block & Home Owner Selection -->
-            <div class="section-heading-row">
-              <p class="section-heading">Select Block &amp; Home No</p>
-              <button type="button" class="btn-text" id="manageHomesInlineBtn">Manage Homes / Owners</button>
-            </div>
+                <div class="field">
+                  <label for="blockSelect">Block</label>
+                  <select id="blockSelect" class="select wiz-input-lg">
+                    <option value="">Select block</option>
+                  </select>
+                </div>
 
-            <div class="form-fields">
-              <div class="field">
-                <label for="blockSelect">Block</label>
-                <select id="blockSelect" class="select">
-                  <option value="">Select block</option>
-                </select>
+                <div class="field">
+                  <label for="homeSelect">Home / Flat No</label>
+                  <select id="homeSelect" class="select wiz-input-lg">
+                    <option value="">Select home no</option>
+                  </select>
+                </div>
+
+                <div class="wiz-home-hint" id="wizHomePickedHint" hidden>
+                  <span id="wizHomePickedText"></span>
+                </div>
+
+                <div class="field">
+                  <label for="visitingInput">Person / Flat / Unit to Meet</label>
+                  <input type="text" id="visitingInput" class="input wiz-input-lg" placeholder="Auto-filled or write custom" maxlength="100" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label for="approvalStatusInput">Security Approval</label>
+                  <select id="approvalStatusInput" class="select wiz-input-lg">
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="denied">Not Approved</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- STEP 6: Visiting Purpose (with Skip button) -->
+            <section class="wiz-step" data-wiz-step="5">
+              <div class="wiz-step-head">
+                <h3 class="wiz-step-title">Visiting Purpose</h3>
+                <p class="wiz-step-sub">Tap a quick option, type your own, or skip this step.</p>
+              </div>
+              <div class="wiz-card">
+                <div class="wiz-purpose-chips" id="wizPurposeChips">
+                  <button type="button" class="wiz-purpose-chip" data-purpose="Personal Visit">Personal Visit</button>
+                  <button type="button" class="wiz-purpose-chip" data-purpose="Delivery">Delivery</button>
+                  <button type="button" class="wiz-purpose-chip" data-purpose="Maintenance / Repair">Maintenance / Repair</button>
+                  <button type="button" class="wiz-purpose-chip" data-purpose="House Help / Staff">House Help / Staff</button>
+                  <button type="button" class="wiz-purpose-chip" data-purpose="Cab / Pickup / Drop">Cab / Pickup / Drop</button>
+                  <button type="button" class="wiz-purpose-chip" data-purpose="Installation">Installation</button>
+                  <button type="button" class="wiz-purpose-chip" data-purpose="Official Work">Official Work</button>
+                  <button type="button" class="wiz-purpose-chip" data-purpose="Inspection / Meter Reading">Inspection / Meter Reading</button>
+                </div>
+
+                <div class="field">
+                  <label for="purposeInput">Purpose (optional)</label>
+                  <input
+                    type="text"
+                    id="purposeInput"
+                    class="input wiz-input-lg"
+                    list="purposeSuggestions"
+                    placeholder="Select above or write purpose"
+                    maxlength="120"
+                    autocomplete="off"
+                  />
+                  <datalist id="purposeSuggestions">
+                    <option value="Personal Visit"></option>
+                    <option value="Delivery"></option>
+                    <option value="Maintenance / Repair"></option>
+                    <option value="House Help / Staff"></option>
+                    <option value="Cab / Pickup / Drop"></option>
+                    <option value="Installation"></option>
+                    <option value="Official Work"></option>
+                    <option value="Inspection / Meter Reading"></option>
+                  </datalist>
+                </div>
+              </div>
+            </section>
+
+            <!-- STEP 7: Final Step — Phone Details, Drive Link & Send Message -->
+            <section class="wiz-step" data-wiz-step="6">
+              <div class="wiz-step-head">
+                <h3 class="wiz-step-title">Send Message &amp; Save</h3>
+                <p class="wiz-step-sub">Confirm phone details and photo link — message is auto-generated.</p>
               </div>
 
-              <div class="field">
-                <label for="homeSelect">Home / Flat No</label>
-                <select id="homeSelect" class="select">
-                  <option value="">Select home no</option>
-                </select>
-              </div>
+              <div class="wiz-summary-card" id="wizSummaryCard"></div>
 
-              <div class="field full" id="ownerPreviewBox" hidden>
-                <div class="owner-preview">
+              <div class="wiz-card">
+                <p class="wiz-card-label">Phone Details</p>
+
+                <div id="ownerPreviewBox" hidden>
+                  <div class="owner-preview">
+                    <div>
+                      <strong id="ownerPreviewName">—</strong>
+                      <span style="color:var(--text-muted);" id="ownerPreviewPhone"></span>
+                      <div id="ownerPreviewHint" style="font-size:11.5px; color:var(--out-green); font-weight:600; margin-top:2px;"></div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <a class="btn btn-call-sm" id="ownerPreviewCallLink" href="#" hidden style="min-height:36px; padding:6px 12px; font-size:13px;">Call</a>
+                      <span style="font-size:12px; color:var(--wa-green-hover); font-weight:600;">Ready for WhatsApp</span>
+                    </div>
+                  </div>
+                  <div id="ownerResidentChips" class="owner-resident-chips" hidden></div>
+                </div>
+
+                <div class="wiz-no-owner" id="wizNoOwnerBox">
                   <div>
-                    <strong id="ownerPreviewName">—</strong>
-                    <span style="color:var(--text-muted);" id="ownerPreviewPhone"></span>
-                    <div id="ownerPreviewHint" style="font-size:11.5px; color:var(--out-green); font-weight:600; margin-top:2px;"></div>
+                    <div style="font-size:13.5px; font-weight:600; color:var(--text);">No home selected yet</div>
+                    <div style="font-size:12.5px; color:var(--text-muted);">Choose a Block &amp; Home to send WhatsApp approval.</div>
                   </div>
-                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <a class="btn btn-call-sm" id="ownerPreviewCallLink" href="#" hidden style="min-height:32px; padding:5px 10px; font-size:12px;">Call</a>
-                    <span style="font-size:12px; color:var(--wa-green-hover); font-weight:600;">Ready for WhatsApp</span>
-                  </div>
-                </div>
-                <div id="ownerResidentChips" class="owner-resident-chips" hidden></div>
-              </div>
-
-              <div class="field">
-                <label for="visitingInput">Person / Flat / Unit to Meet</label>
-                <input type="text" id="visitingInput" class="input" placeholder="Auto-filled or write custom" maxlength="100" autocomplete="off" />
-              </div>
-
-              <div class="field">
-                <label for="approvalStatusInput">Security Approval</label>
-                <select id="approvalStatusInput" class="select">
-                  <option value="pending">Pending</option>
-                  <option value="approved">Approved</option>
-                  <option value="denied">Not Approved</option>
-                </select>
-              </div>
-            </div>
-
-            <hr class="form-section-divider" />
-
-            <!-- Time Capture & Write Section -->
-            <div class="form-fields">
-              <div class="field">
-                <label for="timeInInput">Time In (Auto Capture)</label>
-                <div class="field-inline">
-                  <input type="datetime-local" id="timeInInput" class="input mono" required />
-                  <button type="button" class="btn-mini" id="setTimeInNowBtn">Now</button>
+                  <button type="button" class="btn btn-secondary" id="wizPickHomeBtn">Select Home</button>
                 </div>
               </div>
 
-              <div class="field">
-                <label for="timeOutInput">Time Out (Use ✓ button after exit)</label>
-                <div class="field-inline">
-                  <input type="datetime-local" id="timeOutInput" class="input mono" />
-                  <button type="button" class="btn-mini" id="setTimeOutNowBtn">Now</button>
-                  <button type="button" class="btn-mini" id="clearTimeOutBtn" title="Clear out time">Clear</button>
+              <div class="wiz-card">
+                <div class="field">
+                  <label for="photoLinkInput">Public Photo / Drive Link (optional)</label>
+                  <input type="url" id="photoLinkInput" class="input mono wiz-input-lg" placeholder="Auto-filled after Drive upload, or paste link" maxlength="500" autocomplete="off" />
                 </div>
+                <p class="drive-status" id="wizardDriveStatus" hidden style="margin:0;">
+                  <span class="drive-spinner" id="wizardDriveSpinner" hidden></span>
+                  <span id="wizardDriveStatusText"></span>
+                  <button type="button" class="drive-retry-btn" id="wizardDriveRetryBtn" hidden>Retry</button>
+                </p>
               </div>
-
-              <div class="field full">
-                <label for="purposeInput">Visiting Purpose</label>
-                <input
-                  type="text"
-                  id="purposeInput"
-                  class="input"
-                  list="purposeSuggestions"
-                  placeholder="Select or write purpose (e.g. Delivery, Guest Visit, Repair)"
-                  maxlength="120"
-                  autocomplete="off"
-                />
-                <datalist id="purposeSuggestions">
-                  <option value="Personal Visit"></option>
-                  <option value="Delivery"></option>
-                  <option value="Maintenance / Repair"></option>
-                  <option value="House Help / Staff"></option>
-                  <option value="Cab / Pickup / Drop"></option>
-                  <option value="Installation"></option>
-                  <option value="Official Work"></option>
-                  <option value="Inspection / Meter Reading"></option>
-                </datalist>
-              </div>
-
-              <div class="field full">
-                <label for="notesInput">Write Section (Items / Notes)</label>
-                <textarea id="notesInput" class="textarea" placeholder="Write parcel count, ID card details, material carried, or any remark..." maxlength="500"></textarea>
-              </div>
-
-              <div class="field full">
-                <label for="photoLinkInput">Public Photo / Drive Link (optional)</label>
-                <input type="url" id="photoLinkInput" class="input mono" placeholder="Auto-filled after Drive upload via Apps Script, or paste a public Drive link" maxlength="500" autocomplete="off" />
-              </div>
-            </div>
+            </section>
           </div>
 
-          <div class="modal-footer" style="flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary" id="cancelEntryBtn">Cancel</button>
-            <button type="submit" class="btn btn-secondary" id="saveEntryBtn">Save Entry</button>
-            <button type="button" class="btn btn-wa" id="saveAndWaBtn">Save &amp; Send WhatsApp</button>
+          <div class="modal-footer">
+            <div class="wiz-footer-inner">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-secondary" id="cancelEntryBtn">Cancel</button>
+                <button type="button" class="btn btn-secondary" id="wizBackBtn" hidden>Back</button>
+              </div>
+              <div class="wiz-footer-right">
+                <button type="button" class="btn btn-secondary" id="wizSkipBtn">Skip</button>
+                <button type="button" class="btn btn-primary" id="wizNextBtn">Next</button>
+                <button type="submit" class="btn btn-secondary" id="saveEntryBtn" hidden>Save Entry</button>
+                <button type="button" class="btn btn-wa" id="saveAndWaBtn" hidden>Save &amp; Send WhatsApp</button>
+              </div>
+            </div>
           </div>
         </form>
       </div>
@@ -6353,7 +6845,35 @@
         var driveSpinner = document.getElementById('driveSpinner');
         var driveStatusText = document.getElementById('driveStatusText');
         var driveRetryBtn = document.getElementById('driveRetryBtn');
+        var wizardDriveStatus = document.getElementById('wizardDriveStatus');
+        var wizardDriveSpinner = document.getElementById('wizardDriveSpinner');
+        var wizardDriveStatusText = document.getElementById('wizardDriveStatusText');
+        var wizardDriveRetryBtn = document.getElementById('wizardDriveRetryBtn');
         var captureCanvas = document.getElementById('captureCanvas');
+
+        var wizStepLabel = document.getElementById('wizStepLabel');
+        var wizStepMeta = document.getElementById('wizStepMeta');
+        var wizSegs = document.getElementById('wizSegs');
+        var wizBackBtn = document.getElementById('wizBackBtn');
+        var wizSkipBtn = document.getElementById('wizSkipBtn');
+        var wizNextBtn = document.getElementById('wizNextBtn');
+        var cancelEntryBtn = document.getElementById('cancelEntryBtn');
+        var wizHomePickedHint = document.getElementById('wizHomePickedHint');
+        var wizHomePickedText = document.getElementById('wizHomePickedText');
+        var wizPurposeChips = document.getElementById('wizPurposeChips');
+        var wizSummaryCard = document.getElementById('wizSummaryCard');
+        var wizNoOwnerBox = document.getElementById('wizNoOwnerBox');
+        var wizPickHomeBtn = document.getElementById('wizPickHomeBtn');
+        var currentWizardStep = 0;
+        var WIZARD_STEPS = [
+          { label: 'Photo', meta: 'Optional', skippable: true },
+          { label: 'Name', meta: 'Required', skippable: false },
+          { label: 'Type & Phone', meta: 'Optional', skippable: true },
+          { label: 'Vehicle', meta: 'Optional', skippable: true },
+          { label: 'Block & Home', meta: 'Optional', skippable: true },
+          { label: 'Visiting Purpose', meta: 'Optional', skippable: true },
+          { label: 'Send & Save', meta: 'Final Step', skippable: false }
+        ];
 
         var logOverlay = document.getElementById('logOverlay');
         var logTabVisitors = document.getElementById('logTabVisitors');
@@ -8365,11 +8885,18 @@
 
         function setDriveStatus(state, message) {
           driveStatus.className = 'drive-status';
+          if (wizardDriveStatus) wizardDriveStatus.className = 'drive-status';
           if (!state) {
             driveStatus.hidden = true;
             driveSpinner.hidden = true;
             driveRetryBtn.hidden = true;
             driveStatusText.textContent = '';
+            if (wizardDriveStatus) {
+              wizardDriveStatus.hidden = true;
+              wizardDriveSpinner.hidden = true;
+              wizardDriveRetryBtn.hidden = true;
+              wizardDriveStatusText.textContent = '';
+            }
             return;
           }
           driveStatus.hidden = false;
@@ -8377,6 +8904,13 @@
           driveSpinner.hidden = state !== 'loading';
           driveRetryBtn.hidden = state !== 'error';
           driveStatusText.textContent = message || '';
+          if (wizardDriveStatus) {
+            wizardDriveStatus.hidden = false;
+            wizardDriveStatus.classList.add('is-' + state);
+            wizardDriveSpinner.hidden = state !== 'loading';
+            wizardDriveRetryBtn.hidden = state !== 'error';
+            wizardDriveStatusText.textContent = message || '';
+          }
         }
 
         function startBackgroundDriveUpload() {
@@ -8456,6 +8990,13 @@
           stopCameraStream();
           setPhotoError('');
           startBackgroundDriveUpload();
+          if (entryModal.classList.contains('open') && !editingId && currentWizardStep === 0) {
+            setTimeout(function () {
+              if (entryModal.classList.contains('open') && currentWizardStep === 0 && currentPhotoData) {
+                goToWizardStep(1);
+              }
+            }, 260);
+          }
         }
 
         function handleFileUpload(file) {
@@ -8474,6 +9015,13 @@
               stopCameraStream();
               updatePhotoUI();
               startBackgroundDriveUpload();
+              if (entryModal.classList.contains('open') && !editingId && currentWizardStep === 0) {
+                setTimeout(function () {
+                  if (entryModal.classList.contains('open') && currentWizardStep === 0 && currentPhotoData) {
+                    goToWizardStep(1);
+                  }
+                }, 260);
+              }
             };
             img.onerror = function () {
               setPhotoError('Could not read that image.');
@@ -8630,6 +9178,8 @@
           if (!home) {
             selectedOwnerResidentId = '';
             ownerPreviewBox.hidden = true;
+            if (wizNoOwnerBox) wizNoOwnerBox.hidden = false;
+            if (wizHomePickedHint) wizHomePickedHint.hidden = true;
             ownerPreviewCallLink.hidden = true;
             ownerPreviewCallLink.href = '#';
             ownerPreviewHint.textContent = '';
@@ -8693,6 +9243,12 @@
           }
 
           ownerPreviewBox.hidden = false;
+          if (wizNoOwnerBox) wizNoOwnerBox.hidden = true;
+          if (wizHomePickedHint && wizHomePickedText) {
+            wizHomePickedText.textContent =
+              'Selected: Block ' + home.block + ' · ' + home.homeNo + (displayName ? ' — ' + displayName : '');
+            wizHomePickedHint.hidden = false;
+          }
           if (!visitingInput.value.trim()) {
             visitingInput.value = 'Block ' + home.block + ' - ' + home.homeNo + (displayName ? ' (' + displayName + ')' : '');
           }
@@ -8829,12 +9385,124 @@
             setDriveStatus('', '');
           }
           updatePhotoUI();
+          syncPurposeChipsUI();
+          goToWizardStep(6);
           showToast(
             prevPhoto || prevPhotoUrl
               ? 'Filled details & previous photo · Ready to send WhatsApp'
-              : 'Filled from past visit · Take photo or send WhatsApp',
+              : 'Filled from past visit · Ready to send WhatsApp',
             null
           );
+        }
+
+        // Wizard Step Helpers
+        function syncPurposeChipsUI() {
+          if (!wizPurposeChips) return;
+          var val = (purposeInput.value || '').trim().toLowerCase();
+          var chips = wizPurposeChips.querySelectorAll('.wiz-purpose-chip');
+          for (var i = 0; i < chips.length; i++) {
+            var p = String(chips[i].getAttribute('data-purpose') || '').trim().toLowerCase();
+            chips[i].classList.toggle('is-selected', Boolean(val) && p === val);
+          }
+        }
+
+        function renderWizardSummary() {
+          if (!wizSummaryCard) return;
+          var vName = visitorNameInput.value.trim() || 'Unnamed Visitor';
+          var rawType = visitorTypeSelect.value;
+          var finalType = rawType === 'Other' && customTypeInput.value.trim() ? customTypeInput.value.trim() : rawType;
+          var vPhone = visitorPhoneInput.value.trim();
+          var veh = vehicleNoInput.value.trim().toUpperCase();
+          var vehKind = vehicleKindSelect.value;
+          var blk = blockSelect.value.trim();
+          var hNo = homeSelect.value.trim();
+          var purp = purposeInput.value.trim();
+
+          var thumbHtml = '';
+          if (currentPhotoData && isSafeImageDataUrl(currentPhotoData)) {
+            thumbHtml = '<img src="' + currentPhotoData + '" class="wiz-summary-thumb" alt="Photo" data-wiz-goto="0" title="Tap to edit photo" />';
+          } else {
+            thumbHtml = '<button type="button" class="wiz-summary-thumb-empty" data-wiz-goto="0" title="Tap to add photo">Photo</button>';
+          }
+
+          var chips = [];
+          if (finalType) chips.push('<button type="button" class="wiz-summary-chip" data-wiz-goto="2">' + escapeHtml(finalType) + '</button>');
+          if (vPhone) chips.push('<button type="button" class="wiz-summary-chip mono" data-wiz-goto="2">' + escapeHtml(vPhone) + '</button>');
+          if (veh || vehKind) chips.push('<button type="button" class="wiz-summary-chip mono" data-wiz-goto="3">' + escapeHtml((vehKind ? vehKind + ' ' : '') + veh).trim() + '</button>');
+          if (blk && hNo) chips.push('<button type="button" class="wiz-summary-chip" data-wiz-goto="4">' + escapeHtml('Block ' + blk + ' · ' + hNo) + '</button>');
+          if (purp) chips.push('<button type="button" class="wiz-summary-chip" data-wiz-goto="5">' + escapeHtml(purp) + '</button>');
+
+          wizSummaryCard.innerHTML =
+            thumbHtml +
+            '<div class="wiz-summary-info">' +
+              '<div class="wiz-summary-name" data-wiz-goto="1" style="cursor:pointer;" title="Tap to edit name">' + escapeHtml(vName) + '</div>' +
+              '<div class="wiz-summary-meta">' + chips.join('') + '</div>' +
+            '</div>';
+        }
+
+        function goToWizardStep(stepIdx) {
+          var total = WIZARD_STEPS.length;
+          var target = Math.max(0, Math.min(total - 1, stepIdx));
+          currentWizardStep = target;
+          formError.classList.remove('visible');
+          formError.textContent = '';
+
+          var stepEls = entryForm.querySelectorAll('.wiz-step');
+          for (var i = 0; i < stepEls.length; i++) {
+            stepEls[i].classList.toggle('is-active', i === target);
+          }
+
+          if (wizSegs) {
+            var segBtns = wizSegs.querySelectorAll('.wiz-seg');
+            for (var j = 0; j < segBtns.length; j++) {
+              segBtns[j].classList.toggle('is-active', j === target);
+              segBtns[j].classList.toggle('is-done', j < target);
+            }
+          }
+
+          var info = WIZARD_STEPS[target];
+          if (wizStepLabel) {
+            wizStepLabel.textContent = 'Step ' + (target + 1) + ' of ' + total + ' · ' + info.label;
+          }
+          if (wizStepMeta) {
+            wizStepMeta.textContent = info.meta;
+          }
+
+          var isFirst = target === 0;
+          var isLast = target === total - 1;
+          if (cancelEntryBtn) cancelEntryBtn.hidden = !isFirst;
+          if (wizBackBtn) wizBackBtn.hidden = isFirst;
+          if (wizSkipBtn) wizSkipBtn.hidden = isLast || !info.skippable;
+          if (wizNextBtn) wizNextBtn.hidden = isLast;
+          saveEntryBtn.hidden = !isLast;
+          saveAndWaBtn.hidden = !isLast;
+
+          if (target === 5) syncPurposeChipsUI();
+          if (isLast) {
+            updateOwnerPreview();
+            renderWizardSummary();
+          }
+
+          var bodyEl = entryModal.querySelector('.modal-body');
+          if (bodyEl) bodyEl.scrollTop = 0;
+
+          if (target === 1) {
+            setTimeout(function () {
+              visitorNameInput.focus();
+            }, 60);
+          } else if (target === 5) {
+            // Leave focus calm so mobile keyboard doesn't cover quick purpose chips
+          }
+        }
+
+        function advanceWizardStep() {
+          if (currentWizardStep === 1 && !visitorNameInput.value.trim()) {
+            formError.textContent = 'Please enter the visitor name.';
+            formError.classList.add('visible');
+            visitorNameInput.focus();
+            return;
+          }
+          goToWizardStep(currentWizardStep + 1);
         }
 
         // Modal Open / Close
@@ -8919,15 +9587,15 @@
             approvalStatusInput.value = 'pending';
             timeInInput.value = toLocalDateTimeValue(new Date());
             timeOutInput.value = '';
+            notesInput.value = '';
             photoLinkInput.value = '';
             currentPhotoData = '';
           }
 
           updatePhotoUI();
+          syncPurposeChipsUI();
+          goToWizardStep(0);
           entryModal.classList.add('open');
-          setTimeout(function () {
-            visitorNameInput.focus();
-          }, 40);
         }
 
         function closeEntryModal() {
@@ -8941,6 +9609,7 @@
           entryModal.classList.remove('open');
           editingId = null;
           currentDraftId = '';
+          currentWizardStep = 0;
         }
 
         function openPhotoModal(entryId) {
@@ -9052,6 +9721,7 @@
 
           var name = visitorNameInput.value.trim();
           if (!name) {
+            goToWizardStep(1);
             formError.textContent = 'Please enter the visitor name.';
             formError.classList.add('visible');
             visitorNameInput.focus();
@@ -9063,28 +9733,15 @@
 
           var timeInDate = timeInInput.value ? new Date(timeInInput.value) : new Date();
           if (isNaN(timeInDate.getTime())) {
-            formError.textContent = 'Please provide a valid entry time.';
-            formError.classList.add('visible');
-            timeInInput.focus();
-            return;
+            timeInDate = new Date();
           }
 
           var timeOutIso = '';
           if (timeOutInput.value) {
             var outDate = new Date(timeOutInput.value);
-            if (isNaN(outDate.getTime())) {
-              formError.textContent = 'Please provide a valid out time.';
-              formError.classList.add('visible');
-              timeOutInput.focus();
-              return;
+            if (!isNaN(outDate.getTime()) && outDate.getTime() >= timeInDate.getTime()) {
+              timeOutIso = outDate.toISOString();
             }
-            if (outDate.getTime() < timeInDate.getTime()) {
-              formError.textContent = 'Time Out cannot be earlier than Time In.';
-              formError.classList.add('visible');
-              timeOutInput.focus();
-              return;
-            }
-            timeOutIso = outDate.toISOString();
           }
 
           var existing = editingId
@@ -9102,9 +9759,9 @@
             : (matchedHome ? matchedHome.phone : (existing && existing.block === blockVal && existing.homeNo === homeNoVal ? existing.ownerPhone || '' : ''));
 
           if (openWaAfter && normalizeWaPhone(ownerPhoneVal).length < 8) {
+            goToWizardStep(6);
             formError.textContent = 'Select a Block & Home with a valid owner WhatsApp number before sending.';
             formError.classList.add('visible');
-            blockSelect.focus();
             return;
           }
 
@@ -11886,19 +12543,71 @@
           populateHomeDropdown(blockSelect.value, '');
         });
         homeSelect.addEventListener('change', updateOwnerPreview);
-        entryForm.addEventListener('submit', handleFormSubmit);
+        entryForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          if (currentWizardStep < WIZARD_STEPS.length - 1) {
+            advanceWizardStep();
+            return;
+          }
+          saveEntryRecord(false);
+        });
         saveAndWaBtn.addEventListener('click', function () {
           saveEntryRecord(true);
         });
 
-        document.getElementById('setTimeInNowBtn').addEventListener('click', function () {
-          timeInInput.value = toLocalDateTimeValue(new Date());
+        // Wizard navigation & quick controls
+        wizBackBtn.addEventListener('click', function () {
+          goToWizardStep(currentWizardStep - 1);
         });
-        document.getElementById('setTimeOutNowBtn').addEventListener('click', function () {
-          timeOutInput.value = toLocalDateTimeValue(new Date());
+        wizNextBtn.addEventListener('click', advanceWizardStep);
+        wizSkipBtn.addEventListener('click', function () {
+          if (currentWizardStep === 5) {
+            purposeInput.value = '';
+            syncPurposeChipsUI();
+          }
+          goToWizardStep(currentWizardStep + 1);
         });
-        document.getElementById('clearTimeOutBtn').addEventListener('click', function () {
-          timeOutInput.value = '';
+        if (wizSegs) {
+          wizSegs.addEventListener('click', function (ev) {
+            var btn = ev.target.closest('[data-wiz-goto]');
+            if (!btn) return;
+            var idx = parseInt(btn.getAttribute('data-wiz-goto'), 10);
+            if (!isNaN(idx)) goToWizardStep(idx);
+          });
+        }
+        if (wizPurposeChips) {
+          wizPurposeChips.addEventListener('click', function (ev) {
+            var chip = ev.target.closest('[data-purpose]');
+            if (!chip) return;
+            purposeInput.value = chip.getAttribute('data-purpose') || '';
+            syncPurposeChipsUI();
+            goToWizardStep(6);
+          });
+        }
+        purposeInput.addEventListener('input', syncPurposeChipsUI);
+        if (wizSummaryCard) {
+          wizSummaryCard.addEventListener('click', function (ev) {
+            var jump = ev.target.closest('[data-wiz-goto]');
+            if (!jump) return;
+            var idx = parseInt(jump.getAttribute('data-wiz-goto'), 10);
+            if (!isNaN(idx)) goToWizardStep(idx);
+          });
+        }
+        if (wizPickHomeBtn) {
+          wizPickHomeBtn.addEventListener('click', function () {
+            goToWizardStep(4);
+          });
+        }
+        if (wizardDriveRetryBtn) {
+          wizardDriveRetryBtn.addEventListener('click', function () {
+            startBackgroundDriveUpload();
+          });
+        }
+        entryForm.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' && ev.target && ev.target.tagName === 'INPUT' && currentWizardStep < WIZARD_STEPS.length - 1) {
+            ev.preventDefault();
+            advanceWizardStep();
+          }
         });
 
         // Homes menu, full-screen Homes & Vehicles overlays, and form modal events
