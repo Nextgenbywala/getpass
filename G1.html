@@ -2119,8 +2119,445 @@
       @media (prefers-reduced-motion: reduce) {
         .filter-drawer,
         .filter-drawer-panel,
-        .filter-toggle-chevron {
+        .filter-toggle-chevron,
+        .cam-reticle,
+        .cam-corner,
+        .cam-ctrl-btn,
+        .cam-side-pill,
+        .cam-shutter-btn,
+        .cam-shutter-btn::after,
+        .cam-review-btn {
           transition: none;
+        }
+
+        .camera-overlay,
+        .camera-review-img,
+        .camera-overlay.is-flashing .cam-flash,
+        .cam-reticle-dots,
+        .cam-reticle-scan,
+        .camera-overlay.is-captured .cam-reticle,
+        .cam-review-dock {
+          animation: none !important;
+        }
+      }
+
+      /* Minimal Apple-style toggle rows for Settings */
+      .settings-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 16px 0 12px;
+      }
+
+      .settings-section-label {
+        margin: 0 0 8px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+      }
+
+      .settings-toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        cursor: pointer;
+      }
+
+      .settings-toggle-row + .settings-toggle-row {
+        border-top: 1px solid var(--border);
+      }
+
+      .settings-toggle-meta {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .settings-toggle-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.25;
+      }
+
+      .settings-toggle-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        line-height: 1.3;
+      }
+
+      .settings-switch {
+        position: relative;
+        flex-shrink: 0;
+        width: 44px;
+        height: 26px;
+        display: inline-block;
+      }
+
+      .settings-switch input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .settings-switch-track {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: #cbd5e1;
+        transition: background-color 0.18s ease;
+      }
+
+      .settings-switch-track::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+        transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .settings-switch input:checked + .settings-switch-track {
+        background: var(--primary);
+      }
+
+      .settings-switch input:checked + .settings-switch-track::after {
+        transform: translateX(18px);
+      }
+
+      .settings-switch input:focus-visible + .settings-switch-track {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      .settings-queue-note {
+        margin: 10px 0 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      /* Direct Voice-to-Text Mic Button inside every typing field */
+      .voice-input-wrap {
+        position: relative;
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .voice-mic-target {
+        padding-right: 46px !important;
+      }
+
+      .voice-mic-target.wiz-input-lg {
+        padding-right: 50px !important;
+      }
+
+      .search-wrap.has-voice-clear .voice-mic-target {
+        padding-right: 80px !important;
+      }
+
+      .search-wrap.has-voice-clear .repeat-clear-btn {
+        right: 44px;
+      }
+
+      .voice-mic-btn {
+        position: absolute;
+        right: 7px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        cursor: pointer;
+        z-index: 2;
+        transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+      }
+
+      .voice-mic-btn.is-textarea {
+        top: 10px;
+        transform: none;
+      }
+
+      .voice-mic-btn:hover {
+        background: #eff6ff;
+        color: var(--primary);
+      }
+
+      .voice-mic-btn:active {
+        transform: translateY(-50%) scale(0.9);
+      }
+
+      .voice-mic-btn.is-textarea:active {
+        transform: scale(0.9);
+      }
+
+      .voice-mic-btn.is-listening {
+        background: #0f254e;
+        color: #93c5fd;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+        animation: voiceMicPulse 1.4s ease-in-out infinite;
+      }
+
+      @keyframes voiceMicPulse {
+        0%, 100% { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.24); }
+        50% { box-shadow: 0 0 0 7px rgba(56, 189, 248, 0.16); }
+      }
+
+      /* Bottom-only Flowing Cool Navy-Blue Particles Voice Dock (keeps full form & text field visible) */
+      .voice-listen-overlay {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 232px;
+        z-index: 320;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+        pointer-events: none;
+        background: linear-gradient(
+          to top,
+          rgba(4, 14, 38, 0.96) 0%,
+          rgba(10, 28, 66, 0.84) 44%,
+          rgba(16, 40, 88, 0.34) 76%,
+          rgba(16, 40, 88, 0) 100%
+        );
+        color: #f8fafc;
+        animation: voiceDockRise 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .voice-listen-overlay[hidden] {
+        display: none !important;
+      }
+
+      @keyframes voiceDockRise {
+        from { opacity: 0; transform: translateY(28px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .voice-particles-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .voice-bottom-glow {
+        position: absolute;
+        left: -10%;
+        right: -10%;
+        bottom: -70px;
+        height: 165px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(96, 165, 250, 0.5) 0%, rgba(29, 78, 216, 0.36) 42%, rgba(11, 31, 58, 0) 74%);
+        filter: blur(22px);
+        pointer-events: none;
+        z-index: 1;
+        transition: transform 0.24s ease, opacity 0.24s ease;
+      }
+
+      .voice-listen-overlay.is-speaking .voice-bottom-glow {
+        transform: scaleY(1.28) scaleX(1.06);
+        opacity: 1;
+      }
+
+      .voice-dock-inner {
+        position: relative;
+        z-index: 2;
+        pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px max(18px, env(safe-area-inset-bottom));
+      }
+
+      .voice-dock-meta {
+        width: 100%;
+        max-width: 520px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        text-align: center;
+      }
+
+      .voice-field-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: rgba(15, 37, 78, 0.68);
+        border: 1px solid rgba(147, 197, 253, 0.26);
+        color: #bfdbfe;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .voice-live-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #60a5fa;
+        box-shadow: 0 0 10px rgba(96, 165, 250, 0.95);
+        animation: voiceDotBeat 1.2s ease-in-out infinite;
+      }
+
+      @keyframes voiceDotBeat {
+        0%, 100% { opacity: 0.55; transform: scale(0.9); }
+        50% { opacity: 1; transform: scale(1.25); }
+      }
+
+      .voice-hint {
+        margin: 0;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: rgba(219, 234, 254, 0.88);
+        text-shadow: 0 1px 10px rgba(2, 6, 23, 0.5);
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .voice-dock-controls {
+        width: 100%;
+        max-width: 340px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .voice-dock-side {
+        display: flex;
+        align-items: center;
+      }
+
+      .voice-dock-side.is-left {
+        justify-content: flex-start;
+      }
+
+      .voice-dock-side.is-right {
+        justify-content: flex-end;
+      }
+
+      .voice-close-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid rgba(147, 197, 253, 0.28);
+        background: rgba(15, 23, 42, 0.62);
+        color: #e2e8f0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: transform 0.14s ease, background-color 0.16s ease;
+      }
+
+      .voice-close-btn:active {
+        transform: scale(0.92);
+      }
+
+      .voice-orb-btn {
+        position: relative;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(147, 197, 253, 0.62);
+        background: linear-gradient(145deg, #1d4ed8 0%, #0b1f44 100%);
+        color: #e0f2fe;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 26px rgba(2, 6, 23, 0.65), 0 0 22px rgba(59, 130, 246, 0.45);
+        transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      }
+
+      .voice-orb-btn::before {
+        content: '';
+        position: absolute;
+        inset: -7px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(96, 165, 250, 0.4);
+        animation: voiceOrbRing 1.85s ease-out infinite;
+        pointer-events: none;
+      }
+
+      @keyframes voiceOrbRing {
+        0% { transform: scale(0.92); opacity: 0.78; }
+        100% { transform: scale(1.3); opacity: 0; }
+      }
+
+      .voice-orb-btn:active {
+        transform: scale(0.92);
+      }
+
+      .voice-action-pill {
+        min-height: 38px;
+        padding: 0 15px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid rgba(147, 197, 253, 0.28);
+        background: rgba(15, 23, 42, 0.6);
+        color: #e2e8f0;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: transform 0.14s ease, background-color 0.16s ease;
+      }
+
+      .voice-action-pill.is-done {
+        background: #ffffff;
+        color: #0f254e;
+        border-color: #ffffff;
+        box-shadow: 0 4px 16px rgba(2, 6, 23, 0.34);
+      }
+
+      .voice-action-pill:active {
+        transform: scale(0.94);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .voice-mic-btn.is-listening,
+        .voice-live-dot,
+        .voice-orb-btn::before,
+        .voice-listen-overlay {
+          animation: none !important;
         }
       }
 
@@ -3436,7 +3873,7 @@
       }
 
       .drive-status.is-loading {
-        color: var(--brand);
+        color: var(--primary);
       }
 
       .drive-status.is-ready {
@@ -3467,7 +3904,7 @@
         background: none;
         border: none;
         padding: 0;
-        color: var(--brand);
+        color: var(--primary);
         font-size: 12px;
         font-weight: 700;
         text-decoration: underline;
@@ -7157,7 +7594,7 @@
           <p id="vpQrDriveStatus" style="margin:10px 0 0; font-size:12.5px; color:var(--text-secondary); text-align:center;"></p>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
             <a class="btn vp-btn-gold" id="vpQrOpenDriveLink" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Open Drive QR</a>
-            <a class="btn btn-whatsapp" id="vpQrWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Share WhatsApp</a>
+            <a class="btn btn-wa" id="vpQrWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Share WhatsApp</a>
           </div>
         </div>
       </div>
@@ -7286,6 +7723,32 @@
               <button type="button" class="btn btn-secondary" id="saveSocietyNameBtn" style="min-height:38px;">Save Name</button>
             </div>
           </div>
+          <div class="settings-divider" role="separator"></div>
+          <p class="settings-section-label">Feedback &amp; Sync</p>
+          <label class="settings-toggle-row" for="hapticsToggleInput">
+            <span class="settings-toggle-meta">
+              <span class="settings-toggle-title">Haptic Feedback</span>
+              <span class="settings-toggle-sub">Vibration feel on buttons, steps &amp; QR scans</span>
+            </span>
+            <span class="settings-switch">
+              <input type="checkbox" id="hapticsToggleInput" checked />
+              <span class="settings-switch-track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <label class="settings-toggle-row" for="soundToggleInput">
+            <span class="settings-toggle-meta">
+              <span class="settings-toggle-title">Scan Sound</span>
+              <span class="settings-toggle-sub">Short beep tone when scanning a QR pass</span>
+            </span>
+            <span class="settings-switch">
+              <input type="checkbox" id="soundToggleInput" checked />
+              <span class="settings-switch-track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <div class="settings-queue-note" id="settingsOfflineQueueNote" hidden>
+            <span id="settingsOfflineQueueText"></span>
+            <button type="button" class="btn-mini" id="settingsSyncQueueBtn">Sync Now</button>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-primary" id="doneHomesSettingsBtn">Done</button>
@@ -7410,6 +7873,42 @@
       </div>
     </div>
 
+    <!-- Bottom-Only Voice-to-Text Dock (Cool Navy-Blue Flowing Particles; keeps form & text field visible) -->
+    <div class="voice-listen-overlay" id="voiceListenOverlay" role="status" aria-live="polite" aria-label="Voice input listening" hidden>
+      <canvas class="voice-particles-canvas" id="voiceParticlesCanvas" aria-hidden="true"></canvas>
+      <div class="voice-bottom-glow" aria-hidden="true"></div>
+
+      <div class="voice-dock-inner">
+        <div class="voice-dock-meta">
+          <span class="voice-field-label">
+            <span class="voice-live-dot" aria-hidden="true"></span>
+            <span id="voiceFieldLabel">Listening</span>
+          </span>
+          <p class="voice-hint" id="voiceStatusHint">Speak now — writing live into box</p>
+        </div>
+
+        <div class="voice-dock-controls">
+          <div class="voice-dock-side is-left">
+            <button type="button" class="voice-close-btn" id="voiceCancelBtn" aria-label="Cancel voice input">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <button type="button" class="voice-orb-btn" id="voiceStopBtn" aria-label="Finish speaking and keep text">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" x2="12" y1="19" y2="22"></line>
+            </svg>
+          </button>
+          <div class="voice-dock-side is-right">
+            <button type="button" class="voice-action-pill is-done" id="voiceDoneBtn">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Full-Screen QR Scanner Overlay (Auto Inside / Outside + Vibrate) -->
     <div class="qr-scan-overlay" id="qrScanOverlay" role="dialog" aria-modal="true" aria-label="Resident QR scanner" hidden>
       <video id="qrScanVideo" class="qr-scan-video" autoplay playsinline muted></video>
@@ -7475,11 +7974,15 @@
         var RESIDENT_LOGS_STORAGE_KEY = 'gatepass_resident_logs_v1';
         var VISITOR_PASSES_STORAGE_KEY = 'gatepass_visitor_passes_v1';
         var SETTINGS_STORAGE_KEY = 'gatepass_settings_v1';
+        var OFFLINE_QUEUE_STORAGE_KEY = 'gatepass_offline_queue_v1';
         var DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzsHOpGI07e4DbA1M84OmjcGxE0QI1fZpveoxNgWRjJwMPdqw1mz1_PV0lgNTHctPkD/exec';
         var entries = [];
         var homes = [];
         var residentLogs = [];
         var visitorPasses = [];
+        var offlineQueue = [];
+        var isFlushingOfflineQueue = false;
+        var offlineRetryInterval = null;
         var deletedVpIds = {};
         var lastVpMutationAt = 0;
         var activeVpFilter = 'all';
@@ -7491,7 +7994,7 @@
         var vpFormStatus = 'approved';
         var selectedOwnerResidentId = '';
         var activeWaPickerEntryId = null;
-        var settings = { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', vpFolderUrl: '', societyName: '' };
+        var settings = { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', vpFolderUrl: '', societyName: '', hapticsEnabled: true, soundEnabled: true, voiceLang: 'en-IN' };
         var GATEZY_LOGO_URL = '/assets/aistudio/Gatezy_6dd793f8.webp';
         var GATEZY_LOGO_FALLBACK_URL = 'Gatezy.WEBP';
         var gatezyLogoImg = null;
@@ -7513,6 +8016,7 @@
         var editingHomeId = null;
         var pendingDeleteId = null;
         var pendingDeleteHomeId = null;
+        var pendingDeleteVpId = null;
         var currentPhotoData = '';
         var activeDriveUploadPromise = null;
         var driveUploadToken = 0;
@@ -7766,8 +8270,14 @@
         var lightboxMeta = document.getElementById('lightboxMeta');
 
         var deleteModal = document.getElementById('deleteModal');
+        var deleteModalTitle = document.getElementById('deleteModalTitle');
         var deleteConfirmText = document.getElementById('deleteConfirmText');
         var confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+        var hapticsToggleInput = document.getElementById('hapticsToggleInput');
+        var soundToggleInput = document.getElementById('soundToggleInput');
+        var settingsOfflineQueueNote = document.getElementById('settingsOfflineQueueNote');
+        var settingsOfflineQueueText = document.getElementById('settingsOfflineQueueText');
+        var settingsSyncQueueBtn = document.getElementById('settingsSyncQueueBtn');
 
         var toastEl = document.getElementById('toast');
         var toastMessageEl = document.getElementById('toastMessage');
@@ -8184,20 +8694,24 @@
         function loadSettings() {
           try {
             var raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
-            if (!raw) return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', vpFolderUrl: '', societyName: '' };
+            if (!raw) return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', vpFolderUrl: '', societyName: '', hapticsEnabled: true, soundEnabled: true, voiceLang: 'en-IN' };
             var parsed = JSON.parse(raw);
             var folderUrl = parsed && typeof parsed.qrFolderUrl === 'string' ? parsed.qrFolderUrl.trim() : '';
             var vpFolder = parsed && typeof parsed.vpFolderUrl === 'string' ? parsed.vpFolderUrl.trim() : '';
             var socName = parsed && typeof parsed.societyName === 'string' ? parsed.societyName.trim().slice(0, 60) : '';
+            var vLang = parsed && (parsed.voiceLang === 'en-IN' || parsed.voiceLang === 'hi-IN' || parsed.voiceLang === 'gu-IN') ? parsed.voiceLang : 'en-IN';
             return {
               countryCode: String((parsed && parsed.countryCode) || '91').replace(/\D/g, '') || '91',
               appsScriptUrl: DEFAULT_APPS_SCRIPT_URL,
               qrFolderUrl: isSafeHttpUrl(folderUrl) ? folderUrl : '',
               vpFolderUrl: isSafeHttpUrl(vpFolder) ? vpFolder : '',
               societyName: socName,
+              hapticsEnabled: parsed && typeof parsed.hapticsEnabled === 'boolean' ? parsed.hapticsEnabled : true,
+              soundEnabled: parsed && typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
+              voiceLang: vLang,
             };
           } catch (err) {
-            return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', vpFolderUrl: '', societyName: '' };
+            return { countryCode: '91', appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, qrFolderUrl: '', vpFolderUrl: '', societyName: '', hapticsEnabled: true, soundEnabled: true, voiceLang: 'en-IN' };
           }
         }
 
@@ -8207,6 +8721,241 @@
           } catch (err) {
             // ignore storage errors for tiny preference
           }
+        }
+
+        // Offline Retry Queue (holds failed saves, check-outs, deletes & photo uploads until Wi-Fi returns)
+        function isBrowserOffline() {
+          return typeof navigator !== 'undefined' && navigator.onLine === false;
+        }
+
+        function loadOfflineQueue() {
+          try {
+            var raw = localStorage.getItem(OFFLINE_QUEUE_STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return [];
+            return parsed.filter(function (job) {
+              return job && job.kind && job.payload && typeof job.payload === 'object';
+            }).slice(-150);
+          } catch (err) {
+            return [];
+          }
+        }
+
+        function saveOfflineQueue() {
+          try {
+            if (offlineQueue.length > 150) {
+              offlineQueue = offlineQueue.slice(-150);
+            }
+            localStorage.setItem(OFFLINE_QUEUE_STORAGE_KEY, JSON.stringify(offlineQueue));
+          } catch (err) {
+            try {
+              offlineQueue = offlineQueue.slice(-50);
+              localStorage.setItem(OFFLINE_QUEUE_STORAGE_KEY, JSON.stringify(offlineQueue));
+            } catch (err2) {
+              // ignore quota error
+            }
+          }
+          updateOfflineQueueUi();
+        }
+
+        function updateOfflineQueueUi() {
+          var count = offlineQueue.length;
+          var offline = isBrowserOffline();
+          if (settingsOfflineQueueNote && settingsOfflineQueueText) {
+            if (count > 0 || offline) {
+              settingsOfflineQueueNote.hidden = false;
+              settingsOfflineQueueText.textContent = count > 0
+                ? (count + ' change' + (count === 1 ? '' : 's') + ' waiting to sync' + (offline ? ' (offline)' : ''))
+                : 'Offline — new changes will save & sync later';
+              if (settingsSyncQueueBtn) settingsSyncQueueBtn.hidden = count === 0 || offline;
+            } else {
+              settingsOfflineQueueNote.hidden = true;
+            }
+          }
+          if (!startupSyncBar) return;
+          if (isInitialSyncing) return;
+          if (offline) {
+            startupSyncBar.classList.add('is-error');
+            startupSyncSpinner.hidden = true;
+            startupSyncRetryBtn.hidden = true;
+            startupSyncText.textContent = count > 0
+              ? ('Offline · ' + count + ' saved change' + (count === 1 ? '' : 's') + ' queued to sync')
+              : 'Offline mode · New changes will sync when back online';
+            startupSyncBar.hidden = false;
+          } else if (count > 0) {
+            if (isFlushingOfflineQueue) {
+              startupSyncBar.classList.remove('is-error');
+              startupSyncSpinner.hidden = false;
+              startupSyncRetryBtn.hidden = true;
+              startupSyncText.textContent = 'Syncing ' + count + ' offline change' + (count === 1 ? '' : 's') + '...';
+            } else {
+              startupSyncBar.classList.add('is-error');
+              startupSyncSpinner.hidden = true;
+              startupSyncRetryBtn.hidden = false;
+              startupSyncText.textContent = count + ' change' + (count === 1 ? '' : 's') + ' waiting to sync';
+            }
+            startupSyncBar.hidden = false;
+          } else if (startupSyncBar.getAttribute('data-offline-shown') === '1') {
+            startupSyncBar.hidden = true;
+          }
+          if (offline || count > 0) {
+            startupSyncBar.setAttribute('data-offline-shown', '1');
+          } else {
+            startupSyncBar.removeAttribute('data-offline-shown');
+          }
+        }
+
+        function enqueueOfflineJob(job) {
+          if (!job || !job.kind || !job.payload) return;
+          var nextJob = {
+            id: job.id || ('oq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+            kind: job.kind,
+            entryId: job.entryId || '',
+            entityId: job.entityId || '',
+            hasPhoto: Boolean(job.hasPhoto),
+            payload: job.payload,
+            attempts: 0,
+            createdAt: Date.now(),
+          };
+          if (nextJob.kind === 'delete_entry' && nextJob.entryId) {
+            offlineQueue = offlineQueue.filter(function (j) {
+              return !(j.entryId === nextJob.entryId && (j.kind === 'save_entry' || j.kind === 'status' || j.kind === 'delete_entry'));
+            });
+          } else if (nextJob.kind === 'save_entry' && nextJob.entryId) {
+            var existingSaveIdx = -1;
+            for (var i = 0; i < offlineQueue.length; i++) {
+              if (offlineQueue[i].kind === 'save_entry' && offlineQueue[i].entryId === nextJob.entryId) {
+                existingSaveIdx = i;
+                break;
+              }
+            }
+            if (existingSaveIdx !== -1) {
+              nextJob.hasPhoto = Boolean(offlineQueue[existingSaveIdx].hasPhoto || nextJob.hasPhoto);
+              offlineQueue[existingSaveIdx] = nextJob;
+              saveOfflineQueue();
+              return;
+            }
+          } else if (nextJob.kind === 'status' && nextJob.entryId) {
+            offlineQueue = offlineQueue.filter(function (j) {
+              return !(j.kind === 'status' && j.entryId === nextJob.entryId);
+            });
+          } else if (nextJob.kind === 'home' && nextJob.entityId) {
+            offlineQueue = offlineQueue.filter(function (j) {
+              return !(j.kind === 'home' && j.entityId === nextJob.entityId);
+            });
+          } else if (nextJob.kind === 'visitor_pass' && nextJob.entityId) {
+            offlineQueue = offlineQueue.filter(function (j) {
+              return !(j.kind === 'visitor_pass' && j.entityId === nextJob.entityId);
+            });
+          }
+          offlineQueue.push(nextJob);
+          saveOfflineQueue();
+        }
+
+        function sendOfflineJob(url, job) {
+          var bodyPayload = JSON.parse(JSON.stringify(job.payload));
+          if (job.kind === 'save_entry' && job.entryId) {
+            var localEntry = entries.find(function (x) { return x.id === job.entryId; });
+            if (!localEntry) {
+              // Entry was deleted locally before sync completed
+              return Promise.resolve({ skipped: true, ok: true });
+            }
+            if (job.hasPhoto && !bodyPayload.entry.photoUrl && localEntry.photo && isSafeImageDataUrl(localEntry.photo)) {
+              bodyPayload.photoDataUrl = localEntry.photo;
+            } else if (localEntry.photoUrl && isSafeHttpUrl(localEntry.photoUrl)) {
+              bodyPayload.entry.photoUrl = localEntry.photoUrl;
+              bodyPayload.photoDataUrl = '';
+            }
+          }
+          var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(bodyPayload),
+            signal: ctrl ? ctrl.signal : undefined,
+          })
+            .then(function (res) {
+              if (tid) clearTimeout(tid);
+              return res.json().catch(function () {
+                return { ok: false, networkRetry: false };
+              });
+            })
+            .then(function (data) {
+              if (data && data.ok && job.kind === 'save_entry' && job.entryId && data.photoUrl && isSafeHttpUrl(data.photoUrl)) {
+                var t = entries.find(function (x) { return x.id === job.entryId; });
+                if (t) {
+                  t.photoUrl = data.photoUrl;
+                  saveEntries();
+                  render();
+                }
+              }
+              return data || { ok: false, networkRetry: true };
+            })
+            .catch(function () {
+              if (tid) clearTimeout(tid);
+              return { ok: false, networkRetry: true };
+            });
+        }
+
+        function flushOfflineQueue(showResultToast, skipAutoSync) {
+          var url = settings.appsScriptUrl || '';
+          if (!isSafeAppsScriptUrl(url) || offlineQueue.length === 0 || isFlushingOfflineQueue || isBrowserOffline()) {
+            updateOfflineQueueUi();
+            return Promise.resolve(0);
+          }
+          isFlushingOfflineQueue = true;
+          updateOfflineQueueUi();
+          var snapshot = offlineQueue.slice();
+          var completedIds = {};
+          var syncedCount = 0;
+          var hitNetworkFailure = false;
+
+          function step(idx) {
+            if (idx >= snapshot.length || hitNetworkFailure || isBrowserOffline()) {
+              offlineQueue = offlineQueue.filter(function (j) { return !completedIds[j.id]; });
+              isFlushingOfflineQueue = false;
+              saveOfflineQueue();
+              if (syncedCount > 0) {
+                if (showResultToast) {
+                  showToast('Synced ' + syncedCount + ' offline change' + (syncedCount === 1 ? '' : 's'), null);
+                }
+                if (!skipAutoSync) scheduleAutoSync(350);
+              }
+              return Promise.resolve(syncedCount);
+            }
+            var job = snapshot[idx];
+            return sendOfflineJob(url, job).then(function (res) {
+              if (res && (res.ok || res.skipped)) {
+                completedIds[job.id] = true;
+                if (!res.skipped) syncedCount += 1;
+              } else if (res && res.networkRetry) {
+                hitNetworkFailure = true;
+              } else {
+                // Server explicitly rejected payload; drop after a couple retries to avoid endless loops
+                var qTarget = offlineQueue.find(function (j) { return j.id === job.id; });
+                if (qTarget) {
+                  qTarget.attempts = (qTarget.attempts || 0) + 1;
+                  if (qTarget.attempts >= 3) completedIds[job.id] = true;
+                }
+              }
+              return step(idx + 1);
+            });
+          }
+          return step(0);
+        }
+
+        function getQueuedEntryProtectionSets() {
+          var protectIds = {};
+          var deleteIds = {};
+          for (var i = 0; i < offlineQueue.length; i++) {
+            var j = offlineQueue[i];
+            if (!j.entryId) continue;
+            if (j.kind === 'delete_entry') deleteIds[j.entryId] = true;
+            else if (j.kind === 'save_entry' || j.kind === 'status') protectIds[j.entryId] = true;
+          }
+          return { protectIds: protectIds, deleteIds: deleteIds };
         }
 
         function normalizeWaPhone(rawPhone) {
@@ -9492,6 +10241,7 @@
 
         // Tactile Haptic Feedback Engine (distinct feel per interaction)
         function triggerHaptic(type) {
+          if (settings && settings.hapticsEnabled === false) return;
           if (!navigator || typeof navigator.vibrate !== 'function') return;
           try {
             var pattern = 8;
@@ -10606,7 +11356,10 @@
             return x.id === entryId;
           });
           if (!found) return;
+          pendingDeleteHomeId = null;
+          pendingDeleteVpId = null;
           pendingDeleteId = found.id;
+          if (deleteModalTitle) deleteModalTitle.textContent = 'Delete Entry';
           deleteConfirmText.textContent =
             'Delete the visitor record for "' + found.name + '"? This cannot be undone.';
           deleteModal.classList.add('open');
@@ -10614,6 +11367,8 @@
 
         function closeDeleteModal() {
           pendingDeleteId = null;
+          pendingDeleteHomeId = null;
+          pendingDeleteVpId = null;
           deleteModal.classList.remove('open');
         }
 
@@ -11628,6 +12383,7 @@
         }
 
         function triggerScanVibrate(isError) {
+          if (settings && settings.hapticsEnabled === false) return;
           try {
             if (navigator.vibrate) {
               navigator.vibrate(isError ? [200, 80, 200] : [120, 60, 120]);
@@ -11638,6 +12394,7 @@
         }
 
         function playScanBeep(isInside) {
+          if (settings && settings.soundEnabled === false) return;
           try {
             var AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx) return;
@@ -12209,6 +12966,9 @@
         function openHomesSettingsModal() {
           if (countryCodeInput) countryCodeInput.value = settings.countryCode || '91';
           if (societyNameInput) societyNameInput.value = settings.societyName || '';
+          if (hapticsToggleInput) hapticsToggleInput.checked = settings.hapticsEnabled !== false;
+          if (soundToggleInput) soundToggleInput.checked = settings.soundEnabled !== false;
+          updateOfflineQueueUi();
           homesSettingsModal.classList.add('open');
         }
 
@@ -12712,6 +13472,24 @@
               includePhoto && entry.photo && isSafeImageDataUrl(entry.photo) ? entry.photo : '',
           };
 
+          var shouldSendPhoto = Boolean(includePhoto && entry.photo && isSafeImageDataUrl(entry.photo));
+          var queueEntryPayload = {
+            action: 'save',
+            entry: payload.entry,
+            photoDataUrl: '',
+          };
+
+          if (isBrowserOffline()) {
+            lastDriveError = 'Offline — saved locally & queued to sync';
+            enqueueOfflineJob({
+              kind: 'save_entry',
+              entryId: entry.id,
+              hasPhoto: shouldSendPhoto,
+              payload: queueEntryPayload,
+            });
+            return Promise.resolve(null);
+          }
+
           inFlightEntryIds[entry.id] = (inFlightEntryIds[entry.id] || 0) + 1;
 
           var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -12750,8 +13528,14 @@
             })
             .catch(function (err) {
               lastDriveError = err && err.name === 'AbortError'
-                ? 'Drive upload timed out (check connection)'
-                : 'Could not reach Apps Script (check deployment access)';
+                ? 'Timed out — queued to retry when online'
+                : 'Offline — saved locally & queued to sync';
+              enqueueOfflineJob({
+                kind: 'save_entry',
+                entryId: entry.id,
+                hasPhoto: shouldSendPhoto,
+                payload: queueEntryPayload,
+              });
               return null;
             })
             .then(function (result) {
@@ -12765,69 +13549,101 @@
         function syncStatusToAppsScript(entry) {
           var url = settings.appsScriptUrl || '';
           if (!isSafeAppsScriptUrl(url) || !entry) return Promise.resolve(null);
+          var payload = {
+            action: 'status',
+            id: entry.id,
+            approvalStatus: getApprovalLabel(normalizeApproval(entry.approvalStatus)),
+            timeOut: entry.timeOut ? formatShortDate(entry.timeOut) + ' ' + formatTime(entry.timeOut) : '',
+            timeOutIso: entry.timeOut || '',
+          };
+          if (isBrowserOffline()) {
+            enqueueOfflineJob({ kind: 'status', entryId: entry.id, payload: payload });
+            return Promise.resolve(null);
+          }
           return fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'status',
-              id: entry.id,
-              approvalStatus: getApprovalLabel(normalizeApproval(entry.approvalStatus)),
-              timeOut: entry.timeOut ? formatShortDate(entry.timeOut) + ' ' + formatTime(entry.timeOut) : '',
-              timeOutIso: entry.timeOut || '',
-            }),
+            body: JSON.stringify(payload),
           })
             .then(function (res) { return res.json().catch(function () { return null; }); })
-            .catch(function () { return null; });
+            .catch(function () {
+              enqueueOfflineJob({ kind: 'status', entryId: entry.id, payload: payload });
+              return null;
+            });
         }
 
         function syncHomeToAppsScript(action, home) {
           var url = settings.appsScriptUrl || '';
           if (!isSafeAppsScriptUrl(url) || !home) return Promise.resolve(null);
+          var payload = {
+            action: action,
+            id: home.id || '',
+            block: home.block || '',
+            homeNo: home.homeNo || '',
+            home: home,
+          };
+          if (isBrowserOffline()) {
+            enqueueOfflineJob({ kind: 'home', entityId: home.id || '', payload: payload });
+            return Promise.resolve(null);
+          }
           return fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: action,
-              id: home.id || '',
-              block: home.block || '',
-              homeNo: home.homeNo || '',
-              home: home,
-            }),
+            body: JSON.stringify(payload),
           })
             .then(function (res) { return res.json().catch(function () { return null; }); })
-            .catch(function () { return null; });
+            .catch(function () {
+              enqueueOfflineJob({ kind: 'home', entityId: home.id || '', payload: payload });
+              return null;
+            });
         }
 
         function syncResidentLogToAppsScript(logItem, home) {
           var url = settings.appsScriptUrl || '';
           if (!isSafeAppsScriptUrl(url) || !logItem) return Promise.resolve(null);
+          var payload = {
+            action: 'log_resident',
+            log: logItem,
+            home: home || null,
+          };
+          if (isBrowserOffline()) {
+            enqueueOfflineJob({ kind: 'log_resident', entityId: logItem.id || '', payload: payload });
+            return Promise.resolve(null);
+          }
           return fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'log_resident',
-              log: logItem,
-              home: home || null,
-            }),
+            body: JSON.stringify(payload),
           })
             .then(function (res) { return res.json().catch(function () { return null; }); })
-            .catch(function () { return null; });
+            .catch(function () {
+              enqueueOfflineJob({ kind: 'log_resident', entityId: logItem.id || '', payload: payload });
+              return null;
+            });
         }
 
         function syncDeleteEntryToAppsScript(entryId, photoUrl) {
           var url = settings.appsScriptUrl || '';
           if (!isSafeAppsScriptUrl(url) || !entryId) return Promise.resolve(null);
+          var payload = {
+            action: 'delete_entry',
+            id: entryId,
+            photoUrl: isSafeHttpUrl(photoUrl) ? photoUrl : '',
+          };
+          if (isBrowserOffline()) {
+            enqueueOfflineJob({ kind: 'delete_entry', entryId: entryId, payload: payload });
+            return Promise.resolve(null);
+          }
           return fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'delete_entry',
-              id: entryId,
-              photoUrl: isSafeHttpUrl(photoUrl) ? photoUrl : '',
-            }),
+            body: JSON.stringify(payload),
           })
             .then(function (res) { return res.json().catch(function () { return null; }); })
-            .catch(function () { return null; });
+            .catch(function () {
+              enqueueOfflineJob({ kind: 'delete_entry', entryId: entryId, payload: payload });
+              return null;
+            });
         }
 
         function scheduleAutoSync(delayMs) {
@@ -12923,8 +13739,14 @@
             setStartupSyncUi('loading', 'Syncing previous Google Sheet data...');
           }
           var syncStartedAt = Date.now();
+          var preFlush = offlineQueue.length > 0 && !isBrowserOffline()
+            ? flushOfflineQueue(false, true)
+            : Promise.resolve(0);
 
-          return fetchSyncAllPayload(url)
+          return preFlush
+            .then(function () {
+              return fetchSyncAllPayload(url);
+            })
             .then(function (data) {
               if (!data || !data.ok) {
                 if (isStartup) {
@@ -12947,12 +13769,18 @@
                   localEntryMap[entries[i].id] = entries[i];
                 }
 
+                var qProtect = getQueuedEntryProtectionSets();
                 var nextEntryMap = {};
                 for (var j = 0; j < data.entries.length; j++) {
                   var remote = data.entries[j];
                   if (!remote || !remote.id) continue;
-                  if (deletedEntryIds[remote.id]) continue;
+                  if (deletedEntryIds[remote.id] || qProtect.deleteIds[remote.id]) continue;
                   var local = localEntryMap[remote.id];
+                  if (local && qProtect.protectIds[remote.id]) {
+                    // Keep unsynced local save/check-out changes intact until queue finishes syncing
+                    nextEntryMap[remote.id] = local;
+                    continue;
+                  }
                   if (local) {
                     nextEntryMap[remote.id] = {
                       id: remote.id,
@@ -13000,10 +13828,15 @@
                   }
                 }
 
-                // Preserve only entries currently in-flight to Google Sheet so brand-new saves never flicker out
+                // Preserve entries currently in-flight or waiting in offline retry queue so saves never flicker out
                 Object.keys(inFlightEntryIds).forEach(function (fid) {
-                  if (!nextEntryMap[fid] && localEntryMap[fid] && !deletedEntryIds[fid]) {
+                  if (!nextEntryMap[fid] && localEntryMap[fid] && !deletedEntryIds[fid] && !qProtect.deleteIds[fid]) {
                     nextEntryMap[fid] = localEntryMap[fid];
+                  }
+                });
+                Object.keys(qProtect.protectIds).forEach(function (qid) {
+                  if (!nextEntryMap[qid] && localEntryMap[qid] && !deletedEntryIds[qid] && !qProtect.deleteIds[qid]) {
+                    nextEntryMap[qid] = localEntryMap[qid];
                   }
                 });
 
@@ -13172,6 +14005,7 @@
               if (isStartup) {
                 setStartupSyncUi('hide');
               }
+              updateOfflineQueueUi();
               if (showFeedback) {
                 showToast('Synced ' + entries.length + ' entries & ' + homes.length + ' homes', null);
               }
@@ -13795,13 +14629,20 @@
                     updatedAt: passObj.updatedAt || new Date().toISOString(),
                   },
                 };
+          if (isBrowserOffline()) {
+            enqueueOfflineJob({ kind: 'visitor_pass', entityId: passObj.id || '', payload: payload });
+            return Promise.resolve(null);
+          }
           return fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload),
           })
             .then(function (r) { return r.json().catch(function () { return null; }); })
-            .catch(function () { return null; });
+            .catch(function () {
+              enqueueOfflineJob({ kind: 'visitor_pass', entityId: passObj.id || '', payload: payload });
+              return null;
+            });
         }
 
         function openVisitorPassOverlay() {
@@ -14770,16 +15611,12 @@
         vpDetailDeleteBtn.addEventListener('click', function () {
           var vp = visitorPasses.find(function (x) { return x.id === activeVpDetailId; });
           if (!vp) return;
-          deletedVpIds[vp.id] = Date.now();
-          visitorPasses = visitorPasses.filter(function (x) { return x.id !== vp.id; });
-          lastVpMutationAt = Date.now();
-          saveVisitorPasses();
-          syncVisitorPassToSheet('delete_visitor_pass', vp).then(function () {
-            scheduleAutoSync(800);
-          });
-          closeVpDetailOverlay();
-          renderVisitorPassList();
-          showToast('Visitor pass deleted', null);
+          pendingDeleteId = null;
+          pendingDeleteHomeId = null;
+          pendingDeleteVpId = vp.id;
+          if (deleteModalTitle) deleteModalTitle.textContent = 'Delete Visitor Pass';
+          deleteConfirmText.textContent = 'Delete the visitor pass for "' + vp.name + '"? This cannot be undone.';
+          deleteModal.classList.add('open');
         });
 
         // Form Modal & Log Picker Events
@@ -14845,6 +15682,25 @@
         homesSettingsModal.addEventListener('click', function (ev) {
           if (ev.target === homesSettingsModal) closeHomesSettingsModal();
         });
+        if (hapticsToggleInput) {
+          hapticsToggleInput.addEventListener('change', function () {
+            settings.hapticsEnabled = Boolean(hapticsToggleInput.checked);
+            saveSettings();
+            if (settings.hapticsEnabled) triggerHaptic('toggle');
+          });
+        }
+        if (soundToggleInput) {
+          soundToggleInput.addEventListener('change', function () {
+            settings.soundEnabled = Boolean(soundToggleInput.checked);
+            saveSettings();
+            if (settings.soundEnabled) playScanBeep(true);
+          });
+        }
+        if (settingsSyncQueueBtn) {
+          settingsSyncQueueBtn.addEventListener('click', function () {
+            flushOfflineQueue(true, false);
+          });
+        }
         document.getElementById('fabAddHomeBtn').addEventListener('click', function () {
           openHomeFormModal(null);
         });
@@ -14961,7 +15817,9 @@
             openHomeFormModal(found);
           } else if (action === 'delete') {
             pendingDeleteId = null;
+            pendingDeleteVpId = null;
             pendingDeleteHomeId = found.id;
+            if (deleteModalTitle) deleteModalTitle.textContent = 'Delete Home';
             deleteConfirmText.textContent = 'Delete Block ' + found.block + ' · ' + found.homeNo + ' from the homes directory?';
             deleteModal.classList.add('open');
           }
@@ -15110,6 +15968,24 @@
             showToast('Home deleted', null);
             return;
           }
+          if (pendingDeleteVpId) {
+            var vpId = pendingDeleteVpId;
+            var vpTarget = visitorPasses.find(function (x) { return x.id === vpId; });
+            pendingDeleteVpId = null;
+            closeDeleteModal();
+            if (!vpTarget) return;
+            deletedVpIds[vpTarget.id] = Date.now();
+            visitorPasses = visitorPasses.filter(function (x) { return x.id !== vpTarget.id; });
+            lastVpMutationAt = Date.now();
+            saveVisitorPasses();
+            syncVisitorPassToSheet('delete_visitor_pass', vpTarget).then(function () {
+              scheduleAutoSync(800);
+            });
+            closeVpDetailOverlay();
+            renderVisitorPassList();
+            showToast('Visitor pass deleted', null);
+            return;
+          }
           if (!pendingDeleteId) return;
           var targetId = pendingDeleteId;
           var delEntry = entries.find(function (x) { return x.id === targetId; });
@@ -15137,7 +16013,9 @@
 
         document.addEventListener('keydown', function (ev) {
           if (ev.key === 'Escape') {
-            if (!qrScanOverlay.hidden) stopQrScanner();
+            if (voiceListenOverlay && !voiceListenOverlay.hidden) {
+              stopVoiceInput(false);
+            } else if (!qrScanOverlay.hidden) stopQrScanner();
             else if (qrCardModal.classList.contains('open')) closeQrCardModal();
             else if (waPickerModal.classList.contains('open')) closeWaPickerModal();
             else if (!cameraOverlay.hidden) {
@@ -15167,16 +16045,568 @@
 
         document.addEventListener('visibilitychange', function () {
           if (!document.hidden && isSafeAppsScriptUrl(settings.appsScriptUrl)) {
-            scheduleAutoSync(300);
+            if (offlineQueue.length > 0 && !isBrowserOffline()) {
+              flushOfflineQueue(false, false);
+            } else {
+              scheduleAutoSync(300);
+            }
           }
         });
 
-        startupSyncRetryBtn.addEventListener('click', function () {
-          syncAllFromGoogleSheet(true, true);
+        window.addEventListener('online', function () {
+          updateOfflineQueueUi();
+          if (isSafeAppsScriptUrl(settings.appsScriptUrl)) {
+            if (offlineQueue.length > 0) {
+              flushOfflineQueue(true, false);
+            } else {
+              scheduleAutoSync(300);
+            }
+          }
         });
+
+        window.addEventListener('offline', function () {
+          updateOfflineQueueUi();
+          showToast('Offline · Changes will sync when back online', null);
+        });
+
+        startupSyncRetryBtn.addEventListener('click', function () {
+          if (offlineQueue.length > 0 && !isBrowserOffline()) {
+            flushOfflineQueue(true, true).then(function () {
+              syncAllFromGoogleSheet(true, true);
+            });
+          } else {
+            syncAllFromGoogleSheet(true, true);
+          }
+        });
+
+        // Direct Voice-to-Text Engine (Mic button on every typing field + Bottom-only Navy-Blue Rising Particles)
+        var voiceListenOverlay = document.getElementById('voiceListenOverlay');
+        var voiceParticlesCanvas = document.getElementById('voiceParticlesCanvas');
+        var voiceFieldLabel = document.getElementById('voiceFieldLabel');
+        var voiceStatusHint = document.getElementById('voiceStatusHint');
+        var voiceCancelBtn = document.getElementById('voiceCancelBtn');
+        var voiceStopBtn = document.getElementById('voiceStopBtn');
+        var voiceDoneBtn = document.getElementById('voiceDoneBtn');
+        var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+        var activeVoiceInput = null;
+        var activeVoiceMicBtn = null;
+        var activeRecognition = null;
+        var voiceOriginalValue = '';
+        var voiceFinalText = '';
+        var voiceInterimText = '';
+        var voiceCancelled = false;
+        var voiceCommitted = false;
+        var voiceAnimRaf = 0;
+        var voiceParticles = [];
+        var voiceEnergy = 0;
+        var voiceTargetEnergy = 0;
+        var voiceWavePhase = 0;
+        var voiceObserver = null;
+        var voiceReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        var VOICE_MIC_SVG =
+          '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>' +
+          '<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>' +
+          '<line x1="12" x2="12" y1="19" y2="22"></line>' +
+          '</svg>';
+
+        function getVoiceFieldName(inputEl) {
+          if (!inputEl) return 'Text';
+          if (inputEl.id) {
+            var lbl = document.querySelector('label[for="' + inputEl.id + '"]');
+            if (lbl) {
+              var clean = lbl.textContent.replace(/\*/g, '').replace(/\(optional\)/ig, '').trim();
+              if (clean) return clean.slice(0, 36);
+            }
+          }
+          var aria = inputEl.getAttribute('aria-label');
+          if (aria) return aria.trim().slice(0, 36);
+          var ph = inputEl.getAttribute('placeholder');
+          if (ph) return ph.replace(/^e\.g\.\s*/i, '').replace(/\.+$/, '').trim().slice(0, 32);
+          return 'Text';
+        }
+
+        function formatSpokenTextForInput(raw, inputEl) {
+          var text = String(raw || '').replace(/\s+/g, ' ').trim();
+          if (!text || !inputEl) return '';
+          var id = (inputEl.id || '').toLowerCase();
+          var cls = inputEl.className || '';
+          var type = (inputEl.getAttribute('type') || 'text').toLowerCase();
+          var inputMode = (inputEl.getAttribute('inputmode') || '').toLowerCase();
+
+          var isNumeric = type === 'tel' || inputMode === 'numeric' || inputMode === 'tel' || id === 'countrycodeinput';
+          if (isNumeric) {
+            var digitWords = {
+              zero: '0', oh: '0', o: '0', one: '1', two: '2', to: '2', too: '2',
+              three: '3', four: '4', for: '4', five: '5', six: '6', seven: '7',
+              eight: '8', nine: '9', double: ''
+            };
+            var converted = text.toLowerCase().split(/\s+/).map(function (w) {
+              return Object.prototype.hasOwnProperty.call(digitWords, w) ? digitWords[w] : w;
+            }).join('');
+            var digitsOnly = converted.replace(/[^\d+]/g, '');
+            return digitsOnly || text.replace(/\D/g, '');
+          }
+
+          var isPlate = id === 'vehicleno' || cls.indexOf('plate-input') !== -1 || cls.indexOf('res-veh-num-input') !== -1 || cls.indexOf('veh-modal-num') !== -1;
+          if (isPlate) {
+            return text.replace(/[\s\-.,]+/g, '').toUpperCase();
+          }
+
+          return text;
+        }
+
+        function getVoiceDockSize() {
+          var w = window.innerWidth || 360;
+          var h = (voiceListenOverlay && voiceListenOverlay.clientHeight) ? voiceListenOverlay.clientHeight : 232;
+          return { w: w, h: Math.max(160, h) };
+        }
+
+        function resizeVoiceCanvas() {
+          if (!voiceParticlesCanvas) return;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var sz = getVoiceDockSize();
+          voiceParticlesCanvas.width = Math.round(sz.w * dpr);
+          voiceParticlesCanvas.height = Math.round(sz.h * dpr);
+          voiceParticlesCanvas.style.width = sz.w + 'px';
+          voiceParticlesCanvas.style.height = sz.h + 'px';
+          var ctx = voiceParticlesCanvas.getContext('2d');
+          if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function seedVoiceParticles() {
+          var sz = getVoiceDockSize();
+          var colors = [
+            'rgba(15, 37, 78, ',
+            'rgba(29, 78, 216, ',
+            'rgba(37, 99, 235, ',
+            'rgba(59, 130, 246, ',
+            'rgba(96, 165, 250, ',
+            'rgba(147, 197, 253, ',
+            'rgba(224, 242, 254, '
+          ];
+          var total = voiceReducedMotion ? 26 : 85;
+          voiceParticles = [];
+          for (var i = 0; i < total; i++) {
+            var depth = Math.random();
+            voiceParticles.push({
+              x: Math.random() * sz.w,
+              y: sz.h * (0.2 + Math.random() * 0.9),
+              r: 1.3 + depth * 3.8,
+              vy: 0.45 + depth * 1.4,
+              vx: (Math.random() - 0.5) * 0.42,
+              driftPhase: Math.random() * Math.PI * 2,
+              driftSpeed: 0.014 + Math.random() * 0.022,
+              alpha: 0.3 + Math.random() * 0.62,
+              streak: depth > 0.68 && Math.random() > 0.45,
+              color: colors[Math.floor(Math.random() * colors.length)],
+            });
+          }
+        }
+
+        function drawVoiceParticlesFrame() {
+          if (!voiceListenOverlay || voiceListenOverlay.hidden || !voiceParticlesCanvas) {
+            voiceAnimRaf = 0;
+            return;
+          }
+          var ctx = voiceParticlesCanvas.getContext('2d');
+          if (!ctx) return;
+          var sz = getVoiceDockSize();
+          var w = sz.w;
+          var h = sz.h;
+
+          voiceEnergy += (voiceTargetEnergy - voiceEnergy) * 0.12;
+          voiceTargetEnergy = Math.max(0.16, voiceTargetEnergy * 0.94);
+          voiceWavePhase += voiceReducedMotion ? 0.008 : (0.032 + voiceEnergy * 0.06);
+
+          ctx.clearRect(0, 0, w, h);
+
+          // Flowing layered navy-blue rising wave ribbons along the bottom edge only
+          var layers = [
+            { base: h - 42, amp: 14 + voiceEnergy * 22, freq: 0.011, speed: 1.0, fill: 'rgba(11, 31, 68, 0.62)' },
+            { base: h - 24, amp: 11 + voiceEnergy * 18, freq: 0.015, speed: -1.35, fill: 'rgba(29, 78, 216, 0.42)' },
+            { base: h - 10, amp: 8 + voiceEnergy * 14, freq: 0.02, speed: 1.75, fill: 'rgba(96, 165, 250, 0.28)' }
+          ];
+          for (var li = 0; li < layers.length; li++) {
+            var lay = layers[li];
+            ctx.beginPath();
+            ctx.moveTo(0, h);
+            for (var x = 0; x <= w; x += 14) {
+              var y = lay.base
+                + Math.sin(x * lay.freq + voiceWavePhase * lay.speed) * lay.amp
+                + Math.cos(x * lay.freq * 0.55 - voiceWavePhase * 0.7) * (lay.amp * 0.42);
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(w, h);
+            ctx.closePath();
+            ctx.fillStyle = lay.fill;
+            ctx.fill();
+          }
+
+          // Flowing cool navy-blue glowing particles rising upward strictly inside bottom dock
+          for (var i = 0; i < voiceParticles.length; i++) {
+            var p = voiceParticles[i];
+            if (!voiceReducedMotion) {
+              p.driftPhase += p.driftSpeed;
+              p.y -= p.vy * (0.85 + voiceEnergy * 1.4);
+              p.x += p.vx + Math.sin(p.driftPhase) * 0.5;
+            }
+            if (p.y < -18) {
+              p.y = h + 6 + Math.random() * 34;
+              p.x = Math.random() * w;
+            }
+            if (p.x < -14) p.x = w + 10;
+            if (p.x > w + 14) p.x = -10;
+
+            var heightRatio = Math.max(0, Math.min(1, p.y / h));
+            // Smoothly fade to invisible near the top of the bottom dock so the form stays crystal clear
+            var fade = Math.pow(heightRatio, 0.65) * Math.sin(Math.min(1, Math.max(0, heightRatio)) * Math.PI);
+            var alpha = Math.min(0.95, p.alpha * (0.2 + fade * 1.15) * (0.82 + voiceEnergy * 0.42));
+
+            if (p.streak) {
+              var len = p.r * (3.0 + voiceEnergy * 3.0);
+              var grad = ctx.createLinearGradient(p.x, p.y, p.x, p.y + len);
+              grad.addColorStop(0, p.color + alpha.toFixed(3) + ')');
+              grad.addColorStop(1, p.color + '0)');
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = Math.max(1.2, p.r * 0.6);
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x, p.y + len);
+              ctx.stroke();
+            } else {
+              var glowR = p.r * (2.5 + voiceEnergy * 1.1);
+              var rg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowR);
+              rg.addColorStop(0, p.color + alpha.toFixed(3) + ')');
+              rg.addColorStop(0.45, p.color + (alpha * 0.42).toFixed(3) + ')');
+              rg.addColorStop(1, p.color + '0)');
+              ctx.fillStyle = rg;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          voiceAnimRaf = requestAnimationFrame(drawVoiceParticlesFrame);
+        }
+
+        function startVoiceParticleAnimation() {
+          resizeVoiceCanvas();
+          seedVoiceParticles();
+          voiceEnergy = 0.25;
+          voiceTargetEnergy = 0.4;
+          if (voiceAnimRaf) cancelAnimationFrame(voiceAnimRaf);
+          voiceAnimRaf = requestAnimationFrame(drawVoiceParticlesFrame);
+        }
+
+        function stopVoiceParticleAnimation() {
+          if (voiceAnimRaf) {
+            cancelAnimationFrame(voiceAnimRaf);
+            voiceAnimRaf = 0;
+          }
+          if (voiceParticlesCanvas) {
+            var ctx = voiceParticlesCanvas.getContext('2d');
+            if (ctx) ctx.clearRect(0, 0, voiceParticlesCanvas.width, voiceParticlesCanvas.height);
+          }
+        }
+
+        function applyLiveVoicePreviewToField() {
+          var combined = (voiceFinalText + (voiceInterimText ? ' ' + voiceInterimText : '')).replace(/\s+/g, ' ').trim();
+          if (activeVoiceInput && combined) {
+            var liveFormatted = formatSpokenTextForInput(combined, activeVoiceInput);
+            if (liveFormatted) {
+              activeVoiceInput.value = liveFormatted;
+              activeVoiceInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            if (voiceStatusHint) voiceStatusHint.textContent = combined;
+          } else if (voiceStatusHint) {
+            voiceStatusHint.textContent = 'Speak now — writing live into box';
+          }
+        }
+
+        function commitVoiceTextToField(rawText) {
+          if (!activeVoiceInput || voiceCommitted) return;
+          voiceCommitted = true;
+          var formatted = formatSpokenTextForInput(rawText, activeVoiceInput);
+          if (!formatted) return;
+          activeVoiceInput.value = formatted;
+          activeVoiceInput.dispatchEvent(new Event('input', { bubbles: true }));
+          activeVoiceInput.dispatchEvent(new Event('change', { bubbles: true }));
+          triggerHaptic('confirm');
+          showToast('Filled: ' + formatted.slice(0, 32), null);
+        }
+
+        function cleanupVoiceOverlayUi() {
+          if (activeVoiceMicBtn) {
+            activeVoiceMicBtn.classList.remove('is-listening');
+            activeVoiceMicBtn = null;
+          }
+          if (voiceListenOverlay) {
+            voiceListenOverlay.classList.remove('is-speaking');
+            voiceListenOverlay.hidden = true;
+          }
+          stopVoiceParticleAnimation();
+          activeRecognition = null;
+          activeVoiceInput = null;
+        }
+
+        function stopVoiceInput(shouldCommit) {
+          voiceCancelled = !shouldCommit;
+          var pendingText = (voiceFinalText + (voiceInterimText ? ' ' + voiceInterimText : '')).replace(/\s+/g, ' ').trim();
+          var rec = activeRecognition;
+          if (!shouldCommit && activeVoiceInput) {
+            // Restore original text if user tapped Cancel
+            activeVoiceInput.value = voiceOriginalValue;
+            activeVoiceInput.dispatchEvent(new Event('input', { bubbles: true }));
+            activeVoiceInput.dispatchEvent(new Event('change', { bubbles: true }));
+          } else if (shouldCommit && pendingText) {
+            commitVoiceTextToField(pendingText);
+          }
+          if (rec) {
+            try { rec.abort(); } catch (err) {}
+          }
+          cleanupVoiceOverlayUi();
+        }
+
+        function launchSpeechRecognition() {
+          if (!SpeechRecognitionCtor || !activeVoiceInput) return;
+          try {
+            var rec = new SpeechRecognitionCtor();
+            rec.lang = 'en-IN';
+            rec.continuous = false;
+            rec.interimResults = true;
+            rec.maxAlternatives = 1;
+            activeRecognition = rec;
+
+            rec.onstart = function () {
+              voiceTargetEnergy = 0.45;
+              voiceStatusHint.textContent = 'Speak now — writing live into box';
+            };
+
+            rec.onspeechstart = function () {
+              voiceTargetEnergy = 0.95;
+              voiceListenOverlay.classList.add('is-speaking');
+            };
+
+            rec.onspeechend = function () {
+              voiceTargetEnergy = 0.25;
+              voiceListenOverlay.classList.remove('is-speaking');
+            };
+
+            rec.onresult = function (ev) {
+              if (voiceCancelled) return;
+              voiceTargetEnergy = 1.0;
+              voiceListenOverlay.classList.add('is-speaking');
+              var interim = '';
+              var finalChunk = '';
+              for (var i = ev.resultIndex; i < ev.results.length; i++) {
+                var transcript = ev.results[i][0] ? ev.results[i][0].transcript : '';
+                if (ev.results[i].isFinal) {
+                  finalChunk += transcript + ' ';
+                } else {
+                  interim += transcript;
+                }
+              }
+              if (finalChunk) {
+                voiceFinalText = (voiceFinalText + ' ' + finalChunk).replace(/\s+/g, ' ').trim();
+              }
+              voiceInterimText = interim.trim();
+              applyLiveVoicePreviewToField();
+            };
+
+            rec.onerror = function (ev) {
+              if (voiceCancelled) return;
+              var errCode = ev && ev.error ? ev.error : '';
+              if (errCode === 'aborted') return;
+              triggerHaptic('error');
+              if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+                voiceStatusHint.textContent = 'Allow microphone permission in app settings';
+                showToast('Microphone permission blocked', null);
+                setTimeout(function () { stopVoiceInput(false); }, 1100);
+              } else if (errCode === 'no-speech') {
+                voiceStatusHint.textContent = 'No voice heard — tap mic to speak again';
+              } else {
+                voiceStatusHint.textContent = 'Could not hear clearly — try again';
+              }
+            };
+
+            rec.onend = function () {
+              if (voiceCancelled || voiceCommitted) {
+                cleanupVoiceOverlayUi();
+                return;
+              }
+              var combined = (voiceFinalText + (voiceInterimText ? ' ' + voiceInterimText : '')).replace(/\s+/g, ' ').trim();
+              if (combined) {
+                commitVoiceTextToField(combined);
+                cleanupVoiceOverlayUi();
+              } else {
+                voiceStatusHint.textContent = 'Tap the mic to speak again';
+                voiceListenOverlay.classList.remove('is-speaking');
+              }
+            };
+
+            rec.start();
+          } catch (err) {
+            triggerHaptic('error');
+            showToast('Voice input could not start on this device', null);
+            cleanupVoiceOverlayUi();
+          }
+        }
+
+        function startVoiceInputForField(inputEl, micBtn) {
+          if (!inputEl) return;
+          if (!SpeechRecognitionCtor) {
+            triggerHaptic('error');
+            showToast('Voice typing is not supported on this browser/WebView', null);
+            return;
+          }
+          if (activeVoiceInput === inputEl && voiceListenOverlay && !voiceListenOverlay.hidden) {
+            stopVoiceInput(true);
+            return;
+          }
+          if (activeRecognition) {
+            try { activeRecognition.abort(); } catch (e) {}
+            cleanupVoiceOverlayUi();
+          }
+          activeVoiceInput = inputEl;
+          activeVoiceMicBtn = micBtn || null;
+          voiceOriginalValue = inputEl.value || '';
+          voiceFinalText = '';
+          voiceInterimText = '';
+          voiceCancelled = false;
+          voiceCommitted = false;
+
+          if (activeVoiceMicBtn) activeVoiceMicBtn.classList.add('is-listening');
+          voiceFieldLabel.textContent = getVoiceFieldName(inputEl);
+          voiceStatusHint.textContent = 'Speak now — writing live into box';
+          voiceListenOverlay.hidden = false;
+          triggerHaptic('shutter');
+          startVoiceParticleAnimation();
+          launchSpeechRecognition();
+        }
+
+        function isVoiceEligibleInput(el) {
+          if (!el || el.nodeType !== 1) return false;
+          if (el.dataset && el.dataset.voiceBound === '1') return false;
+          if (el.readOnly || el.disabled) return false;
+          var tag = el.tagName.toLowerCase();
+          if (tag === 'textarea') return true;
+          if (tag !== 'input') return false;
+          var type = (el.getAttribute('type') || 'text').toLowerCase();
+          if (type !== 'text' && type !== 'search' && type !== 'tel') return false;
+          if (el.id === 'photoLinkInput') return false;
+          return true;
+        }
+
+        function attachVoiceMicToInput(inputEl) {
+          if (!isVoiceEligibleInput(inputEl)) return;
+          var parent = inputEl.parentElement;
+          if (!parent) return;
+
+          inputEl.dataset.voiceBound = '1';
+          var isTextarea = inputEl.tagName.toLowerCase() === 'textarea';
+          var micBtn = document.createElement('button');
+          micBtn.type = 'button';
+          micBtn.className = 'voice-mic-btn' + (isTextarea ? ' is-textarea' : '');
+          micBtn.setAttribute('aria-label', 'Speak to fill ' + getVoiceFieldName(inputEl));
+          micBtn.setAttribute('title', 'Speak to type');
+          micBtn.innerHTML = VOICE_MIC_SVG;
+
+          micBtn.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            startVoiceInputForField(inputEl, micBtn);
+          });
+
+          inputEl.classList.add('voice-mic-target');
+
+          if (parent.classList.contains('search-wrap')) {
+            if (parent.querySelector('.repeat-clear-btn')) {
+              parent.classList.add('has-voice-clear');
+            }
+            parent.appendChild(micBtn);
+          } else {
+            var wrap = document.createElement('span');
+            wrap.className = 'voice-input-wrap';
+            // Preserve inline flex / sizing rules so adjacent buttons never shift
+            if (inputEl.style.flex) {
+              wrap.style.flex = inputEl.style.flex;
+              inputEl.style.flex = '';
+            }
+            if (inputEl.style.minWidth) {
+              wrap.style.minWidth = inputEl.style.minWidth;
+              inputEl.style.minWidth = '';
+            }
+            if (inputEl.style.maxWidth) {
+              wrap.style.maxWidth = inputEl.style.maxWidth;
+              inputEl.style.maxWidth = '';
+            }
+            if (inputEl.style.width) {
+              wrap.style.width = inputEl.style.width;
+            }
+            inputEl.style.width = '100%';
+            parent.insertBefore(wrap, inputEl);
+            wrap.appendChild(inputEl);
+            wrap.appendChild(micBtn);
+          }
+        }
+
+        function enhanceVoiceInputs(root) {
+          var scope = root && root.querySelectorAll ? root : document;
+          var list = scope.querySelectorAll('input[type="text"], input[type="search"], input[type="tel"], input:not([type]), textarea');
+          for (var i = 0; i < list.length; i++) {
+            attachVoiceMicToInput(list[i]);
+          }
+        }
+
+        function initVoiceInputSystem() {
+          enhanceVoiceInputs(document);
+          if (typeof MutationObserver !== 'undefined') {
+            voiceObserver = new MutationObserver(function (mutations) {
+              for (var i = 0; i < mutations.length; i++) {
+                var added = mutations[i].addedNodes;
+                if (!added) continue;
+                for (var j = 0; j < added.length; j++) {
+                  var node = added[j];
+                  if (node && node.nodeType === 1) {
+                    if (isVoiceEligibleInput(node)) attachVoiceMicToInput(node);
+                    else if (node.querySelectorAll) enhanceVoiceInputs(node);
+                  }
+                }
+              }
+            });
+            voiceObserver.observe(document.body, { childList: true, subtree: true });
+          }
+
+          if (voiceCancelBtn) {
+            voiceCancelBtn.addEventListener('click', function () { stopVoiceInput(false); });
+          }
+          if (voiceDoneBtn) {
+            voiceDoneBtn.addEventListener('click', function () { stopVoiceInput(true); });
+          }
+          if (voiceStopBtn) {
+            voiceStopBtn.addEventListener('click', function () {
+              var combined = (voiceFinalText + (voiceInterimText ? ' ' + voiceInterimText : '')).replace(/\s+/g, ' ').trim();
+              if (activeRecognition && combined) {
+                stopVoiceInput(true);
+              } else if (!activeRecognition && activeVoiceInput) {
+                triggerHaptic('shutter');
+                launchSpeechRecognition();
+              } else {
+                stopVoiceInput(true);
+              }
+            });
+          }
+          window.addEventListener('resize', function () {
+            if (voiceListenOverlay && !voiceListenOverlay.hidden) resizeVoiceCanvas();
+          });
+        }
 
         // Initialize: load local cache first, then immediately sync previous Google Sheet data before showing empty state
         settings = loadSettings();
+        offlineQueue = loadOfflineQueue();
         homes = loadHomes();
         residentLogs = loadResidentLogs();
         visitorPasses = loadVisitorPasses();
@@ -15184,7 +16614,15 @@
         setFilterDrawerOpen(false);
         resetHomeForm();
         updateLiveClock();
+        updateOfflineQueueUi();
+        initVoiceInputSystem();
         setInterval(updateLiveClock, 1000);
+        if (offlineRetryInterval) clearInterval(offlineRetryInterval);
+        offlineRetryInterval = setInterval(function () {
+          if (!document.hidden && offlineQueue.length > 0 && !isBrowserOffline() && isSafeAppsScriptUrl(settings.appsScriptUrl)) {
+            flushOfflineQueue(false, false);
+          }
+        }, 30000);
         if (isSafeAppsScriptUrl(settings.appsScriptUrl)) {
           isInitialSyncing = true;
           render();
