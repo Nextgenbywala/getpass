@@ -314,73 +314,180 @@
         font-size: 12.5px;
       }
 
+      #repeatModal {
+        z-index: 70;
+        padding: 0;
+        background: var(--bg);
+        align-items: stretch;
+        justify-content: stretch;
+      }
+
+      #repeatModal .modal-dialog {
+        max-width: 100%;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        max-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+        background: var(--bg);
+      }
+
+      #repeatModal .modal-header {
+        background: var(--surface);
+        padding: 14px 20px;
+      }
+
+      #repeatModal .modal-body {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 16px 18px 28px;
+      }
+
       .repeat-search-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
       }
 
       .repeat-search-row .search-wrap {
-        flex: 1 1 auto;
-        min-width: 0;
+        width: 100%;
         position: relative;
       }
 
       .repeat-search-row .search-input {
         display: block;
         width: 100%;
-        min-height: 40px;
-        padding-left: 38px;
+        min-height: 46px;
+        padding: 10px 40px 10px 42px;
+        font-size: 15px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      }
+
+      .repeat-search-row .search-input:focus {
+        border-color: var(--border-strong);
+        box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06);
       }
 
       .repeat-search-row .search-icon {
-        left: 12px;
+        left: 14px;
         top: 50%;
         transform: translateY(-50%);
-        width: 16px;
-        height: 16px;
+        width: 17px;
+        height: 17px;
+        color: var(--text-muted);
         display: block;
       }
 
+      .repeat-clear-btn {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 999px;
+        background: var(--surface-hover);
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: background 140ms ease, color 140ms ease;
+      }
+
+      .repeat-clear-btn:hover {
+        background: var(--border);
+        color: var(--text);
+      }
+
+      .repeat-meta-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        padding: 0 2px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+
       .repeat-list {
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        overflow: hidden;
-        background: var(--surface);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        overflow: visible;
       }
 
       .repeat-row {
         width: 100%;
-        display: grid;
-        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+        display: flex;
         align-items: center;
         gap: 12px;
         padding: 12px 14px;
-        border: none;
-        border-bottom: 1px solid var(--border);
+        border: 1px solid var(--border);
+        border-radius: 14px;
         background: var(--surface);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
         text-align: left;
         cursor: pointer;
-        transition: background-color 140ms ease;
-      }
-
-      .repeat-row:last-child {
-        border-bottom: none;
+        transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
       }
 
       .repeat-row:hover {
-        background: var(--surface-hover);
+        border-color: var(--border-strong);
+        background: var(--surface-muted);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       }
 
       .repeat-row:active {
-        background: #e2e8f0;
+        background: var(--surface-hover);
+      }
+
+      .repeat-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+        flex-shrink: 0;
+        object-fit: cover;
+        background: var(--surface-hover);
+        border: 1px solid var(--border);
+      }
+
+      .repeat-avatar-fallback {
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+        flex-shrink: 0;
+        background: var(--surface-hover);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        letter-spacing: -0.01em;
+      }
+
+      .repeat-row-main {
+        min-width: 0;
+        flex: 1;
       }
 
       .repeat-row-name {
-        font-size: 14px;
+        font-size: 14.5px;
         font-weight: 600;
         color: var(--text);
+        letter-spacing: -0.01em;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -395,37 +502,66 @@
         margin-top: 2px;
       }
 
+      .repeat-row-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+        flex-shrink: 0;
+      }
+
       .repeat-row-home {
-        font-size: 13px;
-        font-weight: 500;
+        font-size: 12.5px;
+        font-weight: 600;
         color: var(--text-secondary);
-        overflow: hidden;
-        text-overflow: ellipsis;
         white-space: nowrap;
       }
 
       .repeat-row-time {
-        font-family: var(--font-mono);
+        font-family: var(--font-sans);
         font-variant-numeric: tabular-nums;
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--text);
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--text-muted);
         text-align: right;
         white-space: nowrap;
       }
 
-      .repeat-empty {
-        padding: 28px 16px;
-        text-align: center;
-        font-size: 13px;
-        color: var(--text-muted);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        background: var(--surface-muted);
+      .repeat-chevron {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--border-strong);
       }
 
-      #repeatModal {
-        z-index: 70;
+      .repeat-empty {
+        padding: 36px 18px;
+        text-align: center;
+        font-size: 13.5px;
+        color: var(--text-muted);
+        border: 1px dashed var(--border-strong);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      @media (max-width: 520px) {
+        #repeatModal .modal-header {
+          padding: 12px 14px;
+        }
+        #repeatModal .modal-body {
+          padding: 12px 14px 24px;
+        }
+        .repeat-row {
+          padding: 11px 12px;
+          gap: 10px;
+          border-radius: 12px;
+        }
+        .repeat-avatar,
+        .repeat-avatar-fallback {
+          width: 40px;
+          height: 40px;
+          border-radius: 10px;
+        }
       }
 
       /* Temporary Startup Sync Banner (hides automatically after sync finishes) */
@@ -1702,48 +1838,98 @@
         white-space: nowrap;
       }
 
-      /* Summary Strip — Single flat container divided by hairlines */
+      /* Summary Strip — Minimal Monochrome KPI Cards (Apple-grade calm palette) */
       .summary-strip {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
+        gap: 12px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
         margin-bottom: 20px;
-        overflow: hidden;
+        overflow: visible;
       }
 
       .summary-cell {
-        padding: 16px 20px;
-        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 16px 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
       }
 
-      .summary-cell:last-child {
-        border-right: none;
+      .summary-cell:hover {
+        border-color: var(--border-strong);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      }
+
+      .summary-cell-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
       }
 
       .summary-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
         font-size: 12px;
         font-weight: 500;
         color: var(--text-muted);
-        margin-bottom: 4px;
+        letter-spacing: -0.005em;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .summary-value {
-        font-family: var(--font-mono);
+        font-family: var(--font-sans);
         font-variant-numeric: tabular-nums;
-        font-size: 26px;
+        font-size: 30px;
         font-weight: 600;
-        line-height: 1.15;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
         color: var(--text);
       }
 
-      .summary-value.inside-tone {
-        color: var(--inside-amber);
+      .summary-value.inside-tone,
+      .summary-value.out-tone {
+        color: var(--text);
       }
 
-      .summary-value.out-tone {
-        color: var(--out-green);
+      .summary-icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--border-strong);
+        display: block;
+      }
+
+      .summary-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        flex-shrink: 0;
+        background: var(--border-strong);
+      }
+
+      .summary-dot.is-inside {
+        background: var(--inside-amber);
+      }
+
+      .summary-dot.is-out {
+        background: var(--out-green);
+      }
+
+      .summary-dot.is-pending {
+        background: var(--text-muted);
       }
 
       /* Filter Toolbar & Animated Collapsible Drawer */
@@ -3288,7 +3474,7 @@
         cursor: pointer;
       }
 
-      /* Full-screen live camera overlay */
+      /* Full-screen live camera overlay (Apple-grade viewfinder + floating corners) */
       .camera-overlay {
         position: fixed;
         inset: 0;
@@ -3300,9 +3486,16 @@
         flex-direction: column;
         justify-content: space-between;
         overflow: hidden;
+        animation: camOverlayFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .camera-overlay-video {
+      @keyframes camOverlayFade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .camera-overlay-video,
+      .camera-review-img {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -3315,32 +3508,186 @@
         transform: scaleX(-1);
       }
 
+      .camera-review-img {
+        z-index: 1;
+        animation: camReviewSettle 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes camReviewSettle {
+        from { transform: scale(1.03); opacity: 0.85; }
+        to { transform: scale(1); opacity: 1; }
+      }
+
+      /* Crisp shutter flash overlay */
+      .cam-flash {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        background: #ffffff;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .camera-overlay.is-flashing .cam-flash {
+        animation: camShutterFlash 0.34s ease-out;
+      }
+
+      @keyframes camShutterFlash {
+        0% { opacity: 0.88; }
+        100% { opacity: 0; }
+      }
+
+      /* Floating rounded-corner viewfinder reticle + soft dot-matrix grid */
+      .cam-reticle-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        padding: 88px 28px 136px;
+      }
+
+      .cam-reticle {
+        position: relative;
+        width: min(76vw, 310px);
+        aspect-ratio: 1 / 1;
+        border-radius: 30px;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      }
+
+      /* Subtle dot-matrix grid fading gently toward corners */
+      .cam-reticle-dots {
+        position: absolute;
+        inset: 14px;
+        border-radius: 22px;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.62) 1.55px, transparent 1.7px);
+        background-size: 16px 16px;
+        -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.12) 96%);
+        mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.12) 96%);
+        opacity: 0.72;
+        animation: camDotPulse 2.8s ease-in-out infinite;
+      }
+
+      @keyframes camDotPulse {
+        0%, 100% { opacity: 0.48; transform: scale(1); }
+        50% { opacity: 0.88; transform: scale(1.012); }
+      }
+
+      /* Subtle sweeping highlight band across the dot matrix */
+      .cam-reticle-scan {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        height: 44%;
+        top: 0;
+        border-radius: 18px;
+        background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.16), transparent);
+        opacity: 0.65;
+        animation: camDotSweep 3s ease-in-out infinite;
+      }
+
+      @keyframes camDotSweep {
+        0% { transform: translateY(-20%); opacity: 0; }
+        25% { opacity: 0.75; }
+        75% { opacity: 0.75; }
+        100% { transform: translateY(150%); opacity: 0; }
+      }
+
+      .cam-corner {
+        position: absolute;
+        width: 42px;
+        height: 42px;
+        border: 3.5px solid rgba(255, 255, 255, 0.96);
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+      }
+
+      .cam-corner.tl {
+        top: 0;
+        left: 0;
+        border-right: none;
+        border-bottom: none;
+        border-top-left-radius: 26px;
+      }
+
+      .cam-corner.tr {
+        top: 0;
+        right: 0;
+        border-left: none;
+        border-bottom: none;
+        border-top-right-radius: 26px;
+      }
+
+      .cam-corner.bl {
+        bottom: 0;
+        left: 0;
+        border-right: none;
+        border-top: none;
+        border-bottom-left-radius: 26px;
+      }
+
+      .cam-corner.br {
+        bottom: 0;
+        right: 0;
+        border-left: none;
+        border-top: none;
+        border-bottom-right-radius: 26px;
+      }
+
+      /* Animated capture snap / lock-in state */
+      .camera-overlay.is-captured .cam-reticle {
+        animation: camReticleLock 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes camReticleLock {
+        0% { transform: scale(1); }
+        40% { transform: scale(0.92); }
+        100% { transform: scale(0.985); }
+      }
+
+      .camera-overlay.is-review .cam-reticle-dots,
+      .camera-overlay.is-review .cam-reticle-scan {
+        opacity: 0;
+        animation: none;
+      }
+
+      .camera-overlay.is-review .cam-corner {
+        border-color: rgba(255, 255, 255, 0.92);
+      }
+
       .camera-overlay-top {
         position: relative;
-        z-index: 2;
+        z-index: 3;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
         padding: max(14px, env(safe-area-inset-top)) 16px 20px;
-        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
       }
 
       .camera-overlay-label {
         color: #ffffff;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
         letter-spacing: 0.01em;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
       }
 
       .cam-ctrl-btn {
         min-height: 44px;
         min-width: 44px;
-        padding: 0 14px;
+        padding: 0 12px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        background: rgba(15, 23, 42, 0.58);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(15, 23, 42, 0.46);
         color: #ffffff;
         font-size: 13px;
         font-weight: 600;
@@ -3349,37 +3696,77 @@
         justify-content: center;
         gap: 6px;
         cursor: pointer;
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease;
+      }
+
+      .cam-ctrl-btn.is-icon-only {
+        padding: 0;
+        width: 44px;
       }
 
       .cam-ctrl-btn:active {
-        transform: scale(0.96);
+        transform: scale(0.92);
       }
 
       .camera-overlay-bottom {
         position: relative;
-        z-index: 2;
+        z-index: 3;
         display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 24px 20px max(28px, env(safe-area-inset-bottom));
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
+      }
+
+      .cam-live-dock {
+        width: 100%;
+        max-width: 340px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        justify-items: center;
+        gap: 16px;
+      }
+
+      .cam-side-pill {
+        width: 50px;
+        height: 50px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(15, 23, 42, 0.5);
+        color: #ffffff;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 24px 20px max(28px, env(safe-area-inset-bottom));
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+        cursor: pointer;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease;
+      }
+
+      .cam-side-pill:active {
+        transform: scale(0.9);
       }
 
       .cam-shutter-btn {
-        width: 76px;
-        height: 76px;
+        position: relative;
+        width: 78px;
+        height: 78px;
         border-radius: 50%;
         padding: 5px;
-        border: 4px solid #ffffff;
-        background: rgba(255, 255, 255, 0.16);
+        border: 3.5px solid rgba(255, 255, 255, 0.96);
+        background: rgba(255, 255, 255, 0.12);
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: transform 0.12s ease;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+        transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.14s ease;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
       }
 
       .cam-shutter-btn::after {
@@ -3388,10 +3775,96 @@
         height: 100%;
         border-radius: 50%;
         background: #ffffff;
+        transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .cam-shutter-btn:active {
-        transform: scale(0.9);
+        transform: scale(0.91);
+      }
+
+      .cam-shutter-btn:active::after {
+        transform: scale(0.86);
+      }
+
+      /* Review Mode Action Dock (Retake / Confirm) */
+      .cam-review-dock {
+        width: 100%;
+        max-width: 360px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        animation: camDockRise 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes camDockRise {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .cam-review-btn {
+        min-height: 50px;
+        padding: 0 18px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease;
+      }
+
+      .cam-review-btn:active {
+        transform: scale(0.95);
+      }
+
+      .cam-review-btn.is-retake {
+        background: rgba(15, 23, 42, 0.62);
+        color: #ffffff;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .cam-review-btn.is-confirm {
+        background: #ffffff;
+        color: #0f172a;
+        border-color: #ffffff;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+      }
+
+      /* Subtle tactile press feedback across buttons & interactive cards */
+      .btn,
+      .btn-icon,
+      .btn-mini,
+      .nav-link,
+      .segment-btn,
+      .bottom-nav-btn,
+      .approval-chip,
+      .wiz-purpose-chip,
+      .wiz-seg,
+      .wiz-summary-chip,
+      .repeat-row,
+      .chooser-card,
+      .homes-menu-card,
+      .delivery-brand-btn,
+      .tick-btn {
+        transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+        transition-duration: 0.14s;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .btn:active,
+      .btn-icon:active,
+      .btn-mini:active,
+      .nav-link:active,
+      .segment-btn:active,
+      .bottom-nav-btn:active,
+      .approval-chip:active,
+      .wiz-purpose-chip:active,
+      .tick-btn:active {
+        transform: scale(0.95);
       }
 
       .form-fields {
@@ -3921,6 +4394,124 @@
         }
       }
 
+      /* Delivery Company Logo Picker */
+      .delivery-partner-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 2px;
+      }
+
+      .delivery-partner-label {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .delivery-partner-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      @media (max-width: 480px) {
+        .delivery-partner-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .delivery-brand-btn {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 11px 6px 9px;
+        min-height: 82px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        background: var(--surface-muted);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+        text-align: center;
+        line-height: 1.15;
+      }
+
+      .delivery-brand-btn:hover {
+        border-color: var(--border-strong);
+        background: var(--surface);
+      }
+
+      .delivery-brand-btn:active {
+        transform: scale(0.97);
+      }
+
+      .delivery-brand-btn.is-selected {
+        background: var(--surface);
+        border-color: var(--brand-color, var(--primary));
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-color, var(--primary)) 22%, transparent);
+      }
+
+      .delivery-brand-check {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: var(--brand-color, var(--primary));
+        color: #fff;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .delivery-brand-btn.is-selected .delivery-brand-check {
+        display: flex;
+      }
+
+      .delivery-brand-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background: var(--brand-color, #475569);
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      }
+
+      .delivery-brand-icon svg {
+        width: 24px;
+        height: 24px;
+        display: block;
+      }
+
+      .delivery-custom-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .delivery-summary-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        margin-right: 4px;
+        vertical-align: middle;
+      }
+
       .home-form-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4198,15 +4789,23 @@
 
         .summary-strip {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+          margin-bottom: 14px;
         }
 
-        .summary-cell:nth-child(2) {
-          border-right: none;
+        .summary-cell {
+          padding: 13px 14px;
+          gap: 8px;
+          border-radius: 12px;
         }
 
-        .summary-cell:nth-child(1),
-        .summary-cell:nth-child(2) {
-          border-bottom: 1px solid var(--border);
+        .summary-value {
+          font-size: 25px;
+        }
+
+        .summary-icon {
+          width: 15px;
+          height: 15px;
         }
 
         .mobile-segments {
@@ -5215,19 +5814,49 @@
       <!-- Summary Strip -->
       <section class="summary-strip" aria-label="Daily register totals">
         <div class="summary-cell">
-          <div class="summary-label">Total Entries</div>
+          <div class="summary-cell-top">
+            <div class="summary-label">Total Entries</div>
+            <svg class="summary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
           <div class="summary-value" id="statTotal">0</div>
         </div>
+
         <div class="summary-cell">
-          <div class="summary-label">Inside Now</div>
+          <div class="summary-cell-top">
+            <div class="summary-label"><span class="summary-dot is-inside" aria-hidden="true"></span>Inside Now</div>
+            <svg class="summary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+          </div>
           <div class="summary-value inside-tone" id="statInside">0</div>
         </div>
+
         <div class="summary-cell">
-          <div class="summary-label">Pending Approval</div>
+          <div class="summary-cell-top">
+            <div class="summary-label"><span class="summary-dot is-pending" aria-hidden="true"></span>Pending Approval</div>
+            <svg class="summary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 14"></polyline>
+            </svg>
+          </div>
           <div class="summary-value inside-tone" id="statPending">0</div>
         </div>
+
         <div class="summary-cell">
-          <div class="summary-label">Checked Out</div>
+          <div class="summary-cell-top">
+            <div class="summary-label"><span class="summary-dot is-out" aria-hidden="true"></span>Checked Out</div>
+            <svg class="summary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
           <div class="summary-value out-tone" id="statOut">0</div>
         </div>
       </section>
@@ -5687,7 +6316,7 @@
       </div>
     </div>
 
-    <!-- Repeat Visitor Picker Modal -->
+    <!-- Repeat Visitor Picker (Full-Screen Direct Search) -->
     <div class="modal-backdrop" id="repeatModal" role="dialog" aria-modal="true" aria-labelledby="repeatModalTitle">
       <div class="modal-dialog">
         <div class="modal-header">
@@ -5701,7 +6330,7 @@
         <div class="modal-body">
           <form class="repeat-search-row" id="repeatSearchForm" novalidate>
             <div class="search-wrap">
-              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
                 <path d="m21 21-4.3-4.3"></path>
               </svg>
@@ -5713,9 +6342,17 @@
                 aria-label="Search past visitors"
                 autocomplete="off"
               />
+              <button type="button" class="repeat-clear-btn" id="repeatClearBtn" aria-label="Clear search" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
             </div>
-            <button type="submit" class="btn btn-primary" id="repeatSearchBtn" style="min-height:40px;">Search</button>
           </form>
+          <div class="repeat-meta-bar">
+            <span id="repeatCountLabel">0 saved visitors</span>
+            <span>Tap to auto-fill &amp; send</span>
+          </div>
           <div class="repeat-list" id="repeatList" hidden></div>
           <div class="repeat-empty" id="repeatEmpty">No past visitors found yet.</div>
         </div>
@@ -5841,6 +6478,112 @@
                 <div class="field" id="customTypeField" hidden>
                   <label for="customTypeInput">Specify Type</label>
                   <input type="text" id="customTypeInput" class="input wiz-input-lg" placeholder="Write visitor type" maxlength="40" autocomplete="off" />
+                </div>
+
+                <!-- Delivery Company Logo Selector -->
+                <div class="delivery-partner-wrap" id="deliveryPartnerWrap" hidden>
+                  <div class="delivery-partner-label">
+                    <span>Select Delivery Company</span>
+                    <span id="deliveryPickedBadge" style="font-weight:600; color:var(--text-muted);"></span>
+                  </div>
+                  <div class="delivery-partner-grid" id="deliveryPartnerGrid">
+                    <button type="button" class="delivery-brand-btn" data-delivery-brand="Swiggy" style="--brand-color:#FC8019;" aria-pressed="false">
+                      <span class="delivery-brand-check" aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span class="delivery-brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                          <path d="M16 4C10.5 4 6 8.3 6 13.6c0 6.1 6.7 12.1 9.1 14a1.4 1.4 0 0 0 1.8 0c2.4-1.9 9.1-7.9 9.1-14C26 8.3 21.5 4 16 4z" fill="#fff"/>
+                          <path d="M19.5 11.4c-.6-.6-1.6-1-2.8-1-1.9 0-3.1.9-3.1 2.2 0 1.2.9 1.9 2.7 2.2l1.1.2c1 .2 1.5.5 1.5 1.1 0 .7-.8 1.2-2 1.2-1 0-1.9-.3-2.5-.9l-1.3 1.4c.8.9 2.2 1.4 3.8 1.4 2.3 0 3.9-1.2 3.9-3 0-1.5-.9-2.4-2.8-2.8l-1.1-.2c-.9-.2-1.4-.4-1.4-1 0-.6.6-1 1.6-1 .9 0 1.6.3 2.1.7l1.3-1.4z" fill="#FC8019"/>
+                        </svg>
+                      </span>
+                      <span>Swiggy</span>
+                    </button>
+
+                    <button type="button" class="delivery-brand-btn" data-delivery-brand="Zomato" style="--brand-color:#E23744;" aria-pressed="false">
+                      <span class="delivery-brand-check" aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span class="delivery-brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                          <path d="M9 9.5h14v3L14.2 21H23v3.5H9v-3L17.8 13H9V9.5z" fill="#fff"/>
+                        </svg>
+                      </span>
+                      <span>Zomato</span>
+                    </button>
+
+                    <button type="button" class="delivery-brand-btn" data-delivery-brand="Porter" style="--brand-color:#0052CC;" aria-pressed="false">
+                      <span class="delivery-brand-check" aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span class="delivery-brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                          <path d="M4 10h14v11H4V10zm14 4h5.2l3.8 4v3H18v-7z" stroke="#fff" stroke-width="2" stroke-linejoin="round" fill="none"/>
+                          <circle cx="9.5" cy="22.5" r="2.5" fill="#fff"/>
+                          <circle cx="22.5" cy="22.5" r="2.5" fill="#fff"/>
+                        </svg>
+                      </span>
+                      <span>Porter</span>
+                    </button>
+
+                    <button type="button" class="delivery-brand-btn" data-delivery-brand="Meesho" style="--brand-color:#9F2089;" aria-pressed="false">
+                      <span class="delivery-brand-check" aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span class="delivery-brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                          <path d="M6.5 22V14.5c0-2.1 1.6-3.7 3.6-3.7 1.3 0 2.5.7 3.1 1.8.6-1.1 1.8-1.8 3.2-1.8 2 0 3.6 1.6 3.6 3.7V22M20 22v-7.5" stroke="#fff" stroke-width="0" fill="none"/>
+                          <path d="M6 22V13.8a3.2 3.2 0 0 1 6.4 0V22m0-8.2a3.2 3.2 0 0 1 6.4 0V22m0-8.2a3.2 3.2 0 0 1 6.4 0V22" stroke="#fff" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                      <span>Meesho</span>
+                    </button>
+
+                    <button type="button" class="delivery-brand-btn" data-delivery-brand="Flipkart" style="--brand-color:#2874F0;" aria-pressed="false">
+                      <span class="delivery-brand-check" aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span class="delivery-brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                          <path d="M9 11h14l1.5 14a1.5 1.5 0 0 1-1.5 1.7H9A1.5 1.5 0 0 1 7.5 25L9 11z" fill="#FFE500"/>
+                          <path d="M12.5 11V9.5a3.5 3.5 0 0 1 7 0V11" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                          <path d="M14.2 23.2v-7.7h5v1.9h-2.9v1.4h2.5v1.8h-2.5v2.6h-2.1z" fill="#2874F0"/>
+                        </svg>
+                      </span>
+                      <span>Flipkart</span>
+                    </button>
+
+                    <button type="button" class="delivery-brand-btn" data-delivery-brand="Amazon" style="--brand-color:#232F3E;" aria-pressed="false">
+                      <span class="delivery-brand-check" aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span class="delivery-brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                          <text x="16" y="18.5" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800">a</text>
+                          <path d="M7.5 22c4.8 3.2 12.2 3.2 16.5.2" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round"/>
+                          <path d="M21.8 20.6l2.9.8-1.4 2.7" stroke="#FF9900" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                      <span>Amazon</span>
+                    </button>
+
+                    <button type="button" class="delivery-brand-btn" data-delivery-brand="Other" style="--brand-color:#475569;" aria-pressed="false">
+                      <span class="delivery-brand-check" aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span class="delivery-brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                          <path d="M16 9v14M9 16h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <span>Other</span>
+                    </button>
+                  </div>
+
+                  <div class="delivery-custom-wrap" id="deliveryCustomWrap" hidden>
+                    <label for="deliveryCustomInput">Other Delivery Company</label>
+                    <input type="text" id="deliveryCustomInput" class="input wiz-input-lg" placeholder="Write name (e.g. Blinkit, Zepto, BlueDart)" maxlength="60" autocomplete="off" />
+                  </div>
                 </div>
 
                 <div class="field">
@@ -6574,29 +7317,70 @@
       </div>
     </div>
 
-    <!-- Full-Screen Camera Overlay -->
+    <!-- Full-Screen Camera Overlay (Floating Rounded Corners + Dot Matrix + Review State) -->
     <div class="camera-overlay" id="cameraOverlay" role="dialog" aria-modal="true" aria-label="Full screen camera" hidden>
       <video id="cameraVideo" class="camera-overlay-video" autoplay playsinline muted></video>
+      <img id="cameraReviewImg" class="camera-review-img" alt="Captured photo review" hidden />
+      <div class="cam-flash" aria-hidden="true"></div>
+
+      <div class="cam-reticle-stage" aria-hidden="true">
+        <div class="cam-reticle">
+          <div class="cam-reticle-dots"></div>
+          <div class="cam-reticle-scan"></div>
+          <span class="cam-corner tl"></span>
+          <span class="cam-corner tr"></span>
+          <span class="cam-corner bl"></span>
+          <span class="cam-corner br"></span>
+        </div>
+      </div>
+
       <div class="camera-overlay-top">
-        <button type="button" class="cam-ctrl-btn" id="stopCameraBtn" aria-label="Close camera">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <button type="button" class="cam-ctrl-btn is-icon-only" id="stopCameraBtn" aria-label="Close camera">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
-          <span>Close</span>
         </button>
         <span class="camera-overlay-label" id="cameraFacingLabel">Back Camera</span>
-        <button type="button" class="cam-ctrl-btn" id="switchCameraBtn" aria-label="Switch camera">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-            <path d="M16 16h5v5"></path>
-          </svg>
-          <span>Flip</span>
-        </button>
+        <span style="width:44px; height:44px;" aria-hidden="true"></span>
       </div>
+
       <div class="camera-overlay-bottom">
-        <button type="button" class="cam-shutter-btn" id="capturePhotoBtn" aria-label="Capture photo"></button>
+        <div class="cam-live-dock" id="camLiveDock">
+          <button type="button" class="cam-side-pill" id="camUploadBtn" aria-label="Upload photo from gallery">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="m21 15-5-5L5 21"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="cam-shutter-btn" id="capturePhotoBtn" aria-label="Capture photo"></button>
+
+          <button type="button" class="cam-side-pill" id="switchCameraBtn" aria-label="Switch camera">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="cam-review-dock" id="camReviewDock" hidden>
+          <button type="button" class="cam-review-btn is-retake" id="camRetakeBtn" aria-label="Retake photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Retake</span>
+          </button>
+          <button type="button" class="cam-review-btn is-confirm" id="camConfirmBtn" aria-label="Confirm photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Confirm</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -6789,6 +7573,20 @@
         var visitorTypeSelect = document.getElementById('visitorType');
         var customTypeField = document.getElementById('customTypeField');
         var customTypeInput = document.getElementById('customTypeInput');
+        var deliveryPartnerWrap = document.getElementById('deliveryPartnerWrap');
+        var deliveryPartnerGrid = document.getElementById('deliveryPartnerGrid');
+        var deliveryPickedBadge = document.getElementById('deliveryPickedBadge');
+        var deliveryCustomWrap = document.getElementById('deliveryCustomWrap');
+        var deliveryCustomInput = document.getElementById('deliveryCustomInput');
+        var DELIVERY_BRANDS = {
+          Swiggy: '#FC8019',
+          Zomato: '#E23744',
+          Porter: '#0052CC',
+          Meesho: '#9F2089',
+          Flipkart: '#2874F0',
+          Amazon: '#232F3E'
+        };
+        var selectedDeliveryBrand = '';
         var visitorPhoneInput = document.getElementById('visitorPhone');
         var vehicleKindSelect = document.getElementById('vehicleKind');
         var vehicleNoInput = document.getElementById('vehicleNo');
@@ -6816,6 +7614,8 @@
         var repeatModal = document.getElementById('repeatModal');
         var repeatSearchForm = document.getElementById('repeatSearchForm');
         var repeatSearchInput = document.getElementById('repeatSearchInput');
+        var repeatClearBtn = document.getElementById('repeatClearBtn');
+        var repeatCountLabel = document.getElementById('repeatCountLabel');
         var repeatList = document.getElementById('repeatList');
         var repeatEmpty = document.getElementById('repeatEmpty');
         var approvalStatusInput = document.getElementById('approvalStatusInput');
@@ -6835,6 +7635,13 @@
         var capturePhotoBtn = document.getElementById('capturePhotoBtn');
         var switchCameraBtn = document.getElementById('switchCameraBtn');
         var stopCameraBtn = document.getElementById('stopCameraBtn');
+        var cameraReviewImg = document.getElementById('cameraReviewImg');
+        var camLiveDock = document.getElementById('camLiveDock');
+        var camReviewDock = document.getElementById('camReviewDock');
+        var camUploadBtn = document.getElementById('camUploadBtn');
+        var camRetakeBtn = document.getElementById('camRetakeBtn');
+        var camConfirmBtn = document.getElementById('camConfirmBtn');
+        var pendingCapturedPhoto = '';
         var uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
         var photoTakenRow = document.getElementById('photoTakenRow');
         var retakePhotoBtn = document.getElementById('retakePhotoBtn');
@@ -8683,6 +9490,34 @@
           document.getElementById('navLogBtn').setAttribute('aria-current', 'false');
         }
 
+        // Tactile Haptic Feedback Engine (distinct feel per interaction)
+        function triggerHaptic(type) {
+          if (!navigator || typeof navigator.vibrate !== 'function') return;
+          try {
+            var pattern = 8;
+            if (type === 'nav') pattern = 10;
+            else if (type === 'slide') pattern = 6;
+            else if (type === 'toggle') pattern = 14;
+            else if (type === 'shutter') pattern = [16, 22, 12];
+            else if (type === 'confirm' || type === 'success') pattern = [14, 28, 18];
+            else if (type === 'error' || type === 'warn') pattern = [34, 28, 34];
+            navigator.vibrate(pattern);
+          } catch (err) {
+            // Silently ignore on unsupported environments
+          }
+        }
+
+        function resetCameraReviewState() {
+          pendingCapturedPhoto = '';
+          if (cameraReviewImg) {
+            cameraReviewImg.hidden = true;
+            cameraReviewImg.removeAttribute('src');
+          }
+          if (camLiveDock) camLiveDock.hidden = false;
+          if (camReviewDock) camReviewDock.hidden = true;
+          cameraOverlay.classList.remove('is-review', 'is-captured', 'is-flashing');
+        }
+
         // Camera & Photo Helpers (Full-Screen Camera)
         function stopCameraStream() {
           if (mediaStream) {
@@ -8692,6 +9527,7 @@
             mediaStream = null;
           }
           cameraVideo.srcObject = null;
+          resetCameraReviewState();
           cameraOverlay.hidden = true;
           updatePhotoUI();
         }
@@ -8712,7 +9548,9 @@
             var isFront = cameraFacingMode === 'user';
             cameraVideo.classList.toggle('is-mirror', isFront);
             if (cameraFacingLabel) {
-              cameraFacingLabel.textContent = isFront ? 'Front Camera' : 'Back Camera';
+              cameraFacingLabel.textContent = pendingCapturedPhoto
+                ? 'Review Photo'
+                : (isFront ? 'Front Camera' : 'Back Camera');
             }
             cameraOverlay.hidden = false;
             return;
@@ -8985,17 +9823,45 @@
 
         function captureFromVideo() {
           if (!mediaStream || !cameraVideo.videoWidth) return;
-          currentPhotoData = compressImageToDataUrl(cameraVideo, cameraVideo.videoWidth, cameraVideo.videoHeight);
+          triggerHaptic('shutter');
+          var shot = compressImageToDataUrl(cameraVideo, cameraVideo.videoWidth, cameraVideo.videoHeight);
+          pendingCapturedPhoto = shot;
+
+          // Trigger flash + rounded-corner lock-in animation
+          cameraOverlay.classList.remove('is-flashing', 'is-captured');
+          void cameraOverlay.offsetWidth;
+          cameraOverlay.classList.add('is-flashing', 'is-captured', 'is-review');
+
+          if (cameraReviewImg) {
+            cameraReviewImg.src = shot;
+            cameraReviewImg.hidden = false;
+          }
+          if (cameraFacingLabel) {
+            cameraFacingLabel.textContent = 'Review Photo';
+          }
+          if (camLiveDock) camLiveDock.hidden = true;
+          if (camReviewDock) camReviewDock.hidden = false;
+          setPhotoError('');
+        }
+
+        function confirmCapturedPhoto() {
+          if (!pendingCapturedPhoto) return;
+          triggerHaptic('confirm');
+          currentPhotoData = pendingCapturedPhoto;
           photoLinkInput.value = '';
           stopCameraStream();
           setPhotoError('');
           startBackgroundDriveUpload();
           if (entryModal.classList.contains('open') && !editingId && currentWizardStep === 0) {
-            setTimeout(function () {
-              if (entryModal.classList.contains('open') && currentWizardStep === 0 && currentPhotoData) {
-                goToWizardStep(1);
-              }
-            }, 260);
+            goToWizardStep(1);
+          }
+        }
+
+        function retakeFromCameraReview() {
+          triggerHaptic('tap');
+          resetCameraReviewState();
+          if (cameraFacingLabel) {
+            cameraFacingLabel.textContent = cameraFacingMode === 'user' ? 'Front Camera' : 'Back Camera';
           }
         }
 
@@ -9010,20 +9876,15 @@
           reader.onload = function (ev) {
             var img = new Image();
             img.onload = function () {
+              triggerHaptic('confirm');
               currentPhotoData = compressImageToDataUrl(img, img.naturalWidth, img.naturalHeight);
               photoLinkInput.value = '';
               stopCameraStream();
               updatePhotoUI();
               startBackgroundDriveUpload();
-              if (entryModal.classList.contains('open') && !editingId && currentWizardStep === 0) {
-                setTimeout(function () {
-                  if (entryModal.classList.contains('open') && currentWizardStep === 0 && currentPhotoData) {
-                    goToWizardStep(1);
-                  }
-                }, 260);
-              }
             };
             img.onerror = function () {
+              triggerHaptic('error');
               setPhotoError('Could not read that image.');
             };
             img.src = ev.target.result;
@@ -9296,7 +10157,13 @@
 
         function renderRepeatList() {
           var q = repeatSearchInput ? repeatSearchInput.value : '';
+          if (repeatClearBtn) {
+            repeatClearBtn.hidden = !String(q || '').length;
+          }
           var list = getUniqueRepeatVisitors(q);
+          if (repeatCountLabel) {
+            repeatCountLabel.textContent = list.length + (list.length === 1 ? ' visitor' : ' visitors') + (String(q || '').trim() ? ' found' : ' saved');
+          }
           if (list.length === 0) {
             repeatList.hidden = true;
             repeatEmpty.hidden = false;
@@ -9312,24 +10179,35 @@
             var item = list[i];
             var homeDisplay =
               item.block && item.homeNo
-                ? item.block + ' - ' + item.homeNo
+                ? item.block + ' · ' + item.homeNo
                 : item.homeNo || item.block || item.visiting || '—';
             var subParts = [item.type || 'Guest'];
             if (item.phone) subParts.push(item.phone);
             if (item.vehicleNo) subParts.push(item.vehicleNo.toUpperCase());
+            var hasPhoto = item.photo && isSafeImageDataUrl(item.photo);
+            var initials = String(item.name || '?')
+              .trim()
+              .split(/\s+/)
+              .slice(0, 2)
+              .map(function (w) { return w.charAt(0).toUpperCase(); })
+              .join('') || '?';
+            var avatarHtml = hasPhoto
+              ? '<img class="repeat-avatar" src="' + item.photo + '" alt="" />'
+              : '<span class="repeat-avatar-fallback" aria-hidden="true">' + escapeHtml(initials) + '</span>';
             html +=
               '<button type="button" class="repeat-row" data-repeat-id="' +
               escapeHtml(item.id) +
               '">' +
-              '<div style="min-width:0;">' +
+              avatarHtml +
+              '<div class="repeat-row-main">' +
               '<div class="repeat-row-name">' + escapeHtml(item.name) + '</div>' +
               '<div class="repeat-row-sub">' + escapeHtml(subParts.join(' · ')) + '</div>' +
               '</div>' +
+              '<div class="repeat-row-right">' +
               '<div class="repeat-row-home">' + escapeHtml(homeDisplay) + '</div>' +
-              '<div class="repeat-row-time">' +
-              '<div>' + escapeHtml(formatTime(item.timeIn).toUpperCase()) + '</div>' +
-              '<div class="time-sub">' + escapeHtml(formatShortDate(item.timeIn)) + '</div>' +
+              '<div class="repeat-row-time">' + escapeHtml(formatShortDate(item.timeIn) + ' · ' + formatTime(item.timeIn).toUpperCase()) + '</div>' +
               '</div>' +
+              '<svg class="repeat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>' +
               '</button>';
           }
           repeatList.innerHTML = html;
@@ -9363,6 +10241,7 @@
             visitorTypeSelect.value = 'Other';
             customTypeInput.value = src.type || '';
           }
+          purposeInput.value = src.purpose || '';
           syncCustomTypeVisibility();
           visitorPhoneInput.value = src.phone || '';
           vehicleKindSelect.value = src.vehicleKind || '';
@@ -9430,7 +10309,18 @@
           if (vPhone) chips.push('<button type="button" class="wiz-summary-chip mono" data-wiz-goto="2">' + escapeHtml(vPhone) + '</button>');
           if (veh || vehKind) chips.push('<button type="button" class="wiz-summary-chip mono" data-wiz-goto="3">' + escapeHtml((vehKind ? vehKind + ' ' : '') + veh).trim() + '</button>');
           if (blk && hNo) chips.push('<button type="button" class="wiz-summary-chip" data-wiz-goto="4">' + escapeHtml('Block ' + blk + ' · ' + hNo) + '</button>');
-          if (purp) chips.push('<button type="button" class="wiz-summary-chip" data-wiz-goto="5">' + escapeHtml(purp) + '</button>');
+          if (purp) {
+            var brandColor = (visitorTypeSelect.value === 'Delivery' && selectedDeliveryBrand && DELIVERY_BRANDS[selectedDeliveryBrand])
+              ? DELIVERY_BRANDS[selectedDeliveryBrand]
+              : '';
+            var targetStep = (visitorTypeSelect.value === 'Delivery' && selectedDeliveryBrand) ? '2' : '5';
+            chips.push(
+              '<button type="button" class="wiz-summary-chip" data-wiz-goto="' + targetStep + '">' +
+              (brandColor ? '<span class="delivery-summary-dot" style="background:' + brandColor + ';"></span>' : '') +
+              escapeHtml(purp) +
+              '</button>'
+            );
+          }
 
           wizSummaryCard.innerHTML =
             thumbHtml +
@@ -9506,8 +10396,89 @@
         }
 
         // Modal Open / Close
+        function updateDeliveryBrandButtonsUI() {
+          if (!deliveryPartnerGrid) return;
+          var btns = deliveryPartnerGrid.querySelectorAll('.delivery-brand-btn');
+          for (var i = 0; i < btns.length; i++) {
+            var b = btns[i].getAttribute('data-delivery-brand') || '';
+            var active = Boolean(selectedDeliveryBrand) && b === selectedDeliveryBrand;
+            btns[i].classList.toggle('is-selected', active);
+            btns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+          if (deliveryCustomWrap) {
+            deliveryCustomWrap.hidden = selectedDeliveryBrand !== 'Other';
+          }
+          if (deliveryPickedBadge) {
+            if (selectedDeliveryBrand === 'Other') {
+              var customVal = deliveryCustomInput ? deliveryCustomInput.value.trim() : '';
+              deliveryPickedBadge.textContent = customVal || 'Custom';
+            } else {
+              deliveryPickedBadge.textContent = selectedDeliveryBrand || '';
+            }
+          }
+        }
+
+        function syncDeliveryPartnerFromPurpose() {
+          var isDelivery = visitorTypeSelect.value === 'Delivery';
+          if (deliveryPartnerWrap) {
+            deliveryPartnerWrap.hidden = !isDelivery;
+          }
+          if (!isDelivery) {
+            var cur = String(purposeInput.value || '').trim();
+            if (/\s+Delivery$/i.test(cur)) {
+              purposeInput.value = '';
+            }
+            selectedDeliveryBrand = '';
+            if (deliveryCustomInput) deliveryCustomInput.value = '';
+            updateDeliveryBrandButtonsUI();
+            return;
+          }
+          var rawPurpose = String(purposeInput.value || '').trim();
+          var stripped = rawPurpose.replace(/\s+Delivery$/i, '').trim();
+          var matched = '';
+          var keys = Object.keys(DELIVERY_BRANDS);
+          for (var i = 0; i < keys.length; i++) {
+            if (stripped.toLowerCase() === keys[i].toLowerCase() || rawPurpose.toLowerCase() === keys[i].toLowerCase()) {
+              matched = keys[i];
+              break;
+            }
+          }
+          if (matched) {
+            selectedDeliveryBrand = matched;
+            if (deliveryCustomInput) deliveryCustomInput.value = '';
+          } else if (stripped && stripped.toLowerCase() !== 'delivery') {
+            selectedDeliveryBrand = 'Other';
+            if (deliveryCustomInput) deliveryCustomInput.value = stripped;
+          } else {
+            selectedDeliveryBrand = '';
+            if (deliveryCustomInput) deliveryCustomInput.value = '';
+          }
+          updateDeliveryBrandButtonsUI();
+        }
+
+        function selectDeliveryBrand(brand) {
+          selectedDeliveryBrand = brand;
+          if (brand === 'Other') {
+            var customVal = deliveryCustomInput ? deliveryCustomInput.value.trim() : '';
+            purposeInput.value = customVal ? (customVal + ' Delivery') : 'Delivery';
+            updateDeliveryBrandButtonsUI();
+            syncPurposeChipsUI();
+            if (deliveryCustomInput) {
+              setTimeout(function () {
+                deliveryCustomInput.focus();
+              }, 40);
+            }
+          } else {
+            if (deliveryCustomInput) deliveryCustomInput.value = '';
+            purposeInput.value = brand + ' Delivery';
+            updateDeliveryBrandButtonsUI();
+            syncPurposeChipsUI();
+          }
+        }
+
         function syncCustomTypeVisibility() {
           customTypeField.hidden = visitorTypeSelect.value !== 'Other';
+          syncDeliveryPartnerFromPurpose();
         }
 
         function openEntryModal(entryId) {
@@ -9540,6 +10511,7 @@
               visitorTypeSelect.value = 'Other';
               customTypeInput.value = found.type || '';
             }
+            purposeInput.value = found.purpose || '';
             syncCustomTypeVisibility();
             visitorPhoneInput.value = found.phone || '';
             vehicleKindSelect.value = found.vehicleKind || '';
@@ -12460,6 +13432,13 @@
           if (ev.target === repeatModal) closeRepeatModal();
         });
         repeatSearchInput.addEventListener('input', renderRepeatList);
+        if (repeatClearBtn) {
+          repeatClearBtn.addEventListener('click', function () {
+            repeatSearchInput.value = '';
+            renderRepeatList();
+            repeatSearchInput.focus();
+          });
+        }
         repeatSearchForm.addEventListener('submit', function (ev) {
           ev.preventDefault();
           renderRepeatList();
@@ -12539,6 +13518,27 @@
         });
 
         visitorTypeSelect.addEventListener('change', syncCustomTypeVisibility);
+        if (deliveryPartnerGrid) {
+          deliveryPartnerGrid.addEventListener('click', function (ev) {
+            var btn = ev.target.closest('[data-delivery-brand]');
+            if (!btn) return;
+            var brand = btn.getAttribute('data-delivery-brand') || '';
+            if (!brand) return;
+            selectDeliveryBrand(brand);
+          });
+        }
+        if (deliveryCustomInput) {
+          deliveryCustomInput.addEventListener('input', function () {
+            if (visitorTypeSelect.value === 'Delivery' && selectedDeliveryBrand === 'Other') {
+              var val = deliveryCustomInput.value.trim();
+              purposeInput.value = val ? (val + ' Delivery') : 'Delivery';
+              if (deliveryPickedBadge) {
+                deliveryPickedBadge.textContent = val || 'Custom';
+              }
+              syncPurposeChipsUI();
+            }
+          });
+        }
         blockSelect.addEventListener('change', function () {
           populateHomeDropdown(blockSelect.value, '');
         });
@@ -13970,7 +14970,16 @@
         // Photo events
         openCameraBtn.addEventListener('click', startCamera);
         capturePhotoBtn.addEventListener('click', captureFromVideo);
+        if (camRetakeBtn) camRetakeBtn.addEventListener('click', retakeFromCameraReview);
+        if (camConfirmBtn) camConfirmBtn.addEventListener('click', confirmCapturedPhoto);
+        if (camUploadBtn) {
+          camUploadBtn.addEventListener('click', function () {
+            triggerHaptic('tap');
+            photoFileInput.click();
+          });
+        }
         switchCameraBtn.addEventListener('click', function () {
+          triggerHaptic('nav');
           cameraFacingMode = cameraFacingMode === 'environment' ? 'user' : 'environment';
           startCamera();
         });
@@ -13980,6 +14989,7 @@
         });
         retakePhotoBtn.addEventListener('click', startCamera);
         removePhotoBtn.addEventListener('click', function () {
+          triggerHaptic('error');
           driveUploadToken += 1;
           activeDriveUploadPromise = null;
           lastDriveError = '';
@@ -13998,6 +15008,51 @@
             handleFileUpload(photoFileInput.files[0]);
           }
         });
+
+        // Global lightweight delegated haptics for distinct tactile feel across every control
+        document.addEventListener('click', function (ev) {
+          var el = ev.target && ev.target.closest ? ev.target.closest('button, a.btn, .wiz-seg, .repeat-row, .chooser-card, .homes-menu-card') : null;
+          if (!el) return;
+          var id = el.id || '';
+          if (id === 'capturePhotoBtn' || id === 'camConfirmBtn' || id === 'camRetakeBtn' || id === 'switchCameraBtn' || id === 'removePhotoBtn' || id === 'camUploadBtn') {
+            return;
+          }
+          if (id === 'saveAndWaBtn' || id === 'saveEntryBtn' || el.classList.contains('tick-btn')) {
+            triggerHaptic('confirm');
+          } else if (id === 'confirmDeleteBtn' || el.classList.contains('is-deny') || el.hasAttribute('data-delete-id')) {
+            triggerHaptic('error');
+          } else if (
+            el.classList.contains('delivery-brand-btn') ||
+            el.classList.contains('wiz-purpose-chip') ||
+            el.classList.contains('approval-chip') ||
+            el.classList.contains('owner-res-chip') ||
+            el.hasAttribute('data-res-status')
+          ) {
+            triggerHaptic('toggle');
+          } else if (
+            el.classList.contains('nav-link') ||
+            el.classList.contains('segment-btn') ||
+            el.classList.contains('bottom-nav-btn') ||
+            el.classList.contains('wiz-seg') ||
+            id === 'wizNextBtn' ||
+            id === 'wizBackBtn' ||
+            id === 'wizSkipBtn' ||
+            id === 'filterToggleBtn'
+          ) {
+            triggerHaptic('nav');
+          } else if (
+            id === 'newEntryBtn' ||
+            id === 'navRepeatBtn' ||
+            id === 'topQrScanBtn' ||
+            el.classList.contains('chooser-card') ||
+            el.classList.contains('homes-menu-card') ||
+            el.classList.contains('repeat-row')
+          ) {
+            triggerHaptic('slide');
+          } else {
+            triggerHaptic('tap');
+          }
+        }, true);
 
         // Lightbox close
         document.getElementById('closePhotoModal').addEventListener('click', function () {
